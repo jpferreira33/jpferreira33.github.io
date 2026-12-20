@@ -1,0 +1,21 @@
+---
+title: "Docencia"
+description: "Cursos de Juan Pablo Ferreira en muestreo, ciencia de datos y estadística."
+---
+
+## Universidad de la República
+
+Licenciatura en Estadística, Facultad de Ciencias Económicas y de Administración, desde 2021.
+
+- Muestreo II
+- Muestreo y Planificación de Encuestas
+- Ciencia de Datos con R
+- Introducción a los Métodos Estadísticos
+
+También estoy escribiendo un texto de muestreo en poblaciones finitas para estos cursos, con ejemplos resueltos en R.
+
+## Cursos anteriores
+
+- Muestreo, Maestría en Sociología, Universidad de la República (2014 a 2016)
+- Análisis estadístico para el estudio en Ciencias Sociales usando R, Educación Permanente, Universidad de la República (2015 a 2017)
+- Estadística I y II, Universidad Católica del Uruguay (2012 a 2019)

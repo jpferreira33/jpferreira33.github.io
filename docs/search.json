@@ -1,107 +1,408 @@
 [
   {
-    "objectID": "cv.html",
-    "href": "cv.html",
-    "title": "CV",
+    "objectID": "teaching.html",
+    "href": "teaching.html",
+    "title": "Teaching",
     "section": "",
-    "text": "A PDF version of my CV is available here."
+    "text": "Bachelor’s Degree in Statistics, School of Economics and Administration, since 2021.\n\nSampling II\nSurvey Sampling and Planning\nData Science with R\nIntroduction to Statistical Methods\n\nI am also writing a textbook on finite population sampling for these courses, with worked examples in R."
   },
   {
-    "objectID": "cv.html#education",
-    "href": "cv.html#education",
-    "title": "CV",
-    "section": "Education",
-    "text": "Education\n\n(add here)"
+    "objectID": "teaching.html#universidad-de-la-república",
+    "href": "teaching.html#universidad-de-la-república",
+    "title": "Teaching",
+    "section": "",
+    "text": "Bachelor’s Degree in Statistics, School of Economics and Administration, since 2021.\n\nSampling II\nSurvey Sampling and Planning\nData Science with R\nIntroduction to Statistical Methods\n\nI am also writing a textbook on finite population sampling for these courses, with worked examples in R."
   },
   {
-    "objectID": "cv.html#positions",
-    "href": "cv.html#positions",
-    "title": "CV",
-    "section": "Positions",
-    "text": "Positions\n\nFacultad de Ciencias Económicas y de Administración, Universidad de la República."
+    "objectID": "teaching.html#earlier-courses",
+    "href": "teaching.html#earlier-courses",
+    "title": "Teaching",
+    "section": "Earlier courses",
+    "text": "Earlier courses\n\nSampling, Master’s in Sociology, Universidad de la República (2014 to 2016)\nStatistical Analysis for the Social Sciences with R, continuing education, Universidad de la República (2015 to 2017)\nStatistics I and II, Universidad Católica del Uruguay (2012 to 2019)"
   },
   {
-    "objectID": "cv.html#software",
-    "href": "cv.html#software",
-    "title": "CV",
-    "section": "Software",
-    "text": "Software\n\nweightflow — R package for staged survey weighting."
+    "objectID": "software.html",
+    "href": "software.html",
+    "title": "weightflow",
+    "section": "",
+    "text": "An R package that builds survey weights as a recipe: you declare each adjustment in order, then estimate them all in one call. The recipe is also the record of every decision, so the weights can be audited and reproduced.\nRead the documentation\nCRAN, source code on GitHub, MIT license. Written with Andrés Gutiérrez (ECLAC Statistics Division)."
+  },
+  {
+    "objectID": "software.html#what-it-covers",
+    "href": "software.html#what-it-covers",
+    "title": "weightflow",
+    "section": "What it covers",
+    "text": "What it covers\n\nThe full cascade. Unknown eligibility, nonresponse, selection within the household, calibration, trimming and rounding.\nHonest variances. Bootstrap and jackknife replicates repeat the whole recipe, so standard errors reflect every adjustment.\nNon-probability samples. Pseudo-weighting, mass imputation and doubly robust estimators that yield one weight for all variables.\nMachine learning for nonresponse. Trees, forests and boosting, with cross-fitting.\nPanels. Attrition, longitudinal weights, gross flows and composite estimation.\n\nIt runs on base R and hands its results to survey and srvyr."
+  },
+  {
+    "objectID": "software.html#example",
+    "href": "software.html#example",
+    "title": "weightflow",
+    "section": "Example",
+    "text": "Example\nThe data come with the package.\nlibrary(weightflow)\n\nrecipe &lt;- weighting_spec(sample_one, base_weights = pw) |&gt;\n  step_unknown_eligibility(unknown = unknown_elig, by = \"region\") |&gt;\n  step_drop_ineligible(ineligible = ineligible) |&gt;\n  step_nonresponse(respondent = hh_responded, method = \"weighting_class\",\n                   by = \"region\", cluster = \"household_id\") |&gt;\n  step_select_within(prob = p_within) |&gt;\n  step_nonresponse(respondent = responded, method = \"propensity\",\n                   formula = ~ region + sex + age, engine = \"logit\",\n                   num_classes = 10) |&gt;\n  step_calibrate(method = \"raking\",\n                 margins = list(region = c(table(population$region)),\n                                sex    = c(table(population$sex))))\n\nfitted &lt;- prep(recipe)\nsummary(fitted)\nweights &lt;- collect_weights(fitted)"
+  },
+  {
+    "objectID": "software.html#where-to-start",
+    "href": "software.html#where-to-start",
+    "title": "weightflow",
+    "section": "Where to start",
+    "text": "Where to start\n\nFrom raw sample to final weights\nA full pipeline on a real household survey\nNon-probability samples\nVariance estimation\nValidation against survey and ReGenesees"
+  },
+  {
+    "objectID": "software.html#who-uses-it",
+    "href": "software.html#who-uses-it",
+    "title": "weightflow",
+    "section": "Who uses it",
+    "text": "Who uses it\nUruguay’s National Institute of Statistics adopted weightflow in August 2026 as its official tool for weighting sample surveys."
+  },
+  {
+    "objectID": "software.html#how-to-cite-it",
+    "href": "software.html#how-to-cite-it",
+    "title": "weightflow",
+    "section": "How to cite it",
+    "text": "How to cite it\nFerreira, J. P. (2026). Weightflow: Reproducible, recipe-aware survey weighting for official statistics in R. Statistical Journal of the IAOS. https://doi.org/10.1177/18747655261484262"
   },
   {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Juan Pablo Ferreira",
     "section": "",
-    "text": "I am an Associate Professor at the Institute of Statistics, School of Economics and Administration, Universidad de la República (UdelaR), where I teach Survey Sampling and Weighting, Data Science, and Introduction to Statistical Methods in the Bachelor’s Degree in Statistics. Since 2020 I am the Director of Methodology, Research, and Projects at the National Institute of Statistics (INE) of Uruguay.\nI have extensive experience in the design and implementation of statistical methodologies for official surveys, and in the production of statistical information from administrative data and other alternative sources. My research focuses on design-based inference and machine-learning-assisted estimators for finite populations, inference from non-probability samples, and small-area estimation. I am the author of the R package weightflow, which brings these ideas together in a declarative tool for staged survey weighting and variance estimation."
+    "text": "I work on how to turn imperfect samples into reliable official statistics.\nI direct the Methodology and Research Division at Uruguay’s National Institute of Statistics (INE), and I am an Associate Professor at the Institute of Statistics, Universidad de la República.\n\nEmail Google Scholar ORCID GitHub LinkedIn X"
   },
   {
-    "objectID": "index.html#research-and-professional-interests",
-    "href": "index.html#research-and-professional-interests",
+    "objectID": "index.html#selected-work",
+    "href": "index.html#selected-work",
     "title": "Juan Pablo Ferreira",
-    "section": "Research and professional interests",
-    "text": "Research and professional interests\n\nSurvey sampling and weighting\nOfficial statistics\nDesign-based inference\nMachine-learning-assisted estimators\nInference from non-probability samples\nSmall-area estimation"
+    "section": "Selected work",
+    "text": "Selected work\n\nweightflow\n\nAn R package that writes the whole weighting process as one auditable recipe, and re-runs it in every replicate to estimate variances. It is on CRAN, and INE Uruguay adopted it as its official weighting tool in 2026.\nSee the package\n\n\n\nUruguay’s 2023 census\n\nThe census missed some groups more than others. With Juan José Goyeneche, I treated it as a non-probability sample and built doubly robust weights to correct the undercoverage.\nRead the article\n\n\n\nUnited Nations Handbook\n\nLead author of Chapter 5, Frames and Sampling, in the new Handbook of Surveys on Households and Individuals, adopted by the UN Statistical Commission in March 2026.\nOpen the Handbook (PDF)"
+  },
+  {
+    "objectID": "index.html#recent-articles",
+    "href": "index.html#recent-articles",
+    "title": "Juan Pablo Ferreira",
+    "section": "Recent articles",
+    "text": "Recent articles\n\n\nOne weight for many variables: why multipurpose calibration of non-probability samples needs flexible working models, and what sharing it costs\n\n\nFerreira, J. P. Statistical Journal of the IAOS, 2026\n\n\nDOI\nCite (BibTeX)@article{ferreira2026oneweight,\n  title = {One weight for many variables: why multipurpose calibration of non-probability samples needs flexible working models, and what sharing it costs},\n  author = {Ferreira, J. P.},\n  journal = {Statistical Journal of the IAOS},\n  year = {2026},\n  doi = {10.1177/18747655261501357},\n}\n\n\n\n\nWeightflow: Reproducible, recipe-aware survey weighting for official statistics in R\n\n\nFerreira, J. P. Statistical Journal of the IAOS, 2026\n\n\nDOI Preprint\nCite (BibTeX)@article{ferreira2026weightflow,\n  title = {Weightflow: Reproducible, recipe-aware survey weighting for official statistics in R},\n  author = {Ferreira, J. P.},\n  journal = {Statistical Journal of the IAOS},\n  year = {2026},\n  doi = {10.1177/18747655261484262},\n}\n\n\n\n\nWeighting a census as a non-probability sample: A doubly robust framework for differential undercoverage and the institutional capacity of national statistical offices (Uruguay's 2023 census)\n\n\nFerreira, J. P., & Goyeneche, J. J. Statistical Journal of the IAOS, 2026\n\n\nDOI Preprint\nCite (BibTeX)@article{ferreira2026census,\n  title = {Weighting a census as a non-probability sample: A doubly robust framework for differential undercoverage and the institutional capacity of national statistical offices (Uruguay's 2023 census)},\n  author = {Ferreira, J. P. and Goyeneche, J. J.},\n  journal = {Statistical Journal of the IAOS},\n  year = {2026},\n  doi = {10.1177/18747655261483350},\n}\n\n\nAll research"
+  },
+  {
+    "objectID": "index.html#recent-talks",
+    "href": "index.html#recent-talks",
+    "title": "Juan Pablo Ferreira",
+    "section": "Recent talks",
+    "text": "Recent talks\n\n\nNovember 2026\n\n\n\nweightflow: a declarative, auditable recipe for survey weighting in R\n\n\nuRos2026, Use of R in Official Statistics (INSEE). Paris\n\n\nBook of abstracts\n\n\n\n\n\nNovember 2026\n\n\n\n¿A quién no contó el censo? Lecciones de la Encuesta Nacional de Evaluación Censal 2023 de Uruguay\n\n\nSeminario Regional Anual sobre Encuestas de Hogares (CEPAL). Santiago, Chile\n\n\nSlides\n\n\n\n\n\nNovember 2026\n\n\n\nweightflow: ponderación de muestras de encuestas probabilísticas y no probabilísticas con varianzas por replicación que reproducen toda la receta\n\n\nSeminario Regional Anual sobre Encuestas de Hogares (CEPAL). Santiago, Chile\n\n\nSlides\n\n\n\nAll talks"
+  },
+  {
+    "objectID": "es/talks.html",
+    "href": "es/talks.html",
+    "title": "Charlas",
+    "section": "",
+    "text": "Congresos, seminarios y webinars desde 2022. Los títulos están en el idioma de cada charla.\n\n\nnoviembre 2026\n\n\n\nweightflow: a declarative, auditable recipe for survey weighting in R\n\n\nuRos2026, Use of R in Official Statistics (INSEE). París\n\n\nLibro de resúmenes\n\n\n\n\n\nnoviembre 2026\n\n\n\n¿A quién no contó el censo? Lecciones de la Encuesta Nacional de Evaluación Censal 2023 de Uruguay\n\n\nSeminario Regional Anual sobre Encuestas de Hogares (CEPAL). Santiago de Chile\n\n\nPresentación\n\n\n\n\n\nnoviembre 2026\n\n\n\nweightflow: ponderación de muestras de encuestas probabilísticas y no probabilísticas con varianzas por replicación que reproducen toda la receta\n\n\nSeminario Regional Anual sobre Encuestas de Hogares (CEPAL). Santiago de Chile\n\n\nPresentación\n\n\n\n\n\noctubre 2026\n\n\n\nPonderar un censo como una muestra no probabilística: la experiencia de Uruguay con la omisión diferencial del Censo 2023\n\n\nRed de Transmisión del Conocimiento, CEA-CEPAL. Virtual\n\n\nPresentación\n\n\n\n\n\nsetiembre 2026\n\n\n\nUso de ponderadores y evaluación de los modos de captura en el Censo 2023\n\n\nXXV Reunión del Comité Ejecutivo de la Conferencia Estadística de las Américas (CEPAL). Santiago de Chile\n\n\nPresentación\n\n\n\n\n\nagosto 2026\n\n\n\nPonderación censal: necesidad de complementar el censo combinado con un censo ponderado y metodología doblemente robusta\n\n\nSexta Reunión de la Conferencia Regional sobre Población y Desarrollo (CEPAL-UNFPA). Montevideo\n\n\nPágina del evento\n\n\n\n\n\njulio 2026\n\n\n\nFrames and Sampling: UN Handbook of Surveys of Households and Individuals, chapter preview\n\n\nISWGHS webinar, United Nations Statistics Division (with D. A. Rhoda). Virtual\n\n\nPágina del evento\n\n\n\n\n\nnoviembre 2024\n\n\n\nEstimadores de calibración/regresión compuestos para estadísticas del mercado de trabajo: aplicación a la Encuesta Continua de Hogares de Uruguay\n\n\nSeminario Regional sobre Innovaciones y Desafíos en Encuestas de Hogares (CEPAL). Santiago de Chile\n\n\nPresentación\n\n\n\n\n\n2024\n\n\n\nInferencia con muestras no probabilísticas: Encuesta Web de voluntarios del diario El Observador\n\n\nVIII Jornadas Nacionales de Estadística (SUE). Montevideo\n\n\nPresentación\n\n\n\n\n\ndiciembre 2023\n\n\n\nLeveraging non-probability samples and organic data for producing public statistics: the experience of INE Uruguay\n\n\nJoint ISWGHS-Global Network webinar, United Nations Statistics Division. Virtual\n\n\nPágina del evento\n\n\n\n\n\noctubre 2023\n\n\n\nDoubly Robust Estimator. Survey of Attitudes of the Population towards Immigrants\n\n\nTechnical meeting on sampling efficiency and coverage (ISWGHS-ECLAC). Santiago de Chile\n\n\nPresentación\n\n\n\n\n\n2023\n\n\n\nEstimación en dominios por medio de estimadores asistidos por árboles de regresión en la producción de estadísticas oficiales\n\n\nSeminario del Instituto de Estadística (IESTA), Udelar. Montevideo\n\n\nPresentación\n\n\n\n\n\nnoviembre 2022\n\n\n\nEstimación de la pobreza: una aproximación a la pobreza total e infantil para Montevideo a nivel de áreas pequeñas\n\n\nSeminario sobre estimación en áreas pequeñas, CEPAL e INE (con G. Presto). Montevideo\n\n\nPresentación\n\n\n\n\n\nnoviembre 2022\n\n\n\nChallenges and experience on implementing mixed-mode in the Continuous Household Survey in Uruguay: future developments\n\n\nISWGHS-ILO webinar on mixed-mode official surveys. Virtual\n\n\nPresentación"
+  },
+  {
+    "objectID": "es/research.html",
+    "href": "es/research.html",
+    "title": "Investigación",
+    "section": "",
+    "text": "Investigo la inferencia basada en el diseño y los estimadores asistidos por aprendizaje automático para poblaciones finitas, la inferencia con muestras no probabilísticas y la estimación en áreas pequeñas. Mi doctorado, en la Universidad Loyola Andalucía, desarrolla estimadores doblemente robustos con calibración basada en métodos modernos de predicción."
+  },
+  {
+    "objectID": "es/research.html#artículos-arbitrados",
+    "href": "es/research.html#artículos-arbitrados",
+    "title": "Investigación",
+    "section": "Artículos arbitrados",
+    "text": "Artículos arbitrados\n\n\nOne weight for many variables: why multipurpose calibration of non-probability samples needs flexible working models, and what sharing it costs\n\n\nFerreira, J. P. Statistical Journal of the IAOS, 2026\n\n\nDOI\nCitar (BibTeX)@article{ferreira2026oneweight,\n  title = {One weight for many variables: why multipurpose calibration of non-probability samples needs flexible working models, and what sharing it costs},\n  author = {Ferreira, J. P.},\n  journal = {Statistical Journal of the IAOS},\n  year = {2026},\n  doi = {10.1177/18747655261501357},\n}\n\n\n\n\nWeightflow: Reproducible, recipe-aware survey weighting for official statistics in R\n\n\nFerreira, J. P. Statistical Journal of the IAOS, 2026\n\n\nDOI Preprint\nCitar (BibTeX)@article{ferreira2026weightflow,\n  title = {Weightflow: Reproducible, recipe-aware survey weighting for official statistics in R},\n  author = {Ferreira, J. P.},\n  journal = {Statistical Journal of the IAOS},\n  year = {2026},\n  doi = {10.1177/18747655261484262},\n}\n\n\n\n\nWeighting a census as a non-probability sample: A doubly robust framework for differential undercoverage and the institutional capacity of national statistical offices (Uruguay's 2023 census)\n\n\nFerreira, J. P., & Goyeneche, J. J. Statistical Journal of the IAOS, 2026\n\n\nDOI Preprint\nCitar (BibTeX)@article{ferreira2026census,\n  title = {Weighting a census as a non-probability sample: A doubly robust framework for differential undercoverage and the institutional capacity of national statistical offices (Uruguay's 2023 census)},\n  author = {Ferreira, J. P. and Goyeneche, J. J.},\n  journal = {Statistical Journal of the IAOS},\n  year = {2026},\n  doi = {10.1177/18747655261483350},\n}"
+  },
+  {
+    "objectID": "es/research.html#otros-artículos",
+    "href": "es/research.html#otros-artículos",
+    "title": "Investigación",
+    "section": "Otros artículos",
+    "text": "Otros artículos\n\n\nTwo Silent Decisions in Weighting an Opt-In Sample Against a Probability Reference Sample\n\n\nFerreira, J. P. Survey Practice, 20, 2026\n\n\nDOI\nCitar (BibTeX)@article{ferreira2026twosilent,\n  title = {Two Silent Decisions in Weighting an Opt-In Sample Against a Probability Reference Sample},\n  author = {Ferreira, J. P.},\n  journal = {Survey Practice},\n  volume = {20},\n  year = {2026},\n  doi = {10.29115/sp-2026-0052},\n}\n\n\n\n\nWeighting the 2023 Uruguay Census: Correcting Omission Through Doubly Robust Estimators\n\n\nBisogno, M., Ferreira, J. P., & Goyeneche, J. J. The Survey Statistician, 93, 84, 2026\n\n\nPágina de la revista\nCitar (BibTeX)@article{bisogno2026census,\n  title = {Weighting the 2023 Uruguay Census: Correcting Omission Through Doubly Robust Estimators},\n  author = {Bisogno, M. and Ferreira, J. P. and Goyeneche, J. J.},\n  journal = {The Survey Statistician},\n  volume = {93},\n  pages = {84},\n  year = {2026},\n}\n\n\n\n\nUruguay adopts a new methodology for its Continuous Household Survey (CHS)\n\n\nFerreira, J. P., & Galmez, M. The Survey Statistician, 86, 64, 2022\n\n\nPágina de la revista\nCitar (BibTeX)@article{ferreira2022chs,\n  title = {Uruguay adopts a new methodology for its Continuous Household Survey (CHS)},\n  author = {Ferreira, J. P. and Galmez, M.},\n  journal = {The Survey Statistician},\n  volume = {86},\n  pages = {64},\n  year = {2022},\n}"
+  },
+  {
+    "objectID": "es/research.html#preprints",
+    "href": "es/research.html#preprints",
+    "title": "Investigación",
+    "section": "Preprints",
+    "text": "Preprints\n\n\nDirect domain estimation via regression-tree-assisted estimators in the production of official statistics\n\n\nFerreira, J. P. arXiv, 2026\n\n\nPreprint\nCitar (BibTeX)@misc{ferreira2026domain,\n  title = {Direct domain estimation via regression-tree-assisted estimators in the production of official statistics},\n  author = {Ferreira, J. P.},\n  howpublished = {arXiv},\n  year = {2026},\n  eprint = {2606.08289},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2606.08289},\n}"
+  },
+  {
+    "objectID": "es/research.html#capítulo-de-manual-e-informes-técnicos",
+    "href": "es/research.html#capítulo-de-manual-e-informes-técnicos",
+    "title": "Investigación",
+    "section": "Capítulo de manual e informes técnicos",
+    "text": "Capítulo de manual e informes técnicos\n\n\nFrames and Sampling. Chapter 5 of the Handbook of Surveys on Households and Individuals: Foundations and Emerging Approaches (final draft)\n\n\nFerreira, J. P., Rhoda, D. A., Jabkowski, P., & Boulet, C. United Nations Statistics Division, 2026\n\n\nPDF\nCitar (BibTeX)@techreport{ferreira2026frames,\n  title = {Frames and Sampling. Chapter 5 of the Handbook of Surveys on Households and Individuals: Foundations and Emerging Approaches (final draft)},\n  author = {Ferreira, J. P. and Rhoda, D. A. and Jabkowski, P. and Boulet, C.},\n  institution = {United Nations Statistics Division},\n  year = {2026},\n  url = {https://unstats.un.org/UNSDWebsite/statcom/session_57/documents/BG-3k-Handbook_on_Surveys_of_Household_and_Individuals-E.pdf},\n}\n\n\n\n\nA Weighting Framework for the 2023 Population and Housing Census\n\n\nFerreira, J. P., & Goyeneche, J. J. Instituto Nacional de Estadística, Uruguay, 2026\n\n\nPDF\nCitar (BibTeX)@techreport{ferreira2026framework,\n  title = {A Weighting Framework for the 2023 Population and Housing Census},\n  author = {Ferreira, J. P. and Goyeneche, J. J.},\n  institution = {Instituto Nacional de Estadística, Uruguay},\n  year = {2026},\n  url = {https://www5.ine.gub.uy/documents/CENSO%202023/census_omission_weights_report_en.pdf},\n}\n\n\n\n\nMetodología de la Encuesta Continua de Hogares (ECH) 2021\n\n\nFerreira, J. P. Instituto Nacional de Estadística, Uruguay, 2021\n\n\nCitar (BibTeX)@techreport{ferreira2021ech,\n  title = {Metodología de la Encuesta Continua de Hogares (ECH) 2021},\n  author = {Ferreira, J. P.},\n  institution = {Instituto Nacional de Estadística, Uruguay},\n  year = {2021},\n}"
+  },
+  {
+    "objectID": "es/research.html#evaluación-académica",
+    "href": "es/research.html#evaluación-académica",
+    "title": "Investigación",
+    "section": "Evaluación académica",
+    "text": "Evaluación académica\n\nRevisor del Statistical Journal of the IAOS (2026).\nIntegrante de tribunales de trabajos finales de la Licenciatura en Estadística, Universidad de la República (2023 y 2024), entre ellos el de metasurvey, paquete de R de Mauro Loprete."
+  },
+  {
+    "objectID": "es/cv.html",
+    "href": "es/cv.html",
+    "title": "Currículum",
+    "section": "",
+    "text": "Descargar el CV (PDF)"
+  },
+  {
+    "objectID": "es/cv.html#cargos-actuales",
+    "href": "es/cv.html#cargos-actuales",
+    "title": "Currículum",
+    "section": "Cargos actuales",
+    "text": "Cargos actuales\n\nDirector de la División Metodología e Investigación, Instituto Nacional de Estadística (INE), Uruguay. Desde 2020; en el INE desde 2014.\nProfesor Adjunto, Instituto de Estadística, Universidad de la República. Desde 2021."
+  },
+  {
+    "objectID": "es/cv.html#formación",
+    "href": "es/cv.html#formación",
+    "title": "Currículum",
+    "section": "Formación",
+    "text": "Formación\n\nDoctorado en Ciencia de Datos, Universidad Loyola Andalucía, España. En curso desde 2022.\nMáster en Análisis y Gestión de Grandes Volúmenes de Datos: Big Data, Universidad Europea Miguel de Cervantes, España, 2020.\nMáster en Estadística Aplicada, Universidad Nacional de Educación a Distancia (UNED), España, 2019.\nLicenciatura en Estadística, Universidad de la República, Uruguay, 2011."
+  },
+  {
+    "objectID": "es/cv.html#publicaciones",
+    "href": "es/cv.html#publicaciones",
+    "title": "Currículum",
+    "section": "Publicaciones",
+    "text": "Publicaciones\n\n\nOne weight for many variables: why multipurpose calibration of non-probability samples needs flexible working models, and what sharing it costs\n\n\nFerreira, J. P. Statistical Journal of the IAOS, 2026\n\n\nDOI\nCitar (BibTeX)@article{ferreira2026oneweight,\n  title = {One weight for many variables: why multipurpose calibration of non-probability samples needs flexible working models, and what sharing it costs},\n  author = {Ferreira, J. P.},\n  journal = {Statistical Journal of the IAOS},\n  year = {2026},\n  doi = {10.1177/18747655261501357},\n}\n\n\n\n\nWeightflow: Reproducible, recipe-aware survey weighting for official statistics in R\n\n\nFerreira, J. P. Statistical Journal of the IAOS, 2026\n\n\nDOI Preprint\nCitar (BibTeX)@article{ferreira2026weightflow,\n  title = {Weightflow: Reproducible, recipe-aware survey weighting for official statistics in R},\n  author = {Ferreira, J. P.},\n  journal = {Statistical Journal of the IAOS},\n  year = {2026},\n  doi = {10.1177/18747655261484262},\n}\n\n\n\n\nWeighting a census as a non-probability sample: A doubly robust framework for differential undercoverage and the institutional capacity of national statistical offices (Uruguay's 2023 census)\n\n\nFerreira, J. P., & Goyeneche, J. J. Statistical Journal of the IAOS, 2026\n\n\nDOI Preprint\nCitar (BibTeX)@article{ferreira2026census,\n  title = {Weighting a census as a non-probability sample: A doubly robust framework for differential undercoverage and the institutional capacity of national statistical offices (Uruguay's 2023 census)},\n  author = {Ferreira, J. P. and Goyeneche, J. J.},\n  journal = {Statistical Journal of the IAOS},\n  year = {2026},\n  doi = {10.1177/18747655261483350},\n}\n\n\n\n\nTwo Silent Decisions in Weighting an Opt-In Sample Against a Probability Reference Sample\n\n\nFerreira, J. P. Survey Practice, 20, 2026\n\n\nDOI\nCitar (BibTeX)@article{ferreira2026twosilent,\n  title = {Two Silent Decisions in Weighting an Opt-In Sample Against a Probability Reference Sample},\n  author = {Ferreira, J. P.},\n  journal = {Survey Practice},\n  volume = {20},\n  year = {2026},\n  doi = {10.29115/sp-2026-0052},\n}\n\n\n\n\nWeighting the 2023 Uruguay Census: Correcting Omission Through Doubly Robust Estimators\n\n\nBisogno, M., Ferreira, J. P., & Goyeneche, J. J. The Survey Statistician, 93, 84, 2026\n\n\nPágina de la revista\nCitar (BibTeX)@article{bisogno2026census,\n  title = {Weighting the 2023 Uruguay Census: Correcting Omission Through Doubly Robust Estimators},\n  author = {Bisogno, M. and Ferreira, J. P. and Goyeneche, J. J.},\n  journal = {The Survey Statistician},\n  volume = {93},\n  pages = {84},\n  year = {2026},\n}\n\n\n\n\nUruguay adopts a new methodology for its Continuous Household Survey (CHS)\n\n\nFerreira, J. P., & Galmez, M. The Survey Statistician, 86, 64, 2022\n\n\nPágina de la revista\nCitar (BibTeX)@article{ferreira2022chs,\n  title = {Uruguay adopts a new methodology for its Continuous Household Survey (CHS)},\n  author = {Ferreira, J. P. and Galmez, M.},\n  journal = {The Survey Statistician},\n  volume = {86},\n  pages = {64},\n  year = {2022},\n}\n\n\n\n\nDirect domain estimation via regression-tree-assisted estimators in the production of official statistics\n\n\nFerreira, J. P. arXiv, 2026\n\n\nPreprint\nCitar (BibTeX)@misc{ferreira2026domain,\n  title = {Direct domain estimation via regression-tree-assisted estimators in the production of official statistics},\n  author = {Ferreira, J. P.},\n  howpublished = {arXiv},\n  year = {2026},\n  eprint = {2606.08289},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2606.08289},\n}\n\n\n\n\nFrames and Sampling. Chapter 5 of the Handbook of Surveys on Households and Individuals: Foundations and Emerging Approaches (final draft)\n\n\nFerreira, J. P., Rhoda, D. A., Jabkowski, P., & Boulet, C. United Nations Statistics Division, 2026\n\n\nPDF\nCitar (BibTeX)@techreport{ferreira2026frames,\n  title = {Frames and Sampling. Chapter 5 of the Handbook of Surveys on Households and Individuals: Foundations and Emerging Approaches (final draft)},\n  author = {Ferreira, J. P. and Rhoda, D. A. and Jabkowski, P. and Boulet, C.},\n  institution = {United Nations Statistics Division},\n  year = {2026},\n  url = {https://unstats.un.org/UNSDWebsite/statcom/session_57/documents/BG-3k-Handbook_on_Surveys_of_Household_and_Individuals-E.pdf},\n}\n\n\n\n\nA Weighting Framework for the 2023 Population and Housing Census\n\n\nFerreira, J. P., & Goyeneche, J. J. Instituto Nacional de Estadística, Uruguay, 2026\n\n\nPDF\nCitar (BibTeX)@techreport{ferreira2026framework,\n  title = {A Weighting Framework for the 2023 Population and Housing Census},\n  author = {Ferreira, J. P. and Goyeneche, J. J.},\n  institution = {Instituto Nacional de Estadística, Uruguay},\n  year = {2026},\n  url = {https://www5.ine.gub.uy/documents/CENSO%202023/census_omission_weights_report_en.pdf},\n}\n\n\n\n\nMetodología de la Encuesta Continua de Hogares (ECH) 2021\n\n\nFerreira, J. P. Instituto Nacional de Estadística, Uruguay, 2021\n\n\nCitar (BibTeX)@techreport{ferreira2021ech,\n  title = {Metodología de la Encuesta Continua de Hogares (ECH) 2021},\n  author = {Ferreira, J. P.},\n  institution = {Instituto Nacional de Estadística, Uruguay},\n  year = {2021},\n}"
+  },
+  {
+    "objectID": "es/cv.html#software",
+    "href": "es/cv.html#software",
+    "title": "Currículum",
+    "section": "Software",
+    "text": "Software\nweightflow, paquete de R para ponderar encuestas de forma reproducible. En CRAN, licencia MIT. Adoptado por el INE de Uruguay como herramienta oficial de ponderación en 2026."
+  },
+  {
+    "objectID": "es/cv.html#cargos-anteriores",
+    "href": "es/cv.html#cargos-anteriores",
+    "title": "Currículum",
+    "section": "Cargos anteriores",
+    "text": "Cargos anteriores\n\nDocente de Estadística, Universidad Católica del Uruguay, 2012 a 2019.\nProfesor Ayudante, Facultad de Ciencias Económicas y de Administración, Universidad de la República, 2010 a 2018.\nDocente de Muestreo y de Análisis estadístico con R, Facultad de Ciencias Sociales, Universidad de la República, 2014 a 2017.\nAsesor estadístico, Dirección Nacional de Energía, 2013 a 2014.\nConsultor en muestreo y calibración, Comisión Económica para América Latina y el Caribe (CEPAL), 2013."
+  },
+  {
+    "objectID": "es/cv.html#charlas-desde-2022",
+    "href": "es/cv.html#charlas-desde-2022",
+    "title": "Currículum",
+    "section": "Charlas desde 2022",
+    "text": "Charlas desde 2022\n\n\nnoviembre 2026\n\n\n\nweightflow: a declarative, auditable recipe for survey weighting in R\n\n\nuRos2026, Use of R in Official Statistics (INSEE). París\n\n\nLibro de resúmenes\n\n\n\n\n\nnoviembre 2026\n\n\n\n¿A quién no contó el censo? Lecciones de la Encuesta Nacional de Evaluación Censal 2023 de Uruguay\n\n\nSeminario Regional Anual sobre Encuestas de Hogares (CEPAL). Santiago de Chile\n\n\nPresentación\n\n\n\n\n\nnoviembre 2026\n\n\n\nweightflow: ponderación de muestras de encuestas probabilísticas y no probabilísticas con varianzas por replicación que reproducen toda la receta\n\n\nSeminario Regional Anual sobre Encuestas de Hogares (CEPAL). Santiago de Chile\n\n\nPresentación\n\n\n\n\n\noctubre 2026\n\n\n\nPonderar un censo como una muestra no probabilística: la experiencia de Uruguay con la omisión diferencial del Censo 2023\n\n\nRed de Transmisión del Conocimiento, CEA-CEPAL. Virtual\n\n\nPresentación\n\n\n\n\n\nsetiembre 2026\n\n\n\nUso de ponderadores y evaluación de los modos de captura en el Censo 2023\n\n\nXXV Reunión del Comité Ejecutivo de la Conferencia Estadística de las Américas (CEPAL). Santiago de Chile\n\n\nPresentación\n\n\n\n\n\nagosto 2026\n\n\n\nPonderación censal: necesidad de complementar el censo combinado con un censo ponderado y metodología doblemente robusta\n\n\nSexta Reunión de la Conferencia Regional sobre Población y Desarrollo (CEPAL-UNFPA). Montevideo\n\n\nPágina del evento\n\n\n\n\n\njulio 2026\n\n\n\nFrames and Sampling: UN Handbook of Surveys of Households and Individuals, chapter preview\n\n\nISWGHS webinar, United Nations Statistics Division (with D. A. Rhoda). Virtual\n\n\nPágina del evento\n\n\n\n\n\nnoviembre 2024\n\n\n\nEstimadores de calibración/regresión compuestos para estadísticas del mercado de trabajo: aplicación a la Encuesta Continua de Hogares de Uruguay\n\n\nSeminario Regional sobre Innovaciones y Desafíos en Encuestas de Hogares (CEPAL). Santiago de Chile\n\n\nPresentación\n\n\n\n\n\n2024\n\n\n\nInferencia con muestras no probabilísticas: Encuesta Web de voluntarios del diario El Observador\n\n\nVIII Jornadas Nacionales de Estadística (SUE). Montevideo\n\n\nPresentación\n\n\n\n\n\ndiciembre 2023\n\n\n\nLeveraging non-probability samples and organic data for producing public statistics: the experience of INE Uruguay\n\n\nJoint ISWGHS-Global Network webinar, United Nations Statistics Division. Virtual\n\n\nPágina del evento\n\n\n\n\n\noctubre 2023\n\n\n\nDoubly Robust Estimator. Survey of Attitudes of the Population towards Immigrants\n\n\nTechnical meeting on sampling efficiency and coverage (ISWGHS-ECLAC). Santiago de Chile\n\n\nPresentación\n\n\n\n\n\n2023\n\n\n\nEstimación en dominios por medio de estimadores asistidos por árboles de regresión en la producción de estadísticas oficiales\n\n\nSeminario del Instituto de Estadística (IESTA), Udelar. Montevideo\n\n\nPresentación\n\n\n\n\n\nnoviembre 2022\n\n\n\nEstimación de la pobreza: una aproximación a la pobreza total e infantil para Montevideo a nivel de áreas pequeñas\n\n\nSeminario sobre estimación en áreas pequeñas, CEPAL e INE (con G. Presto). Montevideo\n\n\nPresentación\n\n\n\n\n\nnoviembre 2022\n\n\n\nChallenges and experience on implementing mixed-mode in the Continuous Household Survey in Uruguay: future developments\n\n\nISWGHS-ILO webinar on mixed-mode official surveys. Virtual\n\n\nPresentación"
+  },
+  {
+    "objectID": "es/cv.html#premio",
+    "href": "es/cv.html#premio",
+    "title": "Currículum",
+    "section": "Premio",
+    "text": "Premio\nPrimer premio del área Estadística, artículos basados en monografías de grado, Jornadas Académicas de la Facultad de Ciencias Económicas y de Administración, Universidad de la República, 2011."
+  },
+  {
+    "objectID": "es/cv.html#idiomas",
+    "href": "es/cv.html#idiomas",
+    "title": "Currículum",
+    "section": "Idiomas",
+    "text": "Idiomas\nEspañol (nativo), inglés."
+  },
+  {
+    "objectID": "cv.html",
+    "href": "cv.html",
+    "title": "Curriculum vitae",
+    "section": "",
+    "text": "Download the CV (PDF)"
+  },
+  {
+    "objectID": "cv.html#current-positions",
+    "href": "cv.html#current-positions",
+    "title": "Curriculum vitae",
+    "section": "Current positions",
+    "text": "Current positions\n\nDirector, Methodology and Research Division, Instituto Nacional de Estadística (INE), Uruguay. Since 2020; at INE since 2014.\nAssociate Professor (Profesor Adjunto), Institute of Statistics, Universidad de la República. Since 2021."
+  },
+  {
+    "objectID": "cv.html#education",
+    "href": "cv.html#education",
+    "title": "Curriculum vitae",
+    "section": "Education",
+    "text": "Education\n\nPhD in Data Science, Universidad Loyola Andalucía, Spain. In progress since 2022.\nMaster’s in Big Data Analysis and Management, Universidad Europea Miguel de Cervantes, Spain, 2020.\nMaster’s in Applied Statistics, Universidad Nacional de Educación a Distancia (UNED), Spain, 2019.\nBachelor’s Degree in Statistics, Universidad de la República, Uruguay, 2011."
+  },
+  {
+    "objectID": "cv.html#publications",
+    "href": "cv.html#publications",
+    "title": "Curriculum vitae",
+    "section": "Publications",
+    "text": "Publications\n\n\nOne weight for many variables: why multipurpose calibration of non-probability samples needs flexible working models, and what sharing it costs\n\n\nFerreira, J. P. Statistical Journal of the IAOS, 2026\n\n\nDOI\nCite (BibTeX)@article{ferreira2026oneweight,\n  title = {One weight for many variables: why multipurpose calibration of non-probability samples needs flexible working models, and what sharing it costs},\n  author = {Ferreira, J. P.},\n  journal = {Statistical Journal of the IAOS},\n  year = {2026},\n  doi = {10.1177/18747655261501357},\n}\n\n\n\n\nWeightflow: Reproducible, recipe-aware survey weighting for official statistics in R\n\n\nFerreira, J. P. Statistical Journal of the IAOS, 2026\n\n\nDOI Preprint\nCite (BibTeX)@article{ferreira2026weightflow,\n  title = {Weightflow: Reproducible, recipe-aware survey weighting for official statistics in R},\n  author = {Ferreira, J. P.},\n  journal = {Statistical Journal of the IAOS},\n  year = {2026},\n  doi = {10.1177/18747655261484262},\n}\n\n\n\n\nWeighting a census as a non-probability sample: A doubly robust framework for differential undercoverage and the institutional capacity of national statistical offices (Uruguay's 2023 census)\n\n\nFerreira, J. P., & Goyeneche, J. J. Statistical Journal of the IAOS, 2026\n\n\nDOI Preprint\nCite (BibTeX)@article{ferreira2026census,\n  title = {Weighting a census as a non-probability sample: A doubly robust framework for differential undercoverage and the institutional capacity of national statistical offices (Uruguay's 2023 census)},\n  author = {Ferreira, J. P. and Goyeneche, J. J.},\n  journal = {Statistical Journal of the IAOS},\n  year = {2026},\n  doi = {10.1177/18747655261483350},\n}\n\n\n\n\nTwo Silent Decisions in Weighting an Opt-In Sample Against a Probability Reference Sample\n\n\nFerreira, J. P. Survey Practice, 20, 2026\n\n\nDOI\nCite (BibTeX)@article{ferreira2026twosilent,\n  title = {Two Silent Decisions in Weighting an Opt-In Sample Against a Probability Reference Sample},\n  author = {Ferreira, J. P.},\n  journal = {Survey Practice},\n  volume = {20},\n  year = {2026},\n  doi = {10.29115/sp-2026-0052},\n}\n\n\n\n\nWeighting the 2023 Uruguay Census: Correcting Omission Through Doubly Robust Estimators\n\n\nBisogno, M., Ferreira, J. P., & Goyeneche, J. J. The Survey Statistician, 93, 84, 2026\n\n\nJournal page\nCite (BibTeX)@article{bisogno2026census,\n  title = {Weighting the 2023 Uruguay Census: Correcting Omission Through Doubly Robust Estimators},\n  author = {Bisogno, M. and Ferreira, J. P. and Goyeneche, J. J.},\n  journal = {The Survey Statistician},\n  volume = {93},\n  pages = {84},\n  year = {2026},\n}\n\n\n\n\nUruguay adopts a new methodology for its Continuous Household Survey (CHS)\n\n\nFerreira, J. P., & Galmez, M. The Survey Statistician, 86, 64, 2022\n\n\nJournal page\nCite (BibTeX)@article{ferreira2022chs,\n  title = {Uruguay adopts a new methodology for its Continuous Household Survey (CHS)},\n  author = {Ferreira, J. P. and Galmez, M.},\n  journal = {The Survey Statistician},\n  volume = {86},\n  pages = {64},\n  year = {2022},\n}\n\n\n\n\nDirect domain estimation via regression-tree-assisted estimators in the production of official statistics\n\n\nFerreira, J. P. arXiv, 2026\n\n\nPreprint\nCite (BibTeX)@misc{ferreira2026domain,\n  title = {Direct domain estimation via regression-tree-assisted estimators in the production of official statistics},\n  author = {Ferreira, J. P.},\n  howpublished = {arXiv},\n  year = {2026},\n  eprint = {2606.08289},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2606.08289},\n}\n\n\n\n\nFrames and Sampling. Chapter 5 of the Handbook of Surveys on Households and Individuals: Foundations and Emerging Approaches (final draft)\n\n\nFerreira, J. P., Rhoda, D. A., Jabkowski, P., & Boulet, C. United Nations Statistics Division, 2026\n\n\nPDF\nCite (BibTeX)@techreport{ferreira2026frames,\n  title = {Frames and Sampling. Chapter 5 of the Handbook of Surveys on Households and Individuals: Foundations and Emerging Approaches (final draft)},\n  author = {Ferreira, J. P. and Rhoda, D. A. and Jabkowski, P. and Boulet, C.},\n  institution = {United Nations Statistics Division},\n  year = {2026},\n  url = {https://unstats.un.org/UNSDWebsite/statcom/session_57/documents/BG-3k-Handbook_on_Surveys_of_Household_and_Individuals-E.pdf},\n}\n\n\n\n\nA Weighting Framework for the 2023 Population and Housing Census\n\n\nFerreira, J. P., & Goyeneche, J. J. Instituto Nacional de Estadística, Uruguay, 2026\n\n\nPDF\nCite (BibTeX)@techreport{ferreira2026framework,\n  title = {A Weighting Framework for the 2023 Population and Housing Census},\n  author = {Ferreira, J. P. and Goyeneche, J. J.},\n  institution = {Instituto Nacional de Estadística, Uruguay},\n  year = {2026},\n  url = {https://www5.ine.gub.uy/documents/CENSO%202023/census_omission_weights_report_en.pdf},\n}\n\n\n\n\nMetodología de la Encuesta Continua de Hogares (ECH) 2021\n\n\nFerreira, J. P. Instituto Nacional de Estadística, Uruguay, 2021\n\n\nCite (BibTeX)@techreport{ferreira2021ech,\n  title = {Metodología de la Encuesta Continua de Hogares (ECH) 2021},\n  author = {Ferreira, J. P.},\n  institution = {Instituto Nacional de Estadística, Uruguay},\n  year = {2021},\n}"
+  },
+  {
+    "objectID": "cv.html#software",
+    "href": "cv.html#software",
+    "title": "Curriculum vitae",
+    "section": "Software",
+    "text": "Software\nweightflow, R package for reproducible survey weighting. On CRAN, MIT license. Adopted by INE Uruguay as its official weighting tool in 2026."
+  },
+  {
+    "objectID": "cv.html#earlier-positions",
+    "href": "cv.html#earlier-positions",
+    "title": "Curriculum vitae",
+    "section": "Earlier positions",
+    "text": "Earlier positions\n\nLecturer in Statistics, Universidad Católica del Uruguay, 2012 to 2019.\nTeaching Assistant, School of Economics and Administration, Universidad de la República, 2010 to 2018.\nLecturer in Sampling and in Statistical Analysis with R, School of Social Sciences, Universidad de la República, 2014 to 2017.\nStatistical Advisor, National Energy Directorate, Uruguay, 2013 to 2014.\nConsultant in sampling and calibration, Economic Commission for Latin America and the Caribbean (ECLAC), 2013."
+  },
+  {
+    "objectID": "cv.html#talks-since-2022",
+    "href": "cv.html#talks-since-2022",
+    "title": "Curriculum vitae",
+    "section": "Talks since 2022",
+    "text": "Talks since 2022\n\n\nNovember 2026\n\n\n\nweightflow: a declarative, auditable recipe for survey weighting in R\n\n\nuRos2026, Use of R in Official Statistics (INSEE). Paris\n\n\nBook of abstracts\n\n\n\n\n\nNovember 2026\n\n\n\n¿A quién no contó el censo? Lecciones de la Encuesta Nacional de Evaluación Censal 2023 de Uruguay\n\n\nSeminario Regional Anual sobre Encuestas de Hogares (CEPAL). Santiago, Chile\n\n\nSlides\n\n\n\n\n\nNovember 2026\n\n\n\nweightflow: ponderación de muestras de encuestas probabilísticas y no probabilísticas con varianzas por replicación que reproducen toda la receta\n\n\nSeminario Regional Anual sobre Encuestas de Hogares (CEPAL). Santiago, Chile\n\n\nSlides\n\n\n\n\n\nOctober 2026\n\n\n\nPonderar un censo como una muestra no probabilística: la experiencia de Uruguay con la omisión diferencial del Censo 2023\n\n\nRed de Transmisión del Conocimiento, CEA-CEPAL. Online\n\n\nSlides\n\n\n\n\n\nSeptember 2026\n\n\n\nUso de ponderadores y evaluación de los modos de captura en el Censo 2023\n\n\nXXV Reunión del Comité Ejecutivo de la Conferencia Estadística de las Américas (CEPAL). Santiago, Chile\n\n\nSlides\n\n\n\n\n\nAugust 2026\n\n\n\nPonderación censal: necesidad de complementar el censo combinado con un censo ponderado y metodología doblemente robusta\n\n\nSexta Reunión de la Conferencia Regional sobre Población y Desarrollo (CEPAL-UNFPA). Montevideo\n\n\nEvent page\n\n\n\n\n\nJuly 2026\n\n\n\nFrames and Sampling: UN Handbook of Surveys of Households and Individuals, chapter preview\n\n\nISWGHS webinar, United Nations Statistics Division (with D. A. Rhoda). Online\n\n\nEvent page\n\n\n\n\n\nNovember 2024\n\n\n\nEstimadores de calibración/regresión compuestos para estadísticas del mercado de trabajo: aplicación a la Encuesta Continua de Hogares de Uruguay\n\n\nSeminario Regional sobre Innovaciones y Desafíos en Encuestas de Hogares (CEPAL). Santiago, Chile\n\n\nSlides\n\n\n\n\n\n2024\n\n\n\nInferencia con muestras no probabilísticas: Encuesta Web de voluntarios del diario El Observador\n\n\nVIII Jornadas Nacionales de Estadística (SUE). Montevideo\n\n\nSlides\n\n\n\n\n\nDecember 2023\n\n\n\nLeveraging non-probability samples and organic data for producing public statistics: the experience of INE Uruguay\n\n\nJoint ISWGHS-Global Network webinar, United Nations Statistics Division. Online\n\n\nEvent page\n\n\n\n\n\nOctober 2023\n\n\n\nDoubly Robust Estimator. Survey of Attitudes of the Population towards Immigrants\n\n\nTechnical meeting on sampling efficiency and coverage (ISWGHS-ECLAC). Santiago, Chile\n\n\nSlides\n\n\n\n\n\n2023\n\n\n\nEstimación en dominios por medio de estimadores asistidos por árboles de regresión en la producción de estadísticas oficiales\n\n\nSeminario del Instituto de Estadística (IESTA), Udelar. Montevideo\n\n\nSlides\n\n\n\n\n\nNovember 2022\n\n\n\nEstimación de la pobreza: una aproximación a la pobreza total e infantil para Montevideo a nivel de áreas pequeñas\n\n\nSeminario sobre estimación en áreas pequeñas, CEPAL e INE (con G. Presto). Montevideo\n\n\nSlides\n\n\n\n\n\nNovember 2022\n\n\n\nChallenges and experience on implementing mixed-mode in the Continuous Household Survey in Uruguay: future developments\n\n\nISWGHS-ILO webinar on mixed-mode official surveys. Online\n\n\nSlides"
+  },
+  {
+    "objectID": "cv.html#award",
+    "href": "cv.html#award",
+    "title": "Curriculum vitae",
+    "section": "Award",
+    "text": "Award\nFirst prize, Statistics area, articles based on undergraduate theses, Jornadas Académicas, School of Economics and Administration, Universidad de la República, 2011."
+  },
+  {
+    "objectID": "cv.html#languages",
+    "href": "cv.html#languages",
+    "title": "Curriculum vitae",
+    "section": "Languages",
+    "text": "Languages\nSpanish (native), English."
+  },
+  {
+    "objectID": "es/index.html",
+    "href": "es/index.html",
+    "title": "Juan Pablo Ferreira",
+    "section": "",
+    "text": "Trabajo en cómo convertir muestras imperfectas en estadísticas oficiales confiables.\nDirijo la División Metodología e Investigación del Instituto Nacional de Estadística (INE) de Uruguay y soy Profesor Adjunto del Instituto de Estadística de la Universidad de la República.\n\nCorreo Google Scholar ORCID GitHub LinkedIn X"
+  },
+  {
+    "objectID": "es/index.html#trabajos-destacados",
+    "href": "es/index.html#trabajos-destacados",
+    "title": "Juan Pablo Ferreira",
+    "section": "Trabajos destacados",
+    "text": "Trabajos destacados\n\nweightflow\n\nUn paquete de R que escribe todo el proceso de ponderación como una receta auditable y la repite en cada réplica para estimar varianzas. Está en CRAN, y el INE lo adoptó en 2026 como herramienta oficial de ponderación.\nVer el paquete\n\n\n\nCenso 2023 de Uruguay\n\nEl censo omitió a unos grupos más que a otros. Con Juan José Goyeneche lo tratamos como una muestra no probabilística y construimos ponderadores doblemente robustos para corregir la omisión.\nLeer el artículo\n\n\n\nManual de Naciones Unidas\n\nAutor principal del capítulo 5, Frames and Sampling, del nuevo Handbook of Surveys on Households and Individuals, adoptado por la Comisión de Estadística de la ONU en marzo de 2026.\nAbrir el manual (PDF, en inglés)"
+  },
+  {
+    "objectID": "es/index.html#artículos-recientes",
+    "href": "es/index.html#artículos-recientes",
+    "title": "Juan Pablo Ferreira",
+    "section": "Artículos recientes",
+    "text": "Artículos recientes\n\n\nOne weight for many variables: why multipurpose calibration of non-probability samples needs flexible working models, and what sharing it costs\n\n\nFerreira, J. P. Statistical Journal of the IAOS, 2026\n\n\nDOI\nCitar (BibTeX)@article{ferreira2026oneweight,\n  title = {One weight for many variables: why multipurpose calibration of non-probability samples needs flexible working models, and what sharing it costs},\n  author = {Ferreira, J. P.},\n  journal = {Statistical Journal of the IAOS},\n  year = {2026},\n  doi = {10.1177/18747655261501357},\n}\n\n\n\n\nWeightflow: Reproducible, recipe-aware survey weighting for official statistics in R\n\n\nFerreira, J. P. Statistical Journal of the IAOS, 2026\n\n\nDOI Preprint\nCitar (BibTeX)@article{ferreira2026weightflow,\n  title = {Weightflow: Reproducible, recipe-aware survey weighting for official statistics in R},\n  author = {Ferreira, J. P.},\n  journal = {Statistical Journal of the IAOS},\n  year = {2026},\n  doi = {10.1177/18747655261484262},\n}\n\n\n\n\nWeighting a census as a non-probability sample: A doubly robust framework for differential undercoverage and the institutional capacity of national statistical offices (Uruguay's 2023 census)\n\n\nFerreira, J. P., & Goyeneche, J. J. Statistical Journal of the IAOS, 2026\n\n\nDOI Preprint\nCitar (BibTeX)@article{ferreira2026census,\n  title = {Weighting a census as a non-probability sample: A doubly robust framework for differential undercoverage and the institutional capacity of national statistical offices (Uruguay's 2023 census)},\n  author = {Ferreira, J. P. and Goyeneche, J. J.},\n  journal = {Statistical Journal of the IAOS},\n  year = {2026},\n  doi = {10.1177/18747655261483350},\n}\n\n\nToda la investigación"
+  },
+  {
+    "objectID": "es/index.html#charlas-recientes",
+    "href": "es/index.html#charlas-recientes",
+    "title": "Juan Pablo Ferreira",
+    "section": "Charlas recientes",
+    "text": "Charlas recientes\n\n\nnoviembre 2026\n\n\n\nweightflow: a declarative, auditable recipe for survey weighting in R\n\n\nuRos2026, Use of R in Official Statistics (INSEE). París\n\n\nLibro de resúmenes\n\n\n\n\n\nnoviembre 2026\n\n\n\n¿A quién no contó el censo? Lecciones de la Encuesta Nacional de Evaluación Censal 2023 de Uruguay\n\n\nSeminario Regional Anual sobre Encuestas de Hogares (CEPAL). Santiago de Chile\n\n\nPresentación\n\n\n\n\n\nnoviembre 2026\n\n\n\nweightflow: ponderación de muestras de encuestas probabilísticas y no probabilísticas con varianzas por replicación que reproducen toda la receta\n\n\nSeminario Regional Anual sobre Encuestas de Hogares (CEPAL). Santiago de Chile\n\n\nPresentación\n\n\n\nTodas las charlas"
+  },
+  {
+    "objectID": "es/software.html",
+    "href": "es/software.html",
+    "title": "weightflow",
+    "section": "",
+    "text": "Un paquete de R que construye los ponderadores de una encuesta como una receta: se declara cada ajuste en orden y después se estiman todos en una sola llamada. La receta es también el registro de cada decisión, así que los pesos se pueden auditar y reproducir.\nLeer la documentación (en inglés)\nCRAN, código en GitHub, licencia MIT. Escrito con Andrés Gutiérrez (División de Estadísticas de la CEPAL)."
+  },
+  {
+    "objectID": "es/software.html#qué-incluye",
+    "href": "es/software.html#qué-incluye",
+    "title": "weightflow",
+    "section": "Qué incluye",
+    "text": "Qué incluye\n\nLa cascada completa. Elegibilidad desconocida, no respuesta, selección dentro del hogar, calibración, recorte y redondeo.\nVarianzas honestas. Las réplicas bootstrap y jackknife repiten toda la receta, y los errores estándar reflejan cada ajuste.\nMuestras no probabilísticas. Pseudoponderación, imputación masiva y estimadores doblemente robustos que dan un solo peso para todas las variables.\nAprendizaje automático para la no respuesta. Árboles, bosques y boosting, con ajuste cruzado.\nPaneles. Atrición, pesos longitudinales, flujos brutos y estimación compuesta.\n\nFunciona con R base y entrega sus resultados a survey y srvyr."
+  },
+  {
+    "objectID": "es/software.html#ejemplo",
+    "href": "es/software.html#ejemplo",
+    "title": "weightflow",
+    "section": "Ejemplo",
+    "text": "Ejemplo\nLos datos vienen con el paquete.\nlibrary(weightflow)\n\nrecipe &lt;- weighting_spec(sample_one, base_weights = pw) |&gt;\n  step_unknown_eligibility(unknown = unknown_elig, by = \"region\") |&gt;\n  step_drop_ineligible(ineligible = ineligible) |&gt;\n  step_nonresponse(respondent = hh_responded, method = \"weighting_class\",\n                   by = \"region\", cluster = \"household_id\") |&gt;\n  step_select_within(prob = p_within) |&gt;\n  step_nonresponse(respondent = responded, method = \"propensity\",\n                   formula = ~ region + sex + age, engine = \"logit\",\n                   num_classes = 10) |&gt;\n  step_calibrate(method = \"raking\",\n                 margins = list(region = c(table(population$region)),\n                                sex    = c(table(population$sex))))\n\nfitted &lt;- prep(recipe)\nsummary(fitted)\nweights &lt;- collect_weights(fitted)"
+  },
+  {
+    "objectID": "es/software.html#por-dónde-empezar",
+    "href": "es/software.html#por-dónde-empezar",
+    "title": "weightflow",
+    "section": "Por dónde empezar",
+    "text": "Por dónde empezar\n\nDe la muestra a los pesos finales\nUn proceso completo con una encuesta de hogares real\nMuestras no probabilísticas\nEstimación de varianzas\nValidación frente a survey y ReGenesees"
+  },
+  {
+    "objectID": "es/software.html#quién-lo-usa",
+    "href": "es/software.html#quién-lo-usa",
+    "title": "weightflow",
+    "section": "Quién lo usa",
+    "text": "Quién lo usa\nEl Instituto Nacional de Estadística de Uruguay adoptó weightflow en agosto de 2026 como herramienta oficial para ponderar sus encuestas por muestreo."
+  },
+  {
+    "objectID": "es/software.html#cómo-citarlo",
+    "href": "es/software.html#cómo-citarlo",
+    "title": "weightflow",
+    "section": "Cómo citarlo",
+    "text": "Cómo citarlo\nFerreira, J. P. (2026). Weightflow: Reproducible, recipe-aware survey weighting for official statistics in R. Statistical Journal of the IAOS. https://doi.org/10.1177/18747655261484262"
+  },
+  {
+    "objectID": "es/teaching.html",
+    "href": "es/teaching.html",
+    "title": "Docencia",
+    "section": "",
+    "text": "Licenciatura en Estadística, Facultad de Ciencias Económicas y de Administración, desde 2021.\n\nMuestreo II\nMuestreo y Planificación de Encuestas\nCiencia de Datos con R\nIntroducción a los Métodos Estadísticos\n\nTambién estoy escribiendo un texto de muestreo en poblaciones finitas para estos cursos, con ejemplos resueltos en R."
+  },
+  {
+    "objectID": "es/teaching.html#universidad-de-la-república",
+    "href": "es/teaching.html#universidad-de-la-república",
+    "title": "Docencia",
+    "section": "",
+    "text": "Licenciatura en Estadística, Facultad de Ciencias Económicas y de Administración, desde 2021.\n\nMuestreo II\nMuestreo y Planificación de Encuestas\nCiencia de Datos con R\nIntroducción a los Métodos Estadísticos\n\nTambién estoy escribiendo un texto de muestreo en poblaciones finitas para estos cursos, con ejemplos resueltos en R."
+  },
+  {
+    "objectID": "es/teaching.html#cursos-anteriores",
+    "href": "es/teaching.html#cursos-anteriores",
+    "title": "Docencia",
+    "section": "Cursos anteriores",
+    "text": "Cursos anteriores\n\nMuestreo, Maestría en Sociología, Universidad de la República (2014 a 2016)\nAnálisis estadístico para el estudio en Ciencias Sociales usando R, Educación Permanente, Universidad de la República (2015 a 2017)\nEstadística I y II, Universidad Católica del Uruguay (2012 a 2019)"
   },
   {
     "objectID": "research.html",
     "href": "research.html",
     "title": "Research",
     "section": "",
-    "text": "My research focuses on design-based inference and machine-learning-assisted estimators for finite populations, inference from non-probability samples, and small-area estimation, with an emphasis on official statistics."
+    "text": "I study design-based inference and machine-learning-assisted estimators for finite populations, inference from non-probability samples, and small-area estimation. My PhD research at Universidad Loyola Andalucía develops doubly robust estimators whose calibration uses modern prediction methods."
+  },
+  {
+    "objectID": "research.html#peer-reviewed-articles",
+    "href": "research.html#peer-reviewed-articles",
+    "title": "Research",
+    "section": "Peer-reviewed articles",
+    "text": "Peer-reviewed articles\n\n\nOne weight for many variables: why multipurpose calibration of non-probability samples needs flexible working models, and what sharing it costs\n\n\nFerreira, J. P. Statistical Journal of the IAOS, 2026\n\n\nDOI\nCite (BibTeX)@article{ferreira2026oneweight,\n  title = {One weight for many variables: why multipurpose calibration of non-probability samples needs flexible working models, and what sharing it costs},\n  author = {Ferreira, J. P.},\n  journal = {Statistical Journal of the IAOS},\n  year = {2026},\n  doi = {10.1177/18747655261501357},\n}\n\n\n\n\nWeightflow: Reproducible, recipe-aware survey weighting for official statistics in R\n\n\nFerreira, J. P. Statistical Journal of the IAOS, 2026\n\n\nDOI Preprint\nCite (BibTeX)@article{ferreira2026weightflow,\n  title = {Weightflow: Reproducible, recipe-aware survey weighting for official statistics in R},\n  author = {Ferreira, J. P.},\n  journal = {Statistical Journal of the IAOS},\n  year = {2026},\n  doi = {10.1177/18747655261484262},\n}\n\n\n\n\nWeighting a census as a non-probability sample: A doubly robust framework for differential undercoverage and the institutional capacity of national statistical offices (Uruguay's 2023 census)\n\n\nFerreira, J. P., & Goyeneche, J. J. Statistical Journal of the IAOS, 2026\n\n\nDOI Preprint\nCite (BibTeX)@article{ferreira2026census,\n  title = {Weighting a census as a non-probability sample: A doubly robust framework for differential undercoverage and the institutional capacity of national statistical offices (Uruguay's 2023 census)},\n  author = {Ferreira, J. P. and Goyeneche, J. J.},\n  journal = {Statistical Journal of the IAOS},\n  year = {2026},\n  doi = {10.1177/18747655261483350},\n}"
+  },
+  {
+    "objectID": "research.html#other-articles",
+    "href": "research.html#other-articles",
+    "title": "Research",
+    "section": "Other articles",
+    "text": "Other articles\n\n\nTwo Silent Decisions in Weighting an Opt-In Sample Against a Probability Reference Sample\n\n\nFerreira, J. P. Survey Practice, 20, 2026\n\n\nDOI\nCite (BibTeX)@article{ferreira2026twosilent,\n  title = {Two Silent Decisions in Weighting an Opt-In Sample Against a Probability Reference Sample},\n  author = {Ferreira, J. P.},\n  journal = {Survey Practice},\n  volume = {20},\n  year = {2026},\n  doi = {10.29115/sp-2026-0052},\n}\n\n\n\n\nWeighting the 2023 Uruguay Census: Correcting Omission Through Doubly Robust Estimators\n\n\nBisogno, M., Ferreira, J. P., & Goyeneche, J. J. The Survey Statistician, 93, 84, 2026\n\n\nJournal page\nCite (BibTeX)@article{bisogno2026census,\n  title = {Weighting the 2023 Uruguay Census: Correcting Omission Through Doubly Robust Estimators},\n  author = {Bisogno, M. and Ferreira, J. P. and Goyeneche, J. J.},\n  journal = {The Survey Statistician},\n  volume = {93},\n  pages = {84},\n  year = {2026},\n}\n\n\n\n\nUruguay adopts a new methodology for its Continuous Household Survey (CHS)\n\n\nFerreira, J. P., & Galmez, M. The Survey Statistician, 86, 64, 2022\n\n\nJournal page\nCite (BibTeX)@article{ferreira2022chs,\n  title = {Uruguay adopts a new methodology for its Continuous Household Survey (CHS)},\n  author = {Ferreira, J. P. and Galmez, M.},\n  journal = {The Survey Statistician},\n  volume = {86},\n  pages = {64},\n  year = {2022},\n}"
   },
   {
     "objectID": "research.html#preprints",
     "href": "research.html#preprints",
     "title": "Research",
     "section": "Preprints",
-    "text": "Preprints\n\nFerreira, J. P. (2026). Direct domain estimation via regression-tree-assisted estimators in the production of official statistics. arXiv:2606.08289 [stat.ME]. https://arxiv.org/abs/2606.08289\nFerreira, J. P., & Goyeneche, J. J. (2026). Weighting a Census as a Non-Probability Sample: A Doubly Robust Framework for Correcting Differential Undercoverage in Uruguay’s 2023 Census. arXiv:2606.05666 [stat.ME]. https://arxiv.org/abs/2606.05666\nFerreira, J. P. (2026). weightflow: Declarative Staged Survey Weighting and Recipe-Aware Variance Estimation in R. Working paper."
+    "text": "Preprints\n\n\nDirect domain estimation via regression-tree-assisted estimators in the production of official statistics\n\n\nFerreira, J. P. arXiv, 2026\n\n\nPreprint\nCite (BibTeX)@misc{ferreira2026domain,\n  title = {Direct domain estimation via regression-tree-assisted estimators in the production of official statistics},\n  author = {Ferreira, J. P.},\n  howpublished = {arXiv},\n  year = {2026},\n  eprint = {2606.08289},\n  archivePrefix = {arXiv},\n  url = {https://arxiv.org/abs/2606.08289},\n}"
   },
   {
-    "objectID": "research.html#publications",
-    "href": "research.html#publications",
+    "objectID": "research.html#handbook-chapter-and-technical-reports",
+    "href": "research.html#handbook-chapter-and-technical-reports",
     "title": "Research",
-    "section": "Publications",
-    "text": "Publications\n\nBisogno, M., Ferreira, J. P., & Goyeneche, J. J. (2026). Weighting the 2023 Uruguay Census: Correcting Omission Through Doubly Robust Estimators. The Survey Statistician, 93, 84. International Association of Survey Statisticians.\nFerreira, J. P., & Galmez, M. (2022). Uruguay adopts a new methodology for its Continuous Household Survey (CHS). The Survey Statistician, 86, 64. International Association of Survey Statisticians.\nFerreira, J. P. (2021). Metodología de la Encuesta Continua de Hogares (ECH). Instituto Nacional de Estadística (INE), Uruguay."
-  },
-  {
-    "objectID": "research.html#technical-reports",
-    "href": "research.html#technical-reports",
-    "title": "Research",
-    "section": "Technical reports",
-    "text": "Technical reports\n\nWeighting the 2023 Census: Census Omission Weights Report. Instituto Nacional de Estadística (INE), Uruguay. PDF"
-  },
-  {
-    "objectID": "research.html#software",
-    "href": "research.html#software",
-    "title": "Research",
-    "section": "Software",
-    "text": "Software\n\nweightflow: declarative staged survey weighting and recipe-aware variance estimation in R. Documentation · Source"
+    "section": "Handbook chapter and technical reports",
+    "text": "Handbook chapter and technical reports\n\n\nFrames and Sampling. Chapter 5 of the Handbook of Surveys on Households and Individuals: Foundations and Emerging Approaches (final draft)\n\n\nFerreira, J. P., Rhoda, D. A., Jabkowski, P., & Boulet, C. United Nations Statistics Division, 2026\n\n\nPDF\nCite (BibTeX)@techreport{ferreira2026frames,\n  title = {Frames and Sampling. Chapter 5 of the Handbook of Surveys on Households and Individuals: Foundations and Emerging Approaches (final draft)},\n  author = {Ferreira, J. P. and Rhoda, D. A. and Jabkowski, P. and Boulet, C.},\n  institution = {United Nations Statistics Division},\n  year = {2026},\n  url = {https://unstats.un.org/UNSDWebsite/statcom/session_57/documents/BG-3k-Handbook_on_Surveys_of_Household_and_Individuals-E.pdf},\n}\n\n\n\n\nA Weighting Framework for the 2023 Population and Housing Census\n\n\nFerreira, J. P., & Goyeneche, J. J. Instituto Nacional de Estadística, Uruguay, 2026\n\n\nPDF\nCite (BibTeX)@techreport{ferreira2026framework,\n  title = {A Weighting Framework for the 2023 Population and Housing Census},\n  author = {Ferreira, J. P. and Goyeneche, J. J.},\n  institution = {Instituto Nacional de Estadística, Uruguay},\n  year = {2026},\n  url = {https://www5.ine.gub.uy/documents/CENSO%202023/census_omission_weights_report_en.pdf},\n}\n\n\n\n\nMetodología de la Encuesta Continua de Hogares (ECH) 2021\n\n\nFerreira, J. P. Instituto Nacional de Estadística, Uruguay, 2021\n\n\nCite (BibTeX)@techreport{ferreira2021ech,\n  title = {Metodología de la Encuesta Continua de Hogares (ECH) 2021},\n  author = {Ferreira, J. P.},\n  institution = {Instituto Nacional de Estadística, Uruguay},\n  year = {2021},\n}"
   },
   {
     "objectID": "research.html#service",
     "href": "research.html#service",
     "title": "Research",
     "section": "Service",
-    "text": "Service\n\nCommittee member (tribunal), undergraduate thesis on the R package metasurvey (M. Loprete, tutor N. da Silva), Licenciatura en Estadística, Universidad de la República, December 2024."
+    "text": "Service\n\nReviewer for the Statistical Journal of the IAOS (2026).\nExaminer of undergraduate theses in Statistics, Universidad de la República (2023 and 2024), including metasurvey, an R package by Mauro Loprete."
   },
   {
-    "objectID": "research.html#interests",
-    "href": "research.html#interests",
-    "title": "Research",
-    "section": "Interests",
-    "text": "Interests\nSurvey sampling and weighting · official statistics · design-based inference · machine-learning-assisted estimators · inference from non-probability samples · small-area estimation."
-  },
-  {
-    "objectID": "software.html",
-    "href": "software.html",
-    "title": "Software",
+    "objectID": "talks.html",
+    "href": "talks.html",
+    "title": "Talks",
     "section": "",
-    "text": "A dependency-free R package for staged survey weighting: a declarative, pipeable API that chains the full adjustment cascade (unknown eligibility, nonresponse, within-household selection, calibration, including model-assisted calibration) and estimates variances with a bootstrap that re-applies the whole recipe on each replicate.\n\nDocumentation and articles: https://jpferreira33.github.io/weightflow/\nSource code: https://github.com/jpferreira33/weightflow\n\n# install.packages(\"remotes\")\nremotes::install_github(\"jpferreira33/weightflow\")\nThe package reproduces the survey package on the methods they share (post-stratification, raking, GREG) and adds the staged cascade and a recipe-aware bootstrap on top."
-  },
-  {
-    "objectID": "software.html#weightflow",
-    "href": "software.html#weightflow",
-    "title": "Software",
-    "section": "",
-    "text": "A dependency-free R package for staged survey weighting: a declarative, pipeable API that chains the full adjustment cascade (unknown eligibility, nonresponse, within-household selection, calibration, including model-assisted calibration) and estimates variances with a bootstrap that re-applies the whole recipe on each replicate.\n\nDocumentation and articles: https://jpferreira33.github.io/weightflow/\nSource code: https://github.com/jpferreira33/weightflow\n\n# install.packages(\"remotes\")\nremotes::install_github(\"jpferreira33/weightflow\")\nThe package reproduces the survey package on the methods they share (post-stratification, raking, GREG) and adds the staged cascade and a recipe-aware bootstrap on top."
+    "text": "Conference talks, seminars and webinars since 2022. Titles are in the language of the talk.\n\n\nNovember 2026\n\n\n\nweightflow: a declarative, auditable recipe for survey weighting in R\n\n\nuRos2026, Use of R in Official Statistics (INSEE). Paris\n\n\nBook of abstracts\n\n\n\n\n\nNovember 2026\n\n\n\n¿A quién no contó el censo? Lecciones de la Encuesta Nacional de Evaluación Censal 2023 de Uruguay\n\n\nSeminario Regional Anual sobre Encuestas de Hogares (CEPAL). Santiago, Chile\n\n\nSlides\n\n\n\n\n\nNovember 2026\n\n\n\nweightflow: ponderación de muestras de encuestas probabilísticas y no probabilísticas con varianzas por replicación que reproducen toda la receta\n\n\nSeminario Regional Anual sobre Encuestas de Hogares (CEPAL). Santiago, Chile\n\n\nSlides\n\n\n\n\n\nOctober 2026\n\n\n\nPonderar un censo como una muestra no probabilística: la experiencia de Uruguay con la omisión diferencial del Censo 2023\n\n\nRed de Transmisión del Conocimiento, CEA-CEPAL. Online\n\n\nSlides\n\n\n\n\n\nSeptember 2026\n\n\n\nUso de ponderadores y evaluación de los modos de captura en el Censo 2023\n\n\nXXV Reunión del Comité Ejecutivo de la Conferencia Estadística de las Américas (CEPAL). Santiago, Chile\n\n\nSlides\n\n\n\n\n\nAugust 2026\n\n\n\nPonderación censal: necesidad de complementar el censo combinado con un censo ponderado y metodología doblemente robusta\n\n\nSexta Reunión de la Conferencia Regional sobre Población y Desarrollo (CEPAL-UNFPA). Montevideo\n\n\nEvent page\n\n\n\n\n\nJuly 2026\n\n\n\nFrames and Sampling: UN Handbook of Surveys of Households and Individuals, chapter preview\n\n\nISWGHS webinar, United Nations Statistics Division (with D. A. Rhoda). Online\n\n\nEvent page\n\n\n\n\n\nNovember 2024\n\n\n\nEstimadores de calibración/regresión compuestos para estadísticas del mercado de trabajo: aplicación a la Encuesta Continua de Hogares de Uruguay\n\n\nSeminario Regional sobre Innovaciones y Desafíos en Encuestas de Hogares (CEPAL). Santiago, Chile\n\n\nSlides\n\n\n\n\n\n2024\n\n\n\nInferencia con muestras no probabilísticas: Encuesta Web de voluntarios del diario El Observador\n\n\nVIII Jornadas Nacionales de Estadística (SUE). Montevideo\n\n\nSlides\n\n\n\n\n\nDecember 2023\n\n\n\nLeveraging non-probability samples and organic data for producing public statistics: the experience of INE Uruguay\n\n\nJoint ISWGHS-Global Network webinar, United Nations Statistics Division. Online\n\n\nEvent page\n\n\n\n\n\nOctober 2023\n\n\n\nDoubly Robust Estimator. Survey of Attitudes of the Population towards Immigrants\n\n\nTechnical meeting on sampling efficiency and coverage (ISWGHS-ECLAC). Santiago, Chile\n\n\nSlides\n\n\n\n\n\n2023\n\n\n\nEstimación en dominios por medio de estimadores asistidos por árboles de regresión en la producción de estadísticas oficiales\n\n\nSeminario del Instituto de Estadística (IESTA), Udelar. Montevideo\n\n\nSlides\n\n\n\n\n\nNovember 2022\n\n\n\nEstimación de la pobreza: una aproximación a la pobreza total e infantil para Montevideo a nivel de áreas pequeñas\n\n\nSeminario sobre estimación en áreas pequeñas, CEPAL e INE (con G. Presto). Montevideo\n\n\nSlides\n\n\n\n\n\nNovember 2022\n\n\n\nChallenges and experience on implementing mixed-mode in the Continuous Household Survey in Uruguay: future developments\n\n\nISWGHS-ILO webinar on mixed-mode official surveys. Online\n\n\nSlides"
   }
 ]

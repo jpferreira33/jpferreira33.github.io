@@ -1,0 +1,8 @@
+---
+title: "Charlas"
+description: "Charlas y webinars de Juan Pablo Ferreira desde 2022, con las presentaciones."
+---
+
+Congresos, seminarios y webinars desde 2022. Los títulos están en el idioma de cada charla.
+
+{{< talks lang=es >}}

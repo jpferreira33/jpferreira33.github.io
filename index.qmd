@@ -1,52 +1,67 @@
 ---
 title: "Juan Pablo Ferreira"
-about:
-  template: trestles
-  image: profile.png
-  image-shape: rounded
-  links:
-    - icon: mortarboard
-      text: Google Scholar
-      href: https://scholar.google.com/citations?user=b61hYwoAAAAJ&hl=en
-    - icon: person-badge
-      text: ORCID
-      href: https://orcid.org/0000-0002-1884-8187
-    - icon: github
-      text: GitHub
-      href: https://github.com/jpferreira33
-    - icon: linkedin
-      text: LinkedIn
-      href: https://www.linkedin.com/in/juan-pablo-ferreira-4485166b/
-    - icon: twitter
-      text: X
-      href: https://x.com/jpferreira2311
-    - icon: envelope
-      text: Email
-      href: mailto:juanpablo.ferreira@fcea.edu.uy
+body-classes: home
+pagetitle: "Juan Pablo Ferreira: survey sampling, weighting and official statistics"
+description: "Survey statistician in Uruguay. Methodology director at INE, professor at Udelar and author of the R package weightflow."
 ---
 
-I am an Associate Professor at the Institute of Statistics, School of Economics
-and Administration, Universidad de la República (UdelaR), where I teach Survey
-Sampling and Weighting, Data Science, and Introduction to Statistical Methods in
-the Bachelor's Degree in Statistics. Since 2020 I am the Director of Methodology,
-Research, and Projects at the National Institute of Statistics (INE) of Uruguay.
+::: {.hero}
+::: {.hero-text}
+I work on how to turn imperfect samples into reliable official statistics.
 
-I have extensive experience in the design and implementation of statistical
-methodologies for official surveys, and in the production of statistical
-information from administrative data and other alternative sources. My research
-focuses on design-based inference and machine-learning-assisted estimators for
-finite populations, inference from non-probability samples, and small-area
-estimation. I am the author of the R package [weightflow](software.qmd), which
-brings these ideas together in a declarative tool for staged survey weighting
-and variance estimation.
+I direct the Methodology and Research Division at Uruguay's National Institute of Statistics (INE), and I am an Associate Professor at the Institute of Statistics, Universidad de la República.
 
-## Research and professional interests
+::: {.profiles}
+[Email](mailto:juanpablo.ferreira@fcea.edu.uy) [Google Scholar](https://scholar.google.com/citations?user=b61hYwoAAAAJ&hl=en) [ORCID](https://orcid.org/0000-0002-1884-8187) [GitHub](https://github.com/jpferreira33) [LinkedIn](https://www.linkedin.com/in/juan-pablo-ferreira-4485166b/) [X](https://x.com/jpferreira2311)
+:::
+:::
+::: {.hero-photo}
+![](assets/profile.jpg){fig-alt="Juan Pablo Ferreira in profile, in a wood hung with lit lanterns" width=676 height=780}
+:::
+:::
 
-- Survey sampling and weighting
-- Official statistics
-- Design-based inference
-- Machine-learning-assisted estimators
-- Inference from non-probability samples
-- Small-area estimation
+{{< include _includes/weighting.html >}}
 
+## Selected work
 
+::: {.work}
+### weightflow
+
+::: {}
+An R package that writes the whole weighting process as one auditable recipe, and re-runs it in every replicate to estimate variances. It is on CRAN, and [INE Uruguay adopted it](https://www.gub.uy/instituto-nacional-estadistica/comunicacion/noticias/ine-adopta-weightflow-herramienta-oficial-para-ponderacion-encuestas) as its official weighting tool in 2026.
+
+[See the package](software.qmd)
+:::
+:::
+
+::: {.work}
+### Uruguay's 2023 census
+
+::: {}
+The census missed some groups more than others. With Juan José Goyeneche, I treated it as a non-probability sample and built doubly robust weights to correct the undercoverage.
+
+[Read the article](https://doi.org/10.1177/18747655261483350)
+:::
+:::
+
+::: {.work}
+### United Nations Handbook
+
+::: {}
+Lead author of Chapter 5, Frames and Sampling, in the new Handbook of Surveys on Households and Individuals, adopted by the UN Statistical Commission in March 2026.
+
+[Open the Handbook (PDF)](https://unstats.un.org/UNSDWebsite/statcom/session_57/documents/BG-3k-Handbook_on_Surveys_of_Household_and_Individuals-E.pdf)
+:::
+:::
+
+## Recent articles
+
+{{< pubs article limit=3 >}}
+
+[All research](research.qmd)
+
+## Recent talks
+
+{{< talks limit=3 >}}
+
+[All talks](talks.qmd)

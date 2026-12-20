@@ -1,15 +1,67 @@
 ---
-title: "CV"
+title: "Curriculum vitae"
+description: "Curriculum vitae of Juan Pablo Ferreira, survey statistician."
+format:
+  html: default
+  typst:
+    output-file: cv-juan-pablo-ferreira-en.pdf
+    papersize: a4
+    margin: { x: 2cm, y: 1.5cm }
+    fontsize: 9.5pt
+    include-in-header:
+      text: |
+        #set text(hyphenate: false)
+        #show link: set text(fill: rgb("#0f5a6d"))
+        #show heading: set block(above: 1.5em, below: 0.8em)
 ---
 
-A PDF version of my CV is available [here](cv.pdf).
-<!-- Put your cv.pdf in this folder, or remove this page from _quarto.yml. -->
+::: {.content-visible when-format="html"}
+[Download the CV (PDF)](cv-juan-pablo-ferreira-en.pdf){.button}
+:::
+
+::: {.content-visible when-format="typst"}
+**Juan Pablo Ferreira**\
+Montevideo, Uruguay\
+[juanpablo.ferreira@fcea.edu.uy](mailto:juanpablo.ferreira@fcea.edu.uy)\
+[jpferreira33.github.io](https://jpferreira33.github.io), [ORCID 0000-0002-1884-8187](https://orcid.org/0000-0002-1884-8187)
+:::
+
+## Current positions
+
+- **Director, Methodology and Research Division**, Instituto Nacional de Estadística (INE), Uruguay. Since 2020; at INE since 2014.
+- **Associate Professor (Profesor Adjunto)**, Institute of Statistics, Universidad de la República. Since 2021.
 
 ## Education
-- (add here)
 
-## Positions
-- Facultad de Ciencias Económicas y de Administración, Universidad de la República.
+- **PhD in Data Science**, Universidad Loyola Andalucía, Spain. In progress since 2022.
+- **Master's in Big Data Analysis and Management**, Universidad Europea Miguel de Cervantes, Spain, 2020.
+- **Master's in Applied Statistics**, Universidad Nacional de Educación a Distancia (UNED), Spain, 2019.
+- **Bachelor's Degree in Statistics**, Universidad de la República, Uruguay, 2011.
+
+## Publications
+
+{{< pubs all >}}
 
 ## Software
-- `weightflow` — R package for staged survey weighting.
+
+**weightflow**, R package for reproducible survey weighting. On [CRAN](https://CRAN.R-project.org/package=weightflow), MIT license. Adopted by INE Uruguay as its official weighting tool in 2026.
+
+## Earlier positions
+
+- Lecturer in Statistics, Universidad Católica del Uruguay, 2012 to 2019.
+- Teaching Assistant, School of Economics and Administration, Universidad de la República, 2010 to 2018.
+- Lecturer in Sampling and in Statistical Analysis with R, School of Social Sciences, Universidad de la República, 2014 to 2017.
+- Statistical Advisor, National Energy Directorate, Uruguay, 2013 to 2014.
+- Consultant in sampling and calibration, Economic Commission for Latin America and the Caribbean (ECLAC), 2013.
+
+## Talks since 2022
+
+{{< talks >}}
+
+## Award
+
+First prize, Statistics area, articles based on undergraduate theses, Jornadas Académicas, School of Economics and Administration, Universidad de la República, 2011.
+
+## Languages
+
+Spanish (native), English.

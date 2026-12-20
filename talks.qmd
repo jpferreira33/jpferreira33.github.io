@@ -1,0 +1,8 @@
+---
+title: "Talks"
+description: "Talks and webinars by Juan Pablo Ferreira since 2022, with slides."
+---
+
+Conference talks, seminars and webinars since 2022. Titles are in the language of the talk.
+
+{{< talks >}}

@@ -1,0 +1,21 @@
+---
+title: "Teaching"
+description: "Courses taught by Juan Pablo Ferreira in survey sampling, data science and statistics."
+---
+
+## Universidad de la República
+
+Bachelor's Degree in Statistics, School of Economics and Administration, since 2021.
+
+- Sampling II
+- Survey Sampling and Planning
+- Data Science with R
+- Introduction to Statistical Methods
+
+I am also writing a textbook on finite population sampling for these courses, with worked examples in R.
+
+## Earlier courses
+
+- Sampling, Master's in Sociology, Universidad de la República (2014 to 2016)
+- Statistical Analysis for the Social Sciences with R, continuing education, Universidad de la República (2015 to 2017)
+- Statistics I and II, Universidad Católica del Uruguay (2012 to 2019)

@@ -1,0 +1,67 @@
+---
+title: "Juan Pablo Ferreira"
+body-classes: home
+pagetitle: "Juan Pablo Ferreira: muestreo, ponderación y estadística oficial"
+description: "Estadístico uruguayo. Director de metodología en el INE, docente en la Udelar y autor del paquete de R weightflow."
+---
+
+::: {.hero}
+::: {.hero-text}
+Trabajo en cómo convertir muestras imperfectas en estadísticas oficiales confiables.
+
+Dirijo la División Metodología e Investigación del Instituto Nacional de Estadística (INE) de Uruguay y soy Profesor Adjunto del Instituto de Estadística de la Universidad de la República.
+
+::: {.profiles}
+[Correo](mailto:juanpablo.ferreira@fcea.edu.uy) [Google Scholar](https://scholar.google.com/citations?user=b61hYwoAAAAJ&hl=en) [ORCID](https://orcid.org/0000-0002-1884-8187) [GitHub](https://github.com/jpferreira33) [LinkedIn](https://www.linkedin.com/in/juan-pablo-ferreira-4485166b/) [X](https://x.com/jpferreira2311)
+:::
+:::
+::: {.hero-photo}
+![](../assets/profile.jpg){fig-alt="Juan Pablo Ferreira de perfil, en un bosque con faroles encendidos" width=676 height=780}
+:::
+:::
+
+{{< include ../_includes/weighting.html >}}
+
+## Trabajos destacados
+
+::: {.work}
+### weightflow
+
+::: {}
+Un paquete de R que escribe todo el proceso de ponderación como una receta auditable y la repite en cada réplica para estimar varianzas. Está en CRAN, y el [INE lo adoptó](https://www.gub.uy/instituto-nacional-estadistica/comunicacion/noticias/ine-adopta-weightflow-herramienta-oficial-para-ponderacion-encuestas) en 2026 como herramienta oficial de ponderación.
+
+[Ver el paquete](software.qmd)
+:::
+:::
+
+::: {.work}
+### Censo 2023 de Uruguay
+
+::: {}
+El censo omitió a unos grupos más que a otros. Con Juan José Goyeneche lo tratamos como una muestra no probabilística y construimos ponderadores doblemente robustos para corregir la omisión.
+
+[Leer el artículo](https://doi.org/10.1177/18747655261483350)
+:::
+:::
+
+::: {.work}
+### Manual de Naciones Unidas
+
+::: {}
+Autor principal del capítulo 5, Frames and Sampling, del nuevo Handbook of Surveys on Households and Individuals, adoptado por la Comisión de Estadística de la ONU en marzo de 2026.
+
+[Abrir el manual (PDF, en inglés)](https://unstats.un.org/UNSDWebsite/statcom/session_57/documents/BG-3k-Handbook_on_Surveys_of_Household_and_Individuals-E.pdf)
+:::
+:::
+
+## Artículos recientes
+
+{{< pubs article lang=es limit=3 >}}
+
+[Toda la investigación](research.qmd)
+
+## Charlas recientes
+
+{{< talks lang=es limit=3 >}}
+
+[Todas las charlas](talks.qmd)

@@ -1,1 +1,6 @@
 /.quarto/
+.Rhistory
+.RData
+.Rproj.user/
+**/*.quarto_ipynb
+_quarto_internal_scss_error.scss

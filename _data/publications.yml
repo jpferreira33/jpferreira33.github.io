@@ -1,0 +1,79 @@
+# Add new work at the top of its group. Both languages and the PDF CV read this file.
+# group: article | other | preprint | report
+publications:
+  - key: ferreira2026oneweight
+    group: article
+    title: "One weight for many variables: why multipurpose calibration of non-probability samples needs flexible working models, and what sharing it costs"
+    authors: "Ferreira, J. P."
+    journal: "Statistical Journal of the IAOS"
+    year: "2026"
+    doi: "10.1177/18747655261501357"
+  - key: ferreira2026weightflow
+    group: article
+    title: "Weightflow: Reproducible, recipe-aware survey weighting for official statistics in R"
+    authors: "Ferreira, J. P."
+    journal: "Statistical Journal of the IAOS"
+    year: "2026"
+    doi: "10.1177/18747655261484262"
+    arxiv: "2607.08491"
+  - key: ferreira2026census
+    group: article
+    title: "Weighting a census as a non-probability sample: A doubly robust framework for differential undercoverage and the institutional capacity of national statistical offices (Uruguay's 2023 census)"
+    authors: "Ferreira, J. P., & Goyeneche, J. J."
+    journal: "Statistical Journal of the IAOS"
+    year: "2026"
+    doi: "10.1177/18747655261483350"
+    arxiv: "2606.05666"
+  - key: ferreira2026twosilent
+    group: other
+    title: "Two Silent Decisions in Weighting an Opt-In Sample Against a Probability Reference Sample"
+    authors: "Ferreira, J. P."
+    journal: "Survey Practice"
+    volume: "20"
+    year: "2026"
+    doi: "10.29115/sp-2026-0052"
+  - key: bisogno2026census
+    group: other
+    title: "Weighting the 2023 Uruguay Census: Correcting Omission Through Doubly Robust Estimators"
+    authors: "Bisogno, M., Ferreira, J. P., & Goyeneche, J. J."
+    journal: "The Survey Statistician"
+    volume: "93"
+    pages: "84"
+    year: "2026"
+    url: "https://isi-iass.org/home/services/the-survey-statistician/"
+  - key: ferreira2022chs
+    group: other
+    title: "Uruguay adopts a new methodology for its Continuous Household Survey (CHS)"
+    authors: "Ferreira, J. P., & Galmez, M."
+    journal: "The Survey Statistician"
+    volume: "86"
+    pages: "64"
+    year: "2022"
+    url: "https://isi-iass.org/home/services/the-survey-statistician/"
+  - key: ferreira2026domain
+    group: preprint
+    title: "Direct domain estimation via regression-tree-assisted estimators in the production of official statistics"
+    authors: "Ferreira, J. P."
+    journal: "arXiv"
+    year: "2026"
+    arxiv: "2606.08289"
+  - key: ferreira2026frames
+    group: report
+    title: "Frames and Sampling. Chapter 5 of the Handbook of Surveys on Households and Individuals: Foundations and Emerging Approaches (final draft)"
+    authors: "Ferreira, J. P., Rhoda, D. A., Jabkowski, P., & Boulet, C."
+    journal: "United Nations Statistics Division"
+    year: "2026"
+    pdf: "https://unstats.un.org/UNSDWebsite/statcom/session_57/documents/BG-3k-Handbook_on_Surveys_of_Household_and_Individuals-E.pdf"
+  - key: ferreira2026framework
+    group: report
+    title: "A Weighting Framework for the 2023 Population and Housing Census"
+    authors: "Ferreira, J. P., & Goyeneche, J. J."
+    journal: "Instituto Nacional de Estadística, Uruguay"
+    year: "2026"
+    pdf: "https://www5.ine.gub.uy/documents/CENSO%202023/census_omission_weights_report_en.pdf"
+  - key: ferreira2021ech
+    group: report
+    title: "Metodología de la Encuesta Continua de Hogares (ECH) 2021"
+    authors: "Ferreira, J. P."
+    journal: "Instituto Nacional de Estadística, Uruguay"
+    year: "2021"

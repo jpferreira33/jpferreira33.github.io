@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.42">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Talks and webinars by Juan Pablo Ferreira since 2022, with slides.">
+
+<title>Talks – Juan Pablo Ferreira</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<link href="./assets/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b53751a350365c71b6c909e95f209ed1.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-0c32dc6faa7f2d4a5d6682ee8224c50e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-067f1f6449c2453e8a051d9b59e111ad.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Juan Pablo Ferreira","url":"https://jpferreira33.github.io/","email":"mailto:juanpablo.ferreira@fcea.edu.uy","affiliation":[{"@type":"Organization","name":"Instituto Nacional de Estadística, Uruguay"},{"@type":"CollegeOrUniversity","name":"Universidad de la República"}],"knowsAbout":["Survey sampling","Survey weighting","Official statistics","Non-probability samples","Small area estimation"],"sameAs":["https://orcid.org/0000-0002-1884-8187","https://scholar.google.com/citations?user=b61hYwoAAAAJ","https://github.com/jpferreira33","https://www.linkedin.com/in/juan-pablo-ferreira-4485166b/","https://x.com/jpferreira2311"]}
+</script>
+<script>
+// Send the language link to the same page in the other language.
+document.addEventListener("DOMContentLoaded", function () {
+  var other = document.documentElement.lang.slice(0, 2) === "es" ? "en" : "es";
+  if (other === "en") document.querySelectorAll(".navbar-brand, .navbar-brand-container a").forEach(function (a) { a.href = "/es/"; });
+  var alt = document.querySelector('link[rel="alternate"][hreflang="' + other + '"]');
+  if (!alt) return;
+  document.querySelectorAll(".lang-switch").forEach(function (s) {
+    var a = s.closest("a"); if (a) { a.href = new URL(alt.href).pathname; a.hreflang = other; a.lang = other; }
+  });
+});
+</script>
+<link rel="alternate" hreflang="en" href="https://jpferreira33.github.io/talks.html">
+<link rel="alternate" hreflang="es" href="https://jpferreira33.github.io/es/talks.html">
+<link rel="alternate" hreflang="x-default" href="https://jpferreira33.github.io/talks.html">
+
+
+<meta property="og:title" content="Talks – Juan Pablo Ferreira">
+<meta property="og:description" content="Talks and webinars by Juan Pablo Ferreira since 2022, with slides.">
+<meta property="og:image" content="https://jpferreira33.github.io/assets/card.png">
+<meta property="og:site_name" content="Juan Pablo Ferreira">
+<meta property="og:image:alt" content="Juan Pablo Ferreira, survey methodology and official statistics">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+<meta name="twitter:title" content="Talks – Juan Pablo Ferreira">
+<meta name="twitter:description" content="Talks and webinars by Juan Pablo Ferreira since 2022, with slides.">
+<meta name="twitter:image" content="https://jpferreira33.github.io/assets/card.png">
+<meta name="twitter:creator" content="@jpferreira2311">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="Juan Pablo Ferreira, survey methodology and official statistics">
+<meta name="twitter:image-height" content="630">
+<meta name="twitter:image-width" content="1200">
+</head>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Juan Pablo Ferreira</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./research.html"> 
+<span class="menu-text"><span class="nav-en">Research</span></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./software.html"> 
+<span class="menu-text"><span class="nav-en">Software</span></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./talks.html" aria-current="page"> 
+<span class="menu-text"><span class="nav-en">Talks</span></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./teaching.html"> 
+<span class="menu-text"><span class="nav-en">Teaching</span></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./cv.html"> 
+<span class="menu-text"><span class="nav-en">CV</span></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./es/index.html"> 
+<span class="menu-text"><span class="nav-en lang-switch">Español</span></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./es/research.html"> 
+<span class="menu-text"><span class="nav-es">Investigación</span></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./es/software.html"> 
+<span class="menu-text"><span class="nav-es">Software</span></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./es/talks.html"> 
+<span class="menu-text"><span class="nav-es">Charlas</span></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./es/teaching.html"> 
+<span class="menu-text"><span class="nav-es">Docencia</span></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./es/cv.html"> 
+<span class="menu-text"><span class="nav-es">CV</span></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text"><span class="nav-es lang-switch">English</span></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content column-page" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Talks</h1>
+</div>
+
+<div>
+  <div class="description">
+    Talks and webinars by Juan Pablo Ferreira since 2022, with slides.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta column-page">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Conference talks, seminars and webinars since 2022. Titles are in the language of the talk.</p>
+<div class="talk">
+<div class="talk-date">
+November 2026
+</div>
+<div>
+<div class="pub-title">
+<a href="https://r-project.ro/conference2026/uros2026_book_of_abstracts.pdf">weightflow: a declarative, auditable recipe for survey weighting in R</a>
+</div>
+<div class="pub-by">
+uRos2026, Use of R in Official Statistics (INSEE). Paris
+</div>
+<div class="pub-links">
+<a href="https://r-project.ro/conference2026/uros2026_book_of_abstracts.pdf">Book of abstracts</a>
+</div>
+</div>
+</div>
+<div class="talk">
+<div class="talk-date">
+November 2026
+</div>
+<div>
+<div class="pub-title">
+<a href="https://www.cepal.org/sites/default/files/2026-11/1200-juan-pablo-ferreira.pdf">¿A quién no contó el censo? Lecciones de la Encuesta Nacional de Evaluación Censal 2023 de Uruguay</a>
+</div>
+<div class="pub-by">
+Seminario Regional Anual sobre Encuestas de Hogares (CEPAL). Santiago, Chile
+</div>
+<div class="pub-links">
+<a href="https://www.cepal.org/sites/default/files/2026-11/1200-juan-pablo-ferreira.pdf">Slides</a>
+</div>
+</div>
+</div>
+<div class="talk">
+<div class="talk-date">
+November 2026
+</div>
+<div>
+<div class="pub-title">
+<a href="https://www.cepal.org/sites/default/files/2026-11/0930-pablo-ferreira.pdf">weightflow: ponderación de muestras de encuestas probabilísticas y no probabilísticas con varianzas por replicación que reproducen toda la receta</a>
+</div>
+<div class="pub-by">
+Seminario Regional Anual sobre Encuestas de Hogares (CEPAL). Santiago, Chile
+</div>
+<div class="pub-links">
+<a href="https://www.cepal.org/sites/default/files/2026-11/0930-pablo-ferreira.pdf">Slides</a>
+</div>
+</div>
+</div>
+<div class="talk">
+<div class="talk-date">
+October 2026
+</div>
+<div>
+<div class="pub-title">
+<a href="https://rtc-cea.cepal.org/sites/default/files/2026-11/RTC_censo_ponderado_Uruguay.pdf">Ponderar un censo como una muestra no probabilística: la experiencia de Uruguay con la omisión diferencial del Censo 2023</a>
+</div>
+<div class="pub-by">
+Red de Transmisión del Conocimiento, CEA-CEPAL. Online
+</div>
+<div class="pub-links">
+<a href="https://rtc-cea.cepal.org/sites/default/files/2026-11/RTC_censo_ponderado_Uruguay.pdf">Slides</a>
+</div>
+</div>
+</div>
+<div class="talk">
+<div class="talk-date">
+September 2026
+</div>
+<div>
+<div class="pub-title">
+<a href="https://www.cepal.org/sites/default/files/2026-09/2-oa-1615-uso-de-ponderadores-y-evaluacion.pdf">Uso de ponderadores y evaluación de los modos de captura en el Censo 2023</a>
+</div>
+<div class="pub-by">
+XXV Reunión del Comité Ejecutivo de la Conferencia Estadística de las Américas (CEPAL). Santiago, Chile
+</div>
+<div class="pub-links">
+<a href="https://www.cepal.org/sites/default/files/2026-09/2-oa-1615-uso-de-ponderadores-y-evaluacion.pdf">Slides</a>
+</div>
+</div>
+</div>
+<div class="talk">
+<div class="talk-date">
+August 2026
+</div>
+<div>
+<div class="pub-title">
+<a href="https://crpd.cepal.org/6/sites/crpd6/files/se_censo_uruguay.pdf">Ponderación censal: necesidad de complementar el censo combinado con un censo ponderado y metodología doblemente robusta</a>
+</div>
+<div class="pub-by">
+Sexta Reunión de la Conferencia Regional sobre Población y Desarrollo (CEPAL-UNFPA). Montevideo
+</div>
+<div class="pub-links">
+<a href="https://crpd.cepal.org/6/sites/crpd6/files/se_censo_uruguay.pdf">Event page</a>
+</div>
+</div>
+</div>
+<div class="talk">
+<div class="talk-date">
+July 2026
+</div>
+<div>
+<div class="pub-title">
+<a href="https://unstats.un.org/iswghs/Events">Frames and Sampling: UN Handbook of Surveys of Households and Individuals, chapter preview</a>
+</div>
+<div class="pub-by">
+ISWGHS webinar, United Nations Statistics Division (with D. A. Rhoda). Online
+</div>
+<div class="pub-links">
+<a href="https://unstats.un.org/iswghs/Events">Event page</a>
+</div>
+</div>
+</div>
+<div class="talk">
+<div class="talk-date">
+November 2024
+</div>
+<div>
+<div class="pub-title">
+<a href="https://www.cepal.org/sites/default/files/presentations/estadisticas-mercado-trabajo_ine_juan_ferreira.pdf">Estimadores de calibración/regresión compuestos para estadísticas del mercado de trabajo: aplicación a la Encuesta Continua de Hogares de Uruguay</a>
+</div>
+<div class="pub-by">
+Seminario Regional sobre Innovaciones y Desafíos en Encuestas de Hogares (CEPAL). Santiago, Chile
+</div>
+<div class="pub-links">
+<a href="https://www.cepal.org/sites/default/files/presentations/estadisticas-mercado-trabajo_ine_juan_ferreira.pdf">Slides</a>
+</div>
+</div>
+</div>
+<div class="talk">
+<div class="talk-date">
+2024
+</div>
+<div>
+<div class="pub-title">
+<a href="https://drive.google.com/file/d/1xoBWvzokhA5EAfPbmYYC9rahzSjNm9Wu/view?usp=share_link">Inferencia con muestras no probabilísticas: Encuesta Web de voluntarios del diario El Observador</a>
+</div>
+<div class="pub-by">
+VIII Jornadas Nacionales de Estadística (SUE). Montevideo
+</div>
+<div class="pub-links">
+<a href="https://drive.google.com/file/d/1xoBWvzokhA5EAfPbmYYC9rahzSjNm9Wu/view?usp=share_link">Slides</a>
+</div>
+</div>
+</div>
+<div class="talk">
+<div class="talk-date">
+December 2023
+</div>
+<div>
+<div class="pub-title">
+<a href="https://unstats.un.org/capacity-development/global-network-of-data-officers-and-statisticians/meetings-and-events/">Leveraging non-probability samples and organic data for producing public statistics: the experience of INE Uruguay</a>
+</div>
+<div class="pub-by">
+Joint ISWGHS-Global Network webinar, United Nations Statistics Division. Online
+</div>
+<div class="pub-links">
+<a href="https://unstats.un.org/capacity-development/global-network-of-data-officers-and-statisticians/meetings-and-events/">Event page</a>
+</div>
+</div>
+</div>
+<div class="talk">
+<div class="talk-date">
+October 2023
+</div>
+<div>
+<div class="pub-title">
+<a href="https://unstats.un.org/iswghs/events/innovative-approaches-to-improve-sampling-efficiency/Session-3-4-NON-prob-JP.pdf">Doubly Robust Estimator. Survey of Attitudes of the Population towards Immigrants</a>
+</div>
+<div class="pub-by">
+Technical meeting on sampling efficiency and coverage (ISWGHS-ECLAC). Santiago, Chile
+</div>
+<div class="pub-links">
+<a href="https://unstats.un.org/iswghs/events/innovative-approaches-to-improve-sampling-efficiency/Session-3-4-NON-prob-JP.pdf">Slides</a>
+</div>
+</div>
+</div>
+<div class="talk">
+<div class="talk-date">
+2023
+</div>
+<div>
+<div class="pub-title">
+<a href="https://drive.google.com/file/d/1IKNf1mZp7xtQBcHfDWQOvDTpFspeV-Wt/view?usp=share_link">Estimación en dominios por medio de estimadores asistidos por árboles de regresión en la producción de estadísticas oficiales</a>
+</div>
+<div class="pub-by">
+Seminario del Instituto de Estadística (IESTA), Udelar. Montevideo
+</div>
+<div class="pub-links">
+<a href="https://drive.google.com/file/d/1IKNf1mZp7xtQBcHfDWQOvDTpFspeV-Wt/view?usp=share_link">Slides</a>
+</div>
+</div>
+</div>
+<div class="talk">
+<div class="talk-date">
+November 2022
+</div>
+<div>
+<div class="pub-title">
+<a href="https://cepal.org/sites/default/files/presentations/seminario-sae-uruguay-ine-uruguay-gaston-presto-juan-ferreira.pdf">Estimación de la pobreza: una aproximación a la pobreza total e infantil para Montevideo a nivel de áreas pequeñas</a>
+</div>
+<div class="pub-by">
+Seminario sobre estimación en áreas pequeñas, CEPAL e INE (con G. Presto). Montevideo
+</div>
+<div class="pub-links">
+<a href="https://cepal.org/sites/default/files/presentations/seminario-sae-uruguay-ine-uruguay-gaston-presto-juan-ferreira.pdf">Slides</a>
+</div>
+</div>
+</div>
+<div class="talk">
+<div class="talk-date">
+November 2022
+</div>
+<div>
+<div class="pub-title">
+<a href="https://unstats.un.org/iswghs/events/mixed-mode-webinar/mix_mode_Uruguay.pdf">Challenges and experience on implementing mixed-mode in the Continuous Household Survey in Uruguay: future developments</a>
+</div>
+<div class="pub-by">
+ISWGHS-ILO webinar on mixed-mode official surveys. Online
+</div>
+<div class="pub-links">
+<a href="https://unstats.un.org/iswghs/events/mixed-mode-webinar/mix_mode_Uruguay.pdf">Slides</a>
+</div>
+</div>
+</div>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const disableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'prefetch';
+    }
+  }
+  const enableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'stylesheet';
+    }
+  }
+  const manageTransitions = (selector, allowTransitions) => {
+    const els = window.document.querySelectorAll(selector);
+    for (let i=0; i < els.length; i++) {
+      const el = els[i];
+      if (allowTransitions) {
+        el.classList.remove('notransition');
+      } else {
+        el.classList.add('notransition');
+      }
+    }
+  }
+  const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+    const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+    const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+    let newTheme = '';
+    if(darkModeDefault) {
+      newTheme = isAlternate ? baseTheme : alternateTheme;
+    } else {
+      newTheme = isAlternate ? alternateTheme : baseTheme;
+    }
+    const changeGiscusTheme = () => {
+      // From: https://github.com/giscus/giscus/issues/336
+      const sendMessage = (message) => {
+        const iframe = document.querySelector('iframe.giscus-frame');
+        if (!iframe) return;
+        iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+      }
+      sendMessage({
+        setConfig: {
+          theme: newTheme
+        }
+      });
+    }
+    const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+    if (isGiscussLoaded) {
+      changeGiscusTheme();
+    }
+  }
+  const toggleColorMode = (alternate) => {
+    // Switch the stylesheets
+    const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+    manageTransitions('#quarto-margin-sidebar .nav-link', false);
+    if (alternate) {
+      enableStylesheet(alternateStylesheets);
+      for (const sheetNode of alternateStylesheets) {
+        if (sheetNode.id === "quarto-bootstrap") {
+          toggleBodyColorMode(sheetNode);
+        }
+      }
+    } else {
+      disableStylesheet(alternateStylesheets);
+      toggleBodyColorPrimary();
+    }
+    manageTransitions('#quarto-margin-sidebar .nav-link', true);
+    // Switch the toggles
+    const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+    for (let i=0; i < toggles.length; i++) {
+      const toggle = toggles[i];
+      if (toggle) {
+        if (alternate) {
+          toggle.classList.add("alternate");     
+        } else {
+          toggle.classList.remove("alternate");
+        }
+      }
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455)
+    if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+      manageTransitions("body", false);
+      window.scrollTo(0, 1);
+      setTimeout(() => {
+        window.scrollTo(0, 0);
+        manageTransitions("body", true);
+      }, 40);  
+    }
+  }
+  const isFileUrl = () => { 
+    return window.location.protocol === 'file:';
+  }
+  const hasAlternateSentinel = () => {  
+    let styleSentinel = getColorSchemeSentinel();
+    if (styleSentinel !== null) {
+      return styleSentinel === "alternate";
+    } else {
+      return false;
+    }
+  }
+  const setStyleSentinel = (alternate) => {
+    const value = alternate ? "alternate" : "default";
+    if (!isFileUrl()) {
+      window.localStorage.setItem("quarto-color-scheme", value);
+    } else {
+      localAlternateSentinel = value;
+    }
+  }
+  const getColorSchemeSentinel = () => {
+    if (!isFileUrl()) {
+      const storageValue = window.localStorage.getItem("quarto-color-scheme");
+      return storageValue != null ? storageValue : localAlternateSentinel;
+    } else {
+      return localAlternateSentinel;
+    }
+  }
+  const darkModeDefault = false;
+  let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+  // Dark / light mode switch
+  window.quartoToggleColorScheme = () => {
+    // Read the current dark / light value 
+    let toAlternate = !hasAlternateSentinel();
+    toggleColorMode(toAlternate);
+    setStyleSentinel(toAlternate);
+    toggleGiscusIfUsed(toAlternate, darkModeDefault);
+  };
+  // Ensure there is a toggle, if there isn't float one in the top right
+  if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+    const a = window.document.createElement('a');
+    a.classList.add('top-right');
+    a.classList.add('quarto-color-scheme-toggle');
+    a.href = "";
+    a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+    const i = window.document.createElement("i");
+    i.classList.add('bi');
+    a.appendChild(i);
+    window.document.body.appendChild(a);
+  }
+  // Switch to dark mode if need be
+  if (hasAlternateSentinel()) {
+    toggleColorMode(true);
+  } else {
+    toggleColorMode(false);
+  }
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/jpferreira33\.github\.io");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Juan Pablo Ferreira, Montevideo, Uruguay</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p><a href="mailto:juanpablo.ferreira@fcea.edu.uy">juanpablo.ferreira@fcea.edu.uy</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

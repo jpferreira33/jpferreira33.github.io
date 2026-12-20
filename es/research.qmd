@@ -1,0 +1,27 @@
+---
+title: "Investigación"
+description: "Artículos, preprints e informes de Juan Pablo Ferreira sobre ponderación de encuestas, muestras no probabilísticas y estimación en dominios."
+---
+
+Investigo la inferencia basada en el diseño y los estimadores asistidos por aprendizaje automático para poblaciones finitas, la inferencia con muestras no probabilísticas y la estimación en áreas pequeñas. Mi doctorado, en la Universidad Loyola Andalucía, desarrolla estimadores doblemente robustos con calibración basada en métodos modernos de predicción.
+
+## Artículos arbitrados
+
+{{< pubs article lang=es >}}
+
+## Otros artículos
+
+{{< pubs other lang=es >}}
+
+## Preprints
+
+{{< pubs preprint lang=es >}}
+
+## Capítulo de manual e informes técnicos
+
+{{< pubs report lang=es >}}
+
+## Evaluación académica
+
+- Revisor del *Statistical Journal of the IAOS* (2026).
+- Integrante de tribunales de trabajos finales de la Licenciatura en Estadística, Universidad de la República (2023 y 2024), entre ellos el de *metasurvey*, paquete de R de Mauro Loprete.

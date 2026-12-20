@@ -1,0 +1,67 @@
+---
+title: "Currículum"
+description: "Currículum de Juan Pablo Ferreira, estadístico especializado en encuestas."
+format:
+  html: default
+  typst:
+    output-file: cv-juan-pablo-ferreira-es.pdf
+    papersize: a4
+    margin: { x: 2cm, y: 1.5cm }
+    fontsize: 9.5pt
+    include-in-header:
+      text: |
+        #set text(hyphenate: false)
+        #show link: set text(fill: rgb("#0f5a6d"))
+        #show heading: set block(above: 1.5em, below: 0.8em)
+---
+
+::: {.content-visible when-format="html"}
+[Descargar el CV (PDF)](cv-juan-pablo-ferreira-es.pdf){.button}
+:::
+
+::: {.content-visible when-format="typst"}
+**Juan Pablo Ferreira**\
+Montevideo, Uruguay\
+[juanpablo.ferreira@fcea.edu.uy](mailto:juanpablo.ferreira@fcea.edu.uy)\
+[jpferreira33.github.io](https://jpferreira33.github.io), [ORCID 0000-0002-1884-8187](https://orcid.org/0000-0002-1884-8187)
+:::
+
+## Cargos actuales
+
+- **Director de la División Metodología e Investigación**, Instituto Nacional de Estadística (INE), Uruguay. Desde 2020; en el INE desde 2014.
+- **Profesor Adjunto**, Instituto de Estadística, Universidad de la República. Desde 2021.
+
+## Formación
+
+- **Doctorado en Ciencia de Datos**, Universidad Loyola Andalucía, España. En curso desde 2022.
+- **Máster en Análisis y Gestión de Grandes Volúmenes de Datos: Big Data**, Universidad Europea Miguel de Cervantes, España, 2020.
+- **Máster en Estadística Aplicada**, Universidad Nacional de Educación a Distancia (UNED), España, 2019.
+- **Licenciatura en Estadística**, Universidad de la República, Uruguay, 2011.
+
+## Publicaciones
+
+{{< pubs all lang=es >}}
+
+## Software
+
+**weightflow**, paquete de R para ponderar encuestas de forma reproducible. En [CRAN](https://CRAN.R-project.org/package=weightflow), licencia MIT. Adoptado por el INE de Uruguay como herramienta oficial de ponderación en 2026.
+
+## Cargos anteriores
+
+- Docente de Estadística, Universidad Católica del Uruguay, 2012 a 2019.
+- Profesor Ayudante, Facultad de Ciencias Económicas y de Administración, Universidad de la República, 2010 a 2018.
+- Docente de Muestreo y de Análisis estadístico con R, Facultad de Ciencias Sociales, Universidad de la República, 2014 a 2017.
+- Asesor estadístico, Dirección Nacional de Energía, 2013 a 2014.
+- Consultor en muestreo y calibración, Comisión Económica para América Latina y el Caribe (CEPAL), 2013.
+
+## Charlas desde 2022
+
+{{< talks lang=es >}}
+
+## Premio
+
+Primer premio del área Estadística, artículos basados en monografías de grado, Jornadas Académicas de la Facultad de Ciencias Económicas y de Administración, Universidad de la República, 2011.
+
+## Idiomas
+
+Español (nativo), inglés.

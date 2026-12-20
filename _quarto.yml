@@ -1,27 +1,52 @@
 project:
   type: website
   output-dir: docs
+  render: ["*.qmd", "es/*.qmd"]
+  resources: ["assets/fonts/*", "assets/card.png"]
 
 website:
   title: "Juan Pablo Ferreira"
-  description: "Survey methodology, sampling, and statistical software"
+  description: "Survey sampling, weighting and inference for official statistics. Author of the R package weightflow."
+  site-url: https://jpferreira33.github.io
+  favicon: assets/favicon.svg
+  search: false
+  open-graph: true
+  twitter-card:
+    creator: "@jpferreira2311"
+    card-style: summary_large_image
+  image: assets/card.png
+  image-alt: "Juan Pablo Ferreira, survey methodology and official statistics"
+  # Both languages live in this one menu. The CSS shows only the items of the
+  # current page's language (classes nav-en / nav-es, see styles.scss).
   navbar:
+    title: "Juan Pablo Ferreira"
     right:
-      - text: About
-        href: index.qmd
-      - text: Software
-        href: software.qmd
-      - text: Research
-        href: research.qmd
-      - icon: github
-        href: https://github.com/jpferreira33
-      - icon: envelope
-        href: mailto:juanpablo.ferreira@fcea.edu.uy
+      - { text: "[Research]{.nav-en}", href: research.qmd }
+      - { text: "[Software]{.nav-en}", href: software.qmd }
+      - { text: "[Talks]{.nav-en}", href: talks.qmd }
+      - { text: "[Teaching]{.nav-en}", href: teaching.qmd }
+      - { text: "[CV]{.nav-en}", href: cv.qmd }
+      - { text: "[Español]{.nav-en .lang-switch}", href: es/index.qmd }
+      - { text: "[Investigación]{.nav-es}", href: es/research.qmd }
+      - { text: "[Software]{.nav-es}", href: es/software.qmd }
+      - { text: "[Charlas]{.nav-es}", href: es/talks.qmd }
+      - { text: "[Docencia]{.nav-es}", href: es/teaching.qmd }
+      - { text: "[CV]{.nav-es}", href: es/cv.qmd }
+      - { text: "[English]{.nav-es .lang-switch}", href: index.qmd }
   page-footer:
-    center: "© 2026 Juan Pablo Ferreira · Built with Quarto"
+    left: "Juan Pablo Ferreira, Montevideo, Uruguay"
+    right: "[juanpablo.ferreira@fcea.edu.uy](mailto:juanpablo.ferreira@fcea.edu.uy)"
+
+lang: en
+shortcodes: [_lua/lists.lua]
+filters: [_lua/alternates.lua]
 
 format:
   html:
-    theme: [cosmo, styles.scss]
+    theme:
+      light: [cosmo, _theme-light.scss, styles.scss]
+      dark: [cosmo, _theme-dark.scss, styles.scss]
     toc: false
     page-layout: full
+    anchor-sections: false
+    include-in-header: _includes/head.html
