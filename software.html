@@ -6,8 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="weightflow is an R package for reproducible, auditable survey weighting with variances that re-run the whole recipe.">
 
-<title>Software – Juan Pablo Ferreira</title>
+<title>weightflow – Juan Pablo Ferreira</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -59,33 +60,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
+<link href="./assets/favicon.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/clipboard/clipboard.min.js"></script>
-<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="site_libs/quarto-search/fuse.min.js"></script>
-<script src="site_libs/quarto-search/quarto-search.js"></script>
-<meta name="quarto:offset" content="./">
 <script src="site_libs/quarto-html/quarto.js"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b53751a350365c71b6c909e95f209ed1.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-c307ab02a481d69aefa52e246aa49f77.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-0c32dc6faa7f2d4a5d6682ee8224c50e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-067f1f6449c2453e8a051d9b59e111ad.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
-  "location": "navbar",
-  "copy-button": false,
-  "collapse-after": 3,
-  "panel-placement": "end",
-  "type": "overlay",
-  "limit": 50,
-  "keyboard-shortcut": [
-    "f",
-    "/",
-    "s"
-  ],
-  "show-item-context": false,
   "language": {
     "search-no-results-text": "No results",
     "search-matching-documents-text": "matching documents",
@@ -100,8 +87,41 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Juan Pablo Ferreira","url":"https://jpferreira33.github.io/","email":"mailto:juanpablo.ferreira@fcea.edu.uy","affiliation":[{"@type":"Organization","name":"Instituto Nacional de Estadística, Uruguay"},{"@type":"CollegeOrUniversity","name":"Universidad de la República"}],"knowsAbout":["Survey sampling","Survey weighting","Official statistics","Non-probability samples","Small area estimation"],"sameAs":["https://orcid.org/0000-0002-1884-8187","https://scholar.google.com/citations?user=b61hYwoAAAAJ","https://github.com/jpferreira33","https://www.linkedin.com/in/juan-pablo-ferreira-4485166b/","https://x.com/jpferreira2311"]}
+</script>
+<script>
+// Send the language link to the same page in the other language.
+document.addEventListener("DOMContentLoaded", function () {
+  var other = document.documentElement.lang.slice(0, 2) === "es" ? "en" : "es";
+  if (other === "en") document.querySelectorAll(".navbar-brand, .navbar-brand-container a").forEach(function (a) { a.href = "/es/"; });
+  var alt = document.querySelector('link[rel="alternate"][hreflang="' + other + '"]');
+  if (!alt) return;
+  document.querySelectorAll(".lang-switch").forEach(function (s) {
+    var a = s.closest("a"); if (a) { a.href = new URL(alt.href).pathname; a.hreflang = other; a.lang = other; }
+  });
+});
+</script>
+<link rel="alternate" hreflang="en" href="https://jpferreira33.github.io/software.html">
+<link rel="alternate" hreflang="es" href="https://jpferreira33.github.io/es/software.html">
+<link rel="alternate" hreflang="x-default" href="https://jpferreira33.github.io/software.html">
 
 
+<meta property="og:title" content="weightflow – Juan Pablo Ferreira">
+<meta property="og:description" content="weightflow is an R package for reproducible, auditable survey weighting with variances that re-run the whole recipe.">
+<meta property="og:image" content="https://jpferreira33.github.io/assets/card.png">
+<meta property="og:site_name" content="Juan Pablo Ferreira">
+<meta property="og:image:alt" content="Juan Pablo Ferreira, survey methodology and official statistics">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+<meta name="twitter:title" content="weightflow – Juan Pablo Ferreira">
+<meta name="twitter:description" content="weightflow is an R package for reproducible, auditable survey weighting with variances that re-run the whole recipe.">
+<meta name="twitter:image" content="https://jpferreira33.github.io/assets/card.png">
+<meta name="twitter:creator" content="@jpferreira2311">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="Juan Pablo Ferreira, survey methodology and official statistics">
+<meta name="twitter:image-height" content="630">
+<meta name="twitter:image-width" content="1200">
 </head>
 
 <body class="nav-fixed">
@@ -115,37 +135,63 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <span class="navbar-title">Juan Pablo Ferreira</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="./index.html"> 
-<span class="menu-text">About</span></a>
+    <a class="nav-link" href="./research.html"> 
+<span class="menu-text"><span class="nav-en">Research</span></span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="./software.html" aria-current="page"> 
-<span class="menu-text">Software</span></a>
+<span class="menu-text"><span class="nav-en">Software</span></span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./research.html"> 
-<span class="menu-text">Research</span></a>
+    <a class="nav-link" href="./talks.html"> 
+<span class="menu-text"><span class="nav-en">Talks</span></span></a>
   </li>  
-  <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/jpferreira33"> <i class="bi bi-github" role="img">
-</i> 
-<span class="menu-text"></span></a>
+  <li class="nav-item">
+    <a class="nav-link" href="./teaching.html"> 
+<span class="menu-text"><span class="nav-en">Teaching</span></span></a>
   </li>  
-  <li class="nav-item compact">
-    <a class="nav-link" href="mailto:juanpablo.ferreira@fcea.edu.uy"> <i class="bi bi-envelope" role="img">
-</i> 
-<span class="menu-text"></span></a>
+  <li class="nav-item">
+    <a class="nav-link" href="./cv.html"> 
+<span class="menu-text"><span class="nav-en">CV</span></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./es/index.html"> 
+<span class="menu-text"><span class="nav-en lang-switch">Español</span></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./es/research.html"> 
+<span class="menu-text"><span class="nav-es">Investigación</span></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./es/software.html"> 
+<span class="menu-text"><span class="nav-es">Software</span></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./es/talks.html"> 
+<span class="menu-text"><span class="nav-es">Charlas</span></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./es/teaching.html"> 
+<span class="menu-text"><span class="nav-es">Docencia</span></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./es/cv.html"> 
+<span class="menu-text"><span class="nav-es">CV</span></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text"><span class="nav-es lang-switch">English</span></span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
 </div>
       </div> <!-- /container-fluid -->
     </nav>
@@ -160,9 +206,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Software</h1>
+<h1 class="title">weightflow</h1>
 </div>
 
+<div>
+  <div class="description">
+    weightflow is an R package for reproducible, auditable survey weighting with variances that re-run the whole recipe.
+  </div>
+</div>
 
 
 <div class="quarto-title-meta column-page">
@@ -177,16 +228,60 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="weightflow" class="level2">
-<h2 class="anchored" data-anchor-id="weightflow">weightflow</h2>
-<p>A dependency-free R package for <strong>staged survey weighting</strong>: a declarative, pipeable API that chains the full adjustment cascade (unknown eligibility, nonresponse, within-household selection, calibration, including model-assisted calibration) and estimates variances with a bootstrap that re-applies the whole recipe on each replicate.</p>
+<p>An R package that builds survey weights as a recipe: you declare each adjustment in order, then estimate them all in one call. The recipe is also the record of every decision, so the weights can be audited and reproduced.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"weightflow"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><a href="https://jpferreira33.github.io/weightflow/" class="button">Read the documentation</a></p>
+<p><a href="https://CRAN.R-project.org/package=weightflow">CRAN</a>, <a href="https://github.com/jpferreira33/weightflow">source code on GitHub</a>, MIT license. Written with Andrés Gutiérrez (ECLAC Statistics Division).</p>
+<section id="what-it-covers" class="level2">
+<h2 data-anchor-id="what-it-covers">What it covers</h2>
 <ul>
-<li><strong>Documentation and articles:</strong> <a href="https://jpferreira33.github.io/weightflow/" class="uri">https://jpferreira33.github.io/weightflow/</a></li>
-<li><strong>Source code:</strong> <a href="https://github.com/jpferreira33/weightflow" class="uri">https://github.com/jpferreira33/weightflow</a></li>
+<li><strong>The full cascade.</strong> Unknown eligibility, nonresponse, selection within the household, calibration, trimming and rounding.</li>
+<li><strong>Honest variances.</strong> Bootstrap and jackknife replicates repeat the whole recipe, so standard errors reflect every adjustment.</li>
+<li><strong>Non-probability samples.</strong> Pseudo-weighting, mass imputation and doubly robust estimators that yield one weight for all variables.</li>
+<li><strong>Machine learning for nonresponse.</strong> Trees, forests and boosting, with cross-fitting.</li>
+<li><strong>Panels.</strong> Attrition, longitudinal weights, gross flows and composite estimation.</li>
 </ul>
-<div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># install.packages("remotes")</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"jpferreira33/weightflow"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>The package reproduces the <code>survey</code> package on the methods they share (post-stratification, raking, GREG) and adds the staged cascade and a recipe-aware bootstrap on top.</p>
+<p>It runs on base R and hands its results to <code>survey</code> and <code>srvyr</code>.</p>
+</section>
+<section id="example" class="level2">
+<h2 data-anchor-id="example">Example</h2>
+<p>The data come with the package.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(weightflow)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>recipe <span class="ot">&lt;-</span> <span class="fu">weighting_spec</span>(sample_one, <span class="at">base_weights =</span> pw) <span class="sc">|&gt;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_unknown_eligibility</span>(<span class="at">unknown =</span> unknown_elig, <span class="at">by =</span> <span class="st">"region"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_drop_ineligible</span>(<span class="at">ineligible =</span> ineligible) <span class="sc">|&gt;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_nonresponse</span>(<span class="at">respondent =</span> hh_responded, <span class="at">method =</span> <span class="st">"weighting_class"</span>,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>                   <span class="at">by =</span> <span class="st">"region"</span>, <span class="at">cluster =</span> <span class="st">"household_id"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_select_within</span>(<span class="at">prob =</span> p_within) <span class="sc">|&gt;</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_nonresponse</span>(<span class="at">respondent =</span> responded, <span class="at">method =</span> <span class="st">"propensity"</span>,</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>                   <span class="at">formula =</span> <span class="sc">~</span> region <span class="sc">+</span> sex <span class="sc">+</span> age, <span class="at">engine =</span> <span class="st">"logit"</span>,</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>                   <span class="at">num_classes =</span> <span class="dv">10</span>) <span class="sc">|&gt;</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_calibrate</span>(<span class="at">method =</span> <span class="st">"raking"</span>,</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>                 <span class="at">margins =</span> <span class="fu">list</span>(<span class="at">region =</span> <span class="fu">c</span>(<span class="fu">table</span>(population<span class="sc">$</span>region)),</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>                                <span class="at">sex    =</span> <span class="fu">c</span>(<span class="fu">table</span>(population<span class="sc">$</span>sex))))</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>fitted <span class="ot">&lt;-</span> <span class="fu">prep</span>(recipe)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fitted)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>weights <span class="ot">&lt;-</span> <span class="fu">collect_weights</span>(fitted)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="where-to-start" class="level2">
+<h2 data-anchor-id="where-to-start">Where to start</h2>
+<ul>
+<li><a href="https://jpferreira33.github.io/weightflow/articles/quickstart.html">From raw sample to final weights</a></li>
+<li><a href="https://jpferreira33.github.io/weightflow/articles/ech-case-study.html">A full pipeline on a real household survey</a></li>
+<li><a href="https://jpferreira33.github.io/weightflow/articles/nonprobability-samples.html">Non-probability samples</a></li>
+<li><a href="https://jpferreira33.github.io/weightflow/articles/variance-estimation.html">Variance estimation</a></li>
+<li><a href="https://jpferreira33.github.io/weightflow/articles/validation.html">Validation against survey and ReGenesees</a></li>
+</ul>
+</section>
+<section id="who-uses-it" class="level2">
+<h2 data-anchor-id="who-uses-it">Who uses it</h2>
+<p>Uruguay’s National Institute of Statistics <a href="https://www.gub.uy/instituto-nacional-estadistica/comunicacion/noticias/ine-adopta-weightflow-herramienta-oficial-para-ponderacion-encuestas">adopted weightflow</a> in August 2026 as its official tool for weighting sample surveys.</p>
+</section>
+<section id="how-to-cite-it" class="level2">
+<h2 data-anchor-id="how-to-cite-it">How to cite it</h2>
+<p>Ferreira, J. P. (2026). Weightflow: Reproducible, recipe-aware survey weighting for official statistics in R. <em>Statistical Journal of the IAOS</em>. <a href="https://doi.org/10.1177/18747655261484262" class="uri">https://doi.org/10.1177/18747655261484262</a></p>
 
 
 </section>
@@ -212,13 +307,150 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
     }
   }
   toggleBodyColorPrimary();  
-  const icon = "";
-  const anchorJS = new window.AnchorJS();
-  anchorJS.options = {
-    placement: 'right',
-    icon: icon
+  const disableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'prefetch';
+    }
+  }
+  const enableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'stylesheet';
+    }
+  }
+  const manageTransitions = (selector, allowTransitions) => {
+    const els = window.document.querySelectorAll(selector);
+    for (let i=0; i < els.length; i++) {
+      const el = els[i];
+      if (allowTransitions) {
+        el.classList.remove('notransition');
+      } else {
+        el.classList.add('notransition');
+      }
+    }
+  }
+  const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+    const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+    const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+    let newTheme = '';
+    if(darkModeDefault) {
+      newTheme = isAlternate ? baseTheme : alternateTheme;
+    } else {
+      newTheme = isAlternate ? alternateTheme : baseTheme;
+    }
+    const changeGiscusTheme = () => {
+      // From: https://github.com/giscus/giscus/issues/336
+      const sendMessage = (message) => {
+        const iframe = document.querySelector('iframe.giscus-frame');
+        if (!iframe) return;
+        iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+      }
+      sendMessage({
+        setConfig: {
+          theme: newTheme
+        }
+      });
+    }
+    const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+    if (isGiscussLoaded) {
+      changeGiscusTheme();
+    }
+  }
+  const toggleColorMode = (alternate) => {
+    // Switch the stylesheets
+    const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+    manageTransitions('#quarto-margin-sidebar .nav-link', false);
+    if (alternate) {
+      enableStylesheet(alternateStylesheets);
+      for (const sheetNode of alternateStylesheets) {
+        if (sheetNode.id === "quarto-bootstrap") {
+          toggleBodyColorMode(sheetNode);
+        }
+      }
+    } else {
+      disableStylesheet(alternateStylesheets);
+      toggleBodyColorPrimary();
+    }
+    manageTransitions('#quarto-margin-sidebar .nav-link', true);
+    // Switch the toggles
+    const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+    for (let i=0; i < toggles.length; i++) {
+      const toggle = toggles[i];
+      if (toggle) {
+        if (alternate) {
+          toggle.classList.add("alternate");     
+        } else {
+          toggle.classList.remove("alternate");
+        }
+      }
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455)
+    if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+      manageTransitions("body", false);
+      window.scrollTo(0, 1);
+      setTimeout(() => {
+        window.scrollTo(0, 0);
+        manageTransitions("body", true);
+      }, 40);  
+    }
+  }
+  const isFileUrl = () => { 
+    return window.location.protocol === 'file:';
+  }
+  const hasAlternateSentinel = () => {  
+    let styleSentinel = getColorSchemeSentinel();
+    if (styleSentinel !== null) {
+      return styleSentinel === "alternate";
+    } else {
+      return false;
+    }
+  }
+  const setStyleSentinel = (alternate) => {
+    const value = alternate ? "alternate" : "default";
+    if (!isFileUrl()) {
+      window.localStorage.setItem("quarto-color-scheme", value);
+    } else {
+      localAlternateSentinel = value;
+    }
+  }
+  const getColorSchemeSentinel = () => {
+    if (!isFileUrl()) {
+      const storageValue = window.localStorage.getItem("quarto-color-scheme");
+      return storageValue != null ? storageValue : localAlternateSentinel;
+    } else {
+      return localAlternateSentinel;
+    }
+  }
+  const darkModeDefault = false;
+  let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+  // Dark / light mode switch
+  window.quartoToggleColorScheme = () => {
+    // Read the current dark / light value 
+    let toAlternate = !hasAlternateSentinel();
+    toggleColorMode(toAlternate);
+    setStyleSentinel(toAlternate);
+    toggleGiscusIfUsed(toAlternate, darkModeDefault);
   };
-  anchorJS.add('.anchored');
+  // Ensure there is a toggle, if there isn't float one in the top right
+  if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+    const a = window.document.createElement('a');
+    a.classList.add('top-right');
+    a.classList.add('quarto-color-scheme-toggle');
+    a.href = "";
+    a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+    const i = window.document.createElement("i");
+    i.classList.add('bi');
+    a.appendChild(i);
+    window.document.body.appendChild(a);
+  }
+  // Switch to dark mode if need be
+  if (hasAlternateSentinel()) {
+    toggleColorMode(true);
+  } else {
+    toggleColorMode(false);
+  }
   const isCodeAnnotation = (el) => {
     for (const clz of el.classList) {
       if (clz.startsWith('code-annotation-')) {                     
@@ -282,7 +514,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
   }
     var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
     var mailtoRegex = new RegExp(/^mailto:/);
-      var filterRegex = new RegExp('/' + window.location.host + '/');
+      var filterRegex = new RegExp("https:\/\/jpferreira33\.github\.io");
     var isInternal = (href) => {
         return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
     }
@@ -613,14 +845,14 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-      &nbsp;
-    </div>   
+<p>Juan Pablo Ferreira, Montevideo, Uruguay</p>
+</div>   
     <div class="nav-footer-center">
-<p>© 2026 Juan Pablo Ferreira · Built with Quarto</p>
-</div>
-    <div class="nav-footer-right">
       &nbsp;
     </div>
+    <div class="nav-footer-right">
+<p><a href="mailto:juanpablo.ferreira@fcea.edu.uy">juanpablo.ferreira@fcea.edu.uy</a></p>
+</div>
   </div>
 </footer>
 
