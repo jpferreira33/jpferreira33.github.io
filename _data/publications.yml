@@ -5,7 +5,6 @@ publications:
     group: review
     title: "Double Robustness Does Not Carry Over to Domains: Checking and Correcting One Weight for a Nonprobability Sample"
     authors: "Ferreira, J. P., & Rueda, M. M."
-    journal: "Journal of Survey Statistics and Methodology"
     year: "2026"
   - key: ferreira2026oneweight
     group: article

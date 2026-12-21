@@ -39,9 +39,8 @@ local function pub(e, t, html)
   local doi, ax, pdf, url = val(e, "doi"), val(e, "arxiv"), val(e, "pdf"), val(e, "url")
   local main = doi and "https://doi.org/" .. doi or (ax and "https://arxiv.org/abs/" .. ax) or pdf
   local title = pandoc.Str(val(e, "title"))
-  local venue = pandoc.Inlines{ pandoc.Emph(pandoc.Str(val(e, "journal"))) }
   local review = val(e, "group") == "review"
-  if review then venue:insert(1, pandoc.Str(t.review .. ", ")) end
+  local venue = review and pandoc.Inlines{ pandoc.Str(t.review) } or pandoc.Inlines{ pandoc.Emph(pandoc.Str(val(e, "journal"))) }
   if val(e, "volume") then venue:insert(pandoc.Str(", " .. val(e, "volume"))) end
   if val(e, "pages") then venue:insert(pandoc.Str(", " .. val(e, "pages"))) end
   if not html then
