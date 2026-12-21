@@ -8,4 +8,6 @@ Sitio personal en inglés y español, hecho con [Quarto](https://quarto.org).
 
 Las listas, las citas BibTeX y los CV en PDF se generan solos a partir de esos datos.
 
-Para verlo localmente: `quarto preview`. Para publicar: `quarto render`, y subir los cambios, incluida la carpeta `docs/`, a `main`.
+Para verlo localmente: `quarto preview`.
+
+Para publicar: `quarto publish gh-pages`. El sitio público se sirve desde la rama `gh-pages`, no desde `main`.
