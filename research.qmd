@@ -55,7 +55,7 @@ Opt-in web panels, volunteer surveys and even a census that misses some groups m
 
 - **Theory.** [One weight for many variables](https://doi.org/10.1177/18747655261501357): why multipurpose calibration needs flexible working models, and what sharing one weight costs.
 - **Practice.** [Two silent decisions](https://doi.org/10.29115/sp-2026-0052) that change the results when an opt-in sample is weighted against a probability reference sample.
-- **Domains.** [Double robustness does not carry over to domains](#under-review), with María del Mar Rueda: one weight can be right for the national total and wrong for every region, and a check before release shows where.
+- **Domains.** [Double robustness does not carry over to domains](#under-review), with María del Mar Rueda (University of Granada): one weight can be right for the national total and wrong for every region, and a check before release shows where.
 - **A census.** [Uruguay's 2023 census weighted as a non-probability sample](https://doi.org/10.1177/18747655261483350), with doubly robust weights for differential undercoverage.
 - **Applications.** A volunteer web survey of the newspaper El Observador (2024) and a survey of attitudes towards immigrants (2023). See [Talks](talks.qmd).
 - **Software.** Pseudo-weighting, mass imputation and doubly robust estimators in [weightflow](https://jpferreira33.github.io/weightflow/articles/nonprobability-samples.html).
