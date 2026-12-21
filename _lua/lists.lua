@@ -2,9 +2,9 @@
 -- They print the entries of _data/publications.yml and _data/talks.yml.
 local S = pandoc.utils.stringify
 local T = {
-  en = { pdf="PDF", pre="Preprint", journal="Journal page", cite="Cite (BibTeX)", slides="Slides", abstracts="Book of abstracts", page="Event page",
+  en = { pdf="PDF", pre="Preprint", review="Under review", journal="Journal page", cite="Cite (BibTeX)", slides="Slides", abstracts="Book of abstracts", page="Event page",
     m={"January","February","March","April","May","June","July","August","September","October","November","December"} },
-  es = { pdf="PDF", pre="Preprint", journal="Página de la revista", cite="Citar (BibTeX)", slides="Presentación", abstracts="Libro de resúmenes", page="Página del evento",
+  es = { pdf="PDF", pre="Preprint", review="En revisión", journal="Página de la revista", cite="Citar (BibTeX)", slides="Presentación", abstracts="Libro de resúmenes", page="Página del evento",
     m={"enero","febrero","marzo","abril","mayo","junio","julio","agosto","setiembre","octubre","noviembre","diciembre"} } }
 
 local function load(name)
@@ -40,15 +40,19 @@ local function pub(e, t, html)
   local main = doi and "https://doi.org/" .. doi or (ax and "https://arxiv.org/abs/" .. ax) or pdf
   local title = pandoc.Str(val(e, "title"))
   local venue = pandoc.Inlines{ pandoc.Emph(pandoc.Str(val(e, "journal"))) }
+  local review = val(e, "group") == "review"
+  if review then venue:insert(1, pandoc.Str(t.review .. ", ")) end
   if val(e, "volume") then venue:insert(pandoc.Str(", " .. val(e, "volume"))) end
   if val(e, "pages") then venue:insert(pandoc.Str(", " .. val(e, "pages"))) end
   if not html then
     local p = authors(val(e, "authors")); p:insert(pandoc.Str(" (" .. val(e, "year") .. "). "))
+    if review then p = authors(val(e, "authors")); p:insert(pandoc.Str(" ")) end
     p:insert(main and pandoc.Link(title, main) or title); p:insert(pandoc.Str(". ")); p:extend(venue); p:insert(pandoc.Str("."))
     if doi then p:insert(pandoc.Str(" doi:" .. doi)) elseif ax then p:insert(pandoc.Str(" arXiv:" .. ax)) end
     return pandoc.Para(p)
   end
-  local by = authors(val(e, "authors")); by:insert(pandoc.Str(" ")); by:extend(venue); by:insert(pandoc.Str(", " .. val(e, "year")))
+  local by = authors(val(e, "authors")); by:insert(pandoc.Str(" ")); by:extend(venue)
+  if not review then by:insert(pandoc.Str(", " .. val(e, "year"))) end
   local links = pandoc.Inlines{}
   local function add(txt, href) links:insert(pandoc.Link(txt, href)); links:insert(pandoc.Space()) end
   if doi then add("DOI", "https://doi.org/" .. doi) end
@@ -59,7 +63,7 @@ local function pub(e, t, html)
   return pandoc.Div({
     pandoc.Div(pandoc.Plain(main and pandoc.Link(title, main) or title), {class="pub-title"}),
     pandoc.Div(pandoc.Plain(by), {class="pub-by"}),
-    pandoc.Div({ pandoc.Plain(links), pandoc.RawBlock("html", "<details><summary>" .. t.cite .. "</summary><pre>" .. b .. "</pre></details>") }, {class="pub-links"})
+    review and pandoc.Div({}) or pandoc.Div({ pandoc.Plain(links), pandoc.RawBlock("html", "<details><summary>" .. t.cite .. "</summary><pre>" .. b .. "</pre></details>") }, {class="pub-links"})
   }, {class="pub"})
 end
 

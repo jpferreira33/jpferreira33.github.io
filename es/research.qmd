@@ -3,7 +3,51 @@ title: "Investigación"
 description: "Artículos, preprints e informes de Juan Pablo Ferreira sobre ponderación de encuestas, muestras no probabilísticas y estimación en dominios."
 ---
 
-Investigo la inferencia basada en el diseño y los estimadores asistidos por aprendizaje automático para poblaciones finitas, la inferencia con muestras no probabilísticas y la estimación en áreas pequeñas. Mi doctorado, en la Universidad Loyola Andalucía, desarrolla estimadores doblemente robustos con calibración basada en métodos modernos de predicción.
+Trabajo en metodología de encuestas: muestreo, ponderación e inferencia en poblaciones finitas. El objetivo común es una estadística oficial más precisa y menos sesgada, que combine la inferencia clásica basada en el diseño con el aprendizaje automático moderno. Coordino esta línea en el Laboratorio de Muestreo del Instituto de Estadística (IESTA) de la Universidad de la República y la aplico en el Instituto Nacional de Estadística.
+
+Mi tesis doctoral, en la Universidad Loyola Andalucía, estudia estimadores doblemente robustos asistidos por modelos de calibración basados en métodos modernos de predicción, para la inferencia con muestras no probabilísticas.
+
+## Líneas de investigación
+
+::: {.work}
+### Muestras no probabilísticas
+
+::: {}
+Paneles de voluntarios, encuestas abiertas y censos con cobertura desigual, ponderados con métodos doblemente robustos. [Más abajo](#muestras-no-probabilísticas-y-ponderadores-doblemente-robustos).
+:::
+:::
+
+::: {.work}
+### Aprendizaje automático en la estimación basada en el diseño
+
+::: {}
+Árboles de regresión, bosques aleatorios y boosting como modelos de trabajo dentro de estimadores basados en el diseño y de ajustes por no respuesta, con ajuste cruzado para que las estimaciones conserven sus garantías.
+:::
+:::
+
+::: {.work}
+### Dominios y áreas pequeñas
+
+::: {}
+Estimaciones confiables donde la muestra es escasa: estimación directa en dominios asistida por árboles de regresión, estimación de la pobreza total e infantil en áreas pequeñas de Montevideo e indicadores territoriales.
+:::
+:::
+
+::: {.work}
+### Encuestas de hogares y censos
+
+::: {}
+El diseño de la Encuesta Continua de Hogares desde 2021, un panel rotativo con captura mixta presencial y telefónica, estimado con estimadores de regresión compuestos. También la ponderación del Censo 2023 y el capítulo 5 del manual de la ONU sobre encuestas de hogares.
+:::
+:::
+
+::: {.work}
+### Ponderación reproducible
+
+::: {}
+Ponderadores construidos como una receta auditable, con varianzas que repiten cada ajuste. Es la idea detrás de [weightflow](software.qmd).
+:::
+:::
 
 ## Muestras no probabilísticas y ponderadores doblemente robustos
 
@@ -11,6 +55,7 @@ Los paneles web de voluntarios, las encuestas abiertas e incluso un censo que om
 
 - **Teoría.** [Un solo peso para muchas variables](https://doi.org/10.1177/18747655261501357): por qué la calibración multipropósito necesita modelos flexibles y cuánto cuesta compartir un mismo peso.
 - **Práctica.** [Dos decisiones silenciosas](https://doi.org/10.29115/sp-2026-0052) que cambian los resultados al ponderar una muestra de voluntarios contra una muestra probabilística de referencia.
+- **Dominios.** [La doble robustez no se traslada a los dominios](#en-revisión), con María del Mar Rueda: un mismo peso puede acertar en el total nacional y errar en cada región, y un control antes de difundir muestra dónde.
 - **Un censo.** [El Censo 2023 de Uruguay ponderado como muestra no probabilística](https://doi.org/10.1177/18747655261483350), con ponderadores doblemente robustos para la omisión diferencial.
 - **Aplicaciones.** La encuesta web de voluntarios del diario El Observador (2024) y la encuesta de actitudes hacia los inmigrantes (2023). Ver [Charlas](talks.qmd).
 - **Software.** Pseudoponderación, imputación masiva y estimadores doblemente robustos en [weightflow](https://jpferreira33.github.io/weightflow/articles/nonprobability-samples.html) (en inglés).
@@ -22,6 +67,10 @@ Los paneles web de voluntarios, las encuestas abiertas e incluso un censo que om
 ## Otros artículos
 
 {{< pubs other lang=es >}}
+
+## En revisión
+
+{{< pubs review lang=es >}}
 
 ## Preprints
 

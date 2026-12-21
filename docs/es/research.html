@@ -190,13 +190,48 @@ document.addEventListener("DOMContentLoaded", function () {
 </header>
 
 
-<p>Investigo la inferencia basada en el diseño y los estimadores asistidos por aprendizaje automático para poblaciones finitas, la inferencia con muestras no probabilísticas y la estimación en áreas pequeñas. Mi doctorado, en la Universidad Loyola Andalucía, desarrolla estimadores doblemente robustos con calibración basada en métodos modernos de predicción.</p>
+<p>Trabajo en metodología de encuestas: muestreo, ponderación e inferencia en poblaciones finitas. El objetivo común es una estadística oficial más precisa y menos sesgada, que combine la inferencia clásica basada en el diseño con el aprendizaje automático moderno. Coordino esta línea en el Laboratorio de Muestreo del Instituto de Estadística (IESTA) de la Universidad de la República y la aplico en el Instituto Nacional de Estadística.</p>
+<p>Mi tesis doctoral, en la Universidad Loyola Andalucía, estudia estimadores doblemente robustos asistidos por modelos de calibración basados en métodos modernos de predicción, para la inferencia con muestras no probabilísticas.</p>
+<section id="líneas-de-investigación" class="level2">
+<h2 data-anchor-id="líneas-de-investigación">Líneas de investigación</h2>
+<section id="muestras-no-probabilísticas" class="level3 work">
+<h3 data-anchor-id="muestras-no-probabilísticas">Muestras no probabilísticas</h3>
+<div>
+<p>Paneles de voluntarios, encuestas abiertas y censos con cobertura desigual, ponderados con métodos doblemente robustos. <a href="#muestras-no-probabilísticas-y-ponderadores-doblemente-robustos">Más abajo</a>.</p>
+</div>
+</section>
+<section id="aprendizaje-automático-en-la-estimación-basada-en-el-diseño" class="level3 work">
+<h3 data-anchor-id="aprendizaje-automático-en-la-estimación-basada-en-el-diseño">Aprendizaje automático en la estimación basada en el diseño</h3>
+<div>
+<p>Árboles de regresión, bosques aleatorios y boosting como modelos de trabajo dentro de estimadores basados en el diseño y de ajustes por no respuesta, con ajuste cruzado para que las estimaciones conserven sus garantías.</p>
+</div>
+</section>
+<section id="dominios-y-áreas-pequeñas" class="level3 work">
+<h3 data-anchor-id="dominios-y-áreas-pequeñas">Dominios y áreas pequeñas</h3>
+<div>
+<p>Estimaciones confiables donde la muestra es escasa: estimación directa en dominios asistida por árboles de regresión, estimación de la pobreza total e infantil en áreas pequeñas de Montevideo e indicadores territoriales.</p>
+</div>
+</section>
+<section id="encuestas-de-hogares-y-censos" class="level3 work">
+<h3 data-anchor-id="encuestas-de-hogares-y-censos">Encuestas de hogares y censos</h3>
+<div>
+<p>El diseño de la Encuesta Continua de Hogares desde 2021, un panel rotativo con captura mixta presencial y telefónica, estimado con estimadores de regresión compuestos. También la ponderación del Censo 2023 y el capítulo 5 del manual de la ONU sobre encuestas de hogares.</p>
+</div>
+</section>
+<section id="ponderación-reproducible" class="level3 work">
+<h3 data-anchor-id="ponderación-reproducible">Ponderación reproducible</h3>
+<div>
+<p>Ponderadores construidos como una receta auditable, con varianzas que repiten cada ajuste. Es la idea detrás de <a href="../es/software.html">weightflow</a>.</p>
+</div>
+</section>
+</section>
 <section id="muestras-no-probabilísticas-y-ponderadores-doblemente-robustos" class="level2">
 <h2 data-anchor-id="muestras-no-probabilísticas-y-ponderadores-doblemente-robustos">Muestras no probabilísticas y ponderadores doblemente robustos</h2>
 <p>Los paneles web de voluntarios, las encuestas abiertas e incluso un censo que omite a unos grupos más que a otros no son muestras probabilísticas. Combino un modelo de quién participa con un modelo para la variable de interés, de modo que la estimación es válida si cualquiera de los dos es correcto. El resultado es un único ponderador doblemente robusto que sirve para todas las variables de la encuesta.</p>
 <ul>
 <li><strong>Teoría.</strong> <a href="https://doi.org/10.1177/18747655261501357">Un solo peso para muchas variables</a>: por qué la calibración multipropósito necesita modelos flexibles y cuánto cuesta compartir un mismo peso.</li>
 <li><strong>Práctica.</strong> <a href="https://doi.org/10.29115/sp-2026-0052">Dos decisiones silenciosas</a> que cambian los resultados al ponderar una muestra de voluntarios contra una muestra probabilística de referencia.</li>
+<li><strong>Dominios.</strong> <a href="#en-revisión">La doble robustez no se traslada a los dominios</a>, con María del Mar Rueda: un mismo peso puede acertar en el total nacional y errar en cada región, y un control antes de difundir muestra dónde.</li>
 <li><strong>Un censo.</strong> <a href="https://doi.org/10.1177/18747655261483350">El Censo 2023 de Uruguay ponderado como muestra no probabilística</a>, con ponderadores doblemente robustos para la omisión diferencial.</li>
 <li><strong>Aplicaciones.</strong> La encuesta web de voluntarios del diario El Observador (2024) y la encuesta de actitudes hacia los inmigrantes (2023). Ver <a href="../es/talks.html">Charlas</a>.</li>
 <li><strong>Software.</strong> Pseudoponderación, imputación masiva y estimadores doblemente robustos en <a href="https://jpferreira33.github.io/weightflow/articles/nonprobability-samples.html">weightflow</a> (en inglés).</li>
@@ -316,6 +351,20 @@ Uruguay adopts a new methodology for its Continuous Household Survey (CHS)
   pages = {64},
   year = {2022},
 }</pre></details>
+</div>
+</div>
+</section>
+<section id="en-revisión" class="level2">
+<h2 data-anchor-id="en-revisión">En revisión</h2>
+<div class="pub">
+<div class="pub-title">
+Double Robustness Does Not Carry Over to Domains: Checking and Correcting One Weight for a Nonprobability Sample
+</div>
+<div class="pub-by">
+<strong>Ferreira, J. P.</strong>, &amp; Rueda, M. M. En revisión, <em>Journal of Survey Statistics and Methodology</em>
+</div>
+<div>
+
 </div>
 </div>
 </section>

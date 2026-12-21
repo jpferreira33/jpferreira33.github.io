@@ -9,7 +9,7 @@ description: "Survey statistician in Uruguay. Methodology director at INE, profe
 ::: {.hero-text}
 I work on how to turn imperfect samples into reliable official statistics.
 
-I direct the Methodology and Research Division at Uruguay's National Institute of Statistics (INE), and I am an Associate Professor at the Institute of Statistics, Universidad de la República.
+I direct the Methodology and Research Division at Uruguay's National Institute of Statistics (INE), and I am an Assistant Professor at the Institute of Statistics, Universidad de la República.
 
 ::: {.profiles}
 [Email](mailto:juanpablo.ferreira@fcea.edu.uy) [Google Scholar](https://scholar.google.com/citations?user=b61hYwoAAAAJ&hl=en) [ORCID](https://orcid.org/0000-0002-1884-8187) [GitHub](https://github.com/jpferreira33) [LinkedIn](https://www.linkedin.com/in/juan-pablo-ferreira-4485166b/) [X](https://x.com/jpferreira2311)

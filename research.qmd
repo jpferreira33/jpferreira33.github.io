@@ -3,7 +3,51 @@ title: "Research"
 description: "Articles, preprints and reports by Juan Pablo Ferreira on survey weighting, non-probability samples and domain estimation."
 ---
 
-I study design-based inference and machine-learning-assisted estimators for finite populations, inference from non-probability samples, and small-area estimation. My PhD research at Universidad Loyola Andalucía develops doubly robust estimators whose calibration uses modern prediction methods.
+I work in survey methodology: sampling, weighting and inference for finite populations. The common aim is official statistics that are more precise and less biased, combining classical design-based inference with modern machine learning. I lead this line at the Sampling Laboratory of the Institute of Statistics (IESTA), Universidad de la República, and apply it at Uruguay's National Institute of Statistics.
+
+My PhD thesis, at Universidad Loyola Andalucía, studies doubly robust estimators assisted by calibration models built with modern prediction methods, for inference from non-probability samples.
+
+## Research lines
+
+::: {.work}
+### Non-probability samples
+
+::: {}
+Opt-in panels, volunteer surveys and censuses with uneven coverage, weighted with doubly robust methods. [More below](#non-probability-samples-and-doubly-robust-weights).
+:::
+:::
+
+::: {.work}
+### Machine learning in design-based estimation
+
+::: {}
+Regression trees, random forests and boosting as working models inside design-based estimators and nonresponse adjustments, with cross-fitting so that estimates keep their design guarantees.
+:::
+:::
+
+::: {.work}
+### Domains and small areas
+
+::: {}
+Reliable estimates where the sample is thin: direct domain estimation assisted by regression trees, small-area estimates of total and child poverty in Montevideo, and territorial indicators.
+:::
+:::
+
+::: {.work}
+### Household surveys and censuses
+
+::: {}
+The design of Uruguay's Continuous Household Survey since 2021, a rotating panel with mixed face-to-face and telephone collection, estimated with composite regression estimators. Also the weighting of the 2023 census and Chapter 5 of the UN Handbook on household surveys.
+:::
+:::
+
+::: {.work}
+### Reproducible weighting
+
+::: {}
+Weights built as an auditable recipe, with variances that re-run every adjustment. This is the idea behind [weightflow](software.qmd).
+:::
+:::
 
 ## Non-probability samples and doubly robust weights
 
@@ -11,6 +55,7 @@ Opt-in web panels, volunteer surveys and even a census that misses some groups m
 
 - **Theory.** [One weight for many variables](https://doi.org/10.1177/18747655261501357): why multipurpose calibration needs flexible working models, and what sharing one weight costs.
 - **Practice.** [Two silent decisions](https://doi.org/10.29115/sp-2026-0052) that change the results when an opt-in sample is weighted against a probability reference sample.
+- **Domains.** [Double robustness does not carry over to domains](#under-review), with María del Mar Rueda: one weight can be right for the national total and wrong for every region, and a check before release shows where.
 - **A census.** [Uruguay's 2023 census weighted as a non-probability sample](https://doi.org/10.1177/18747655261483350), with doubly robust weights for differential undercoverage.
 - **Applications.** A volunteer web survey of the newspaper El Observador (2024) and a survey of attitudes towards immigrants (2023). See [Talks](talks.qmd).
 - **Software.** Pseudo-weighting, mass imputation and doubly robust estimators in [weightflow](https://jpferreira33.github.io/weightflow/articles/nonprobability-samples.html).
@@ -22,6 +67,10 @@ Opt-in web panels, volunteer surveys and even a census that misses some groups m
 ## Other articles
 
 {{< pubs other >}}
+
+## Under review
+
+{{< pubs review >}}
 
 ## Preprints
 
