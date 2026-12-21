@@ -35,6 +35,16 @@ Un paquete de R que escribe todo el proceso de ponderación como una receta audi
 :::
 
 ::: {.work}
+### Muestras no probabilísticas
+
+::: {}
+Los paneles y las encuestas de voluntarios dejan afuera a grupos enteros. Construyo ponderadores doblemente robustos que combinan un modelo de quién participa con un modelo de la variable de interés, y dan un solo peso para todas las variables.
+
+[Ver esta línea de trabajo](research.qmd#muestras-no-probabilísticas-y-ponderadores-doblemente-robustos)
+:::
+:::
+
+::: {.work}
 ### Censo 2023 de Uruguay
 
 ::: {}

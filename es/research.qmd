@@ -5,6 +5,16 @@ description: "Artículos, preprints e informes de Juan Pablo Ferreira sobre pond
 
 Investigo la inferencia basada en el diseño y los estimadores asistidos por aprendizaje automático para poblaciones finitas, la inferencia con muestras no probabilísticas y la estimación en áreas pequeñas. Mi doctorado, en la Universidad Loyola Andalucía, desarrolla estimadores doblemente robustos con calibración basada en métodos modernos de predicción.
 
+## Muestras no probabilísticas y ponderadores doblemente robustos
+
+Los paneles web de voluntarios, las encuestas abiertas e incluso un censo que omite a unos grupos más que a otros no son muestras probabilísticas. Combino un modelo de quién participa con un modelo para la variable de interés, de modo que la estimación es válida si cualquiera de los dos es correcto. El resultado es un único ponderador doblemente robusto que sirve para todas las variables de la encuesta.
+
+- **Teoría.** [Un solo peso para muchas variables](https://doi.org/10.1177/18747655261501357): por qué la calibración multipropósito necesita modelos flexibles y cuánto cuesta compartir un mismo peso.
+- **Práctica.** [Dos decisiones silenciosas](https://doi.org/10.29115/sp-2026-0052) que cambian los resultados al ponderar una muestra de voluntarios contra una muestra probabilística de referencia.
+- **Un censo.** [El Censo 2023 de Uruguay ponderado como muestra no probabilística](https://doi.org/10.1177/18747655261483350), con ponderadores doblemente robustos para la omisión diferencial.
+- **Aplicaciones.** La encuesta web de voluntarios del diario El Observador (2024) y la encuesta de actitudes hacia los inmigrantes (2023). Ver [Charlas](talks.qmd).
+- **Software.** Pseudoponderación, imputación masiva y estimadores doblemente robustos en [weightflow](https://jpferreira33.github.io/weightflow/articles/nonprobability-samples.html) (en inglés).
+
 ## Artículos arbitrados
 
 {{< pubs article lang=es >}}

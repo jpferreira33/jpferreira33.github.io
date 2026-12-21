@@ -35,6 +35,16 @@ An R package that writes the whole weighting process as one auditable recipe, an
 :::
 
 ::: {.work}
+### Non-probability samples
+
+::: {}
+Opt-in panels and volunteer surveys miss whole groups. I build doubly robust weights that combine a model of who takes part with a model of the outcome, and give one weight for all variables.
+
+[See this line of work](research.qmd#non-probability-samples-and-doubly-robust-weights)
+:::
+:::
+
+::: {.work}
 ### Uruguay's 2023 census
 
 ::: {}

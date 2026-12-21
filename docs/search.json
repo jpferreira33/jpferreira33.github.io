@@ -74,7 +74,7 @@
     "href": "index.html#selected-work",
     "title": "Juan Pablo Ferreira",
     "section": "Selected work",
-    "text": "Selected work\n\nweightflow\n\nAn R package that writes the whole weighting process as one auditable recipe, and re-runs it in every replicate to estimate variances. It is on CRAN, and INE Uruguay adopted it as its official weighting tool in 2026.\nSee the package\n\n\n\nUruguay’s 2023 census\n\nThe census missed some groups more than others. With Juan José Goyeneche, I treated it as a non-probability sample and built doubly robust weights to correct the undercoverage.\nRead the article\n\n\n\nUnited Nations Handbook\n\nLead author of Chapter 5, Frames and Sampling, in the new Handbook of Surveys on Households and Individuals, adopted by the UN Statistical Commission in March 2026.\nOpen the Handbook (PDF)"
+    "text": "Selected work\n\nweightflow\n\nAn R package that writes the whole weighting process as one auditable recipe, and re-runs it in every replicate to estimate variances. It is on CRAN, and INE Uruguay adopted it as its official weighting tool in 2026.\nSee the package\n\n\n\nNon-probability samples\n\nOpt-in panels and volunteer surveys miss whole groups. I build doubly robust weights that combine a model of who takes part with a model of the outcome, and give one weight for all variables.\nSee this line of work\n\n\n\nUruguay’s 2023 census\n\nThe census missed some groups more than others. With Juan José Goyeneche, I treated it as a non-probability sample and built doubly robust weights to correct the undercoverage.\nRead the article\n\n\n\nUnited Nations Handbook\n\nLead author of Chapter 5, Frames and Sampling, in the new Handbook of Surveys on Households and Individuals, adopted by the UN Statistical Commission in March 2026.\nOpen the Handbook (PDF)"
   },
   {
     "objectID": "index.html#recent-articles",
@@ -103,6 +103,13 @@
     "title": "Investigación",
     "section": "",
     "text": "Investigo la inferencia basada en el diseño y los estimadores asistidos por aprendizaje automático para poblaciones finitas, la inferencia con muestras no probabilísticas y la estimación en áreas pequeñas. Mi doctorado, en la Universidad Loyola Andalucía, desarrolla estimadores doblemente robustos con calibración basada en métodos modernos de predicción."
+  },
+  {
+    "objectID": "es/research.html#muestras-no-probabilísticas-y-ponderadores-doblemente-robustos",
+    "href": "es/research.html#muestras-no-probabilísticas-y-ponderadores-doblemente-robustos",
+    "title": "Investigación",
+    "section": "Muestras no probabilísticas y ponderadores doblemente robustos",
+    "text": "Muestras no probabilísticas y ponderadores doblemente robustos\nLos paneles web de voluntarios, las encuestas abiertas e incluso un censo que omite a unos grupos más que a otros no son muestras probabilísticas. Combino un modelo de quién participa con un modelo para la variable de interés, de modo que la estimación es válida si cualquiera de los dos es correcto. El resultado es un único ponderador doblemente robusto que sirve para todas las variables de la encuesta.\n\nTeoría. Un solo peso para muchas variables: por qué la calibración multipropósito necesita modelos flexibles y cuánto cuesta compartir un mismo peso.\nPráctica. Dos decisiones silenciosas que cambian los resultados al ponderar una muestra de voluntarios contra una muestra probabilística de referencia.\nUn censo. El Censo 2023 de Uruguay ponderado como muestra no probabilística, con ponderadores doblemente robustos para la omisión diferencial.\nAplicaciones. La encuesta web de voluntarios del diario El Observador (2024) y la encuesta de actitudes hacia los inmigrantes (2023). Ver Charlas.\nSoftware. Pseudoponderación, imputación masiva y estimadores doblemente robustos en weightflow (en inglés)."
   },
   {
     "objectID": "es/research.html#artículos-arbitrados",
@@ -277,7 +284,7 @@
     "href": "es/index.html#trabajos-destacados",
     "title": "Juan Pablo Ferreira",
     "section": "Trabajos destacados",
-    "text": "Trabajos destacados\n\nweightflow\n\nUn paquete de R que escribe todo el proceso de ponderación como una receta auditable y la repite en cada réplica para estimar varianzas. Está en CRAN, y el INE lo adoptó en 2026 como herramienta oficial de ponderación.\nVer el paquete\n\n\n\nCenso 2023 de Uruguay\n\nEl censo omitió a unos grupos más que a otros. Con Juan José Goyeneche lo tratamos como una muestra no probabilística y construimos ponderadores doblemente robustos para corregir la omisión.\nLeer el artículo\n\n\n\nManual de Naciones Unidas\n\nAutor principal del capítulo 5, Frames and Sampling, del nuevo Handbook of Surveys on Households and Individuals, adoptado por la Comisión de Estadística de la ONU en marzo de 2026.\nAbrir el manual (PDF, en inglés)"
+    "text": "Trabajos destacados\n\nweightflow\n\nUn paquete de R que escribe todo el proceso de ponderación como una receta auditable y la repite en cada réplica para estimar varianzas. Está en CRAN, y el INE lo adoptó en 2026 como herramienta oficial de ponderación.\nVer el paquete\n\n\n\nMuestras no probabilísticas\n\nLos paneles y las encuestas de voluntarios dejan afuera a grupos enteros. Construyo ponderadores doblemente robustos que combinan un modelo de quién participa con un modelo de la variable de interés, y dan un solo peso para todas las variables.\nVer esta línea de trabajo\n\n\n\nCenso 2023 de Uruguay\n\nEl censo omitió a unos grupos más que a otros. Con Juan José Goyeneche lo tratamos como una muestra no probabilística y construimos ponderadores doblemente robustos para corregir la omisión.\nLeer el artículo\n\n\n\nManual de Naciones Unidas\n\nAutor principal del capítulo 5, Frames and Sampling, del nuevo Handbook of Surveys on Households and Individuals, adoptado por la Comisión de Estadística de la ONU en marzo de 2026.\nAbrir el manual (PDF, en inglés)"
   },
   {
     "objectID": "es/index.html#artículos-recientes",
@@ -362,6 +369,13 @@
     "title": "Research",
     "section": "",
     "text": "I study design-based inference and machine-learning-assisted estimators for finite populations, inference from non-probability samples, and small-area estimation. My PhD research at Universidad Loyola Andalucía develops doubly robust estimators whose calibration uses modern prediction methods."
+  },
+  {
+    "objectID": "research.html#non-probability-samples-and-doubly-robust-weights",
+    "href": "research.html#non-probability-samples-and-doubly-robust-weights",
+    "title": "Research",
+    "section": "Non-probability samples and doubly robust weights",
+    "text": "Non-probability samples and doubly robust weights\nOpt-in web panels, volunteer surveys and even a census that misses some groups more than others are not probability samples. I combine a model for who takes part with a model for the outcome, so the estimate holds if either model is right. The result is a single doubly robust weight that serves every variable in the survey.\n\nTheory. One weight for many variables: why multipurpose calibration needs flexible working models, and what sharing one weight costs.\nPractice. Two silent decisions that change the results when an opt-in sample is weighted against a probability reference sample.\nA census. Uruguay’s 2023 census weighted as a non-probability sample, with doubly robust weights for differential undercoverage.\nApplications. A volunteer web survey of the newspaper El Observador (2024) and a survey of attitudes towards immigrants (2023). See Talks.\nSoftware. Pseudo-weighting, mass imputation and doubly robust estimators in weightflow."
   },
   {
     "objectID": "research.html#peer-reviewed-articles",
