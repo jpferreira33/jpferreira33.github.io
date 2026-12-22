@@ -2,9 +2,9 @@
 -- They print the entries of _data/publications.yml and _data/talks.yml.
 local S = pandoc.utils.stringify
 local T = {
-  en = { pdf="PDF", pre="Preprint", review="Under review", journal="Journal page", lang="en", other="Original in Spanish", cite="Cite (BibTeX)", slides="Slides", abstracts="Book of abstracts", page="Event page",
+  en = { pdf="PDF", pre="Preprint", review="Under review", journal="Journal page", lang="en", other="Original in Spanish", cite="Cite (BibTeX)", slides="Slides", abstracts="Book of abstracts", page="Event page", listen="Listen", read="Read", collection="See the stories",
     m={"January","February","March","April","May","June","July","August","September","October","November","December"} },
-  es = { pdf="PDF", pre="Preprint", review="En revisión", journal="Página de la revista", lang="es", other="Versión en inglés", cite="Citar (BibTeX)", slides="Presentación", abstracts="Libro de resúmenes", page="Página del evento",
+  es = { pdf="PDF", pre="Preprint", review="En revisión", journal="Página de la revista", lang="es", other="Versión en inglés", cite="Citar (BibTeX)", slides="Presentación", abstracts="Libro de resúmenes", page="Página del evento", listen="Escuchar", read="Leer", collection="Ver las notas",
     m={"enero","febrero","marzo","abril","mayo","junio","julio","agosto","setiembre","octubre","noviembre","diciembre"} } }
 
 local function load(name)
@@ -98,6 +98,10 @@ return {
   pubs = function(args, kw)
     local g, lang, html = args[1] and S(args[1]) or "all", opt(kw, "lang") or "en", quarto.doc.is_format("html")
     return list(load("publications"), kw, function(e) return g == "all" or S(e.group) == g end, function(e) return pub(e, T[lang], html) end)
+  end,
+  media = function(_, kw)
+    local lang, html = opt(kw, "lang") or "en", quarto.doc.is_format("html")
+    return list(load("media"), kw, function() return true end, function(e) return talk(e, T[lang], lang, html) end)
   end,
   talks = function(_, kw)
     local lang, html = opt(kw, "lang") or "en", quarto.doc.is_format("html")

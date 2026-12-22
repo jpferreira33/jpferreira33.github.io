@@ -1,0 +1,37 @@
+# Newest first. Same fields as talks.yml; kind = listen | read | collection.
+media:
+  - title: "El INE adopta Weightflow como herramienta oficial para la ponderación de encuestas"
+    event: "Instituto Nacional de Estadística"
+    place_en: "News"
+    place_es: "Noticia"
+    date: "2026-08"
+    url: "https://www.gub.uy/instituto-nacional-estadistica/comunicacion/noticias/ine-adopta-weightflow-herramienta-oficial-para-ponderacion-encuestas"
+    kind: read
+  - title: "Cómo se ponderó para llegar a tres millones y medio (más menos algo)"
+    event: "No Toquen Nada"
+    place_en: "Radio interview"
+    place_es: "Entrevista de radio"
+    date: "2026-06"
+    url: "https://notoquennada.uy/ampliado/6203/como-se-pondero-para-llegar-a-tres-millones-y-medio-mas-menos-algo"
+    kind: listen
+  - title: "Censo 2023 ponderado"
+    event: "Instituto Nacional de Estadística"
+    place_en: "News"
+    place_es: "Noticia"
+    date: "2026-05"
+    url: "https://www.gub.uy/instituto-nacional-estadistica/comunicacion/noticias/censo-2023-ponderado"
+    kind: read
+  - title: "Encuesta de El Observador"
+    event: "El Observador"
+    place_en: "All the stories based on the El Observador – UMAD Survey"
+    place_es: "Todas las notas basadas en la Encuesta El Observador – UMAD"
+    date: "2024"
+    url: "https://www.elobservador.com.uy/encuesta-el-observador-a105379"
+    kind: collection
+  - title: "UMAD y El Observador lanzan medición de opinión"
+    event: "Facultad de Ciencias Sociales, Universidad de la República"
+    place_en: "News"
+    place_es: "Noticia"
+    date: "2024-06"
+    url: "https://cienciassociales.edu.uy/estudiantes/umad-y-el-observador-lanzan-medicion-de-opinion/"
+    kind: read

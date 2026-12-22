@@ -1,8 +1,14 @@
 ---
-title: "Talks"
-description: "Talks and webinars by Juan Pablo Ferreira since 2022, with slides."
+title: "Talks and media"
+description: "Talks, webinars and media appearances by Juan Pablo Ferreira, with slides and links."
 ---
 
-Conference talks, seminars and webinars since 2022. Titles are in the language of the talk.
+Conference talks, seminars and webinars since 2022, and coverage in the media. Titles are in their original language.
+
+## In the media
+
+{{< media >}}
+
+## Talks
 
 {{< talks >}}
