@@ -2,9 +2,9 @@
 -- They print the entries of _data/publications.yml and _data/talks.yml.
 local S = pandoc.utils.stringify
 local T = {
-  en = { pdf="PDF", pre="Preprint", review="Under review", journal="Journal page", cite="Cite (BibTeX)", slides="Slides", abstracts="Book of abstracts", page="Event page",
+  en = { pdf="PDF", pre="Preprint", review="Under review", journal="Journal page", lang="en", other="Original in Spanish", cite="Cite (BibTeX)", slides="Slides", abstracts="Book of abstracts", page="Event page",
     m={"January","February","March","April","May","June","July","August","September","October","November","December"} },
-  es = { pdf="PDF", pre="Preprint", review="En revisión", journal="Página de la revista", cite="Citar (BibTeX)", slides="Presentación", abstracts="Libro de resúmenes", page="Página del evento",
+  es = { pdf="PDF", pre="Preprint", review="En revisión", journal="Página de la revista", lang="es", other="Versión en inglés", cite="Citar (BibTeX)", slides="Presentación", abstracts="Libro de resúmenes", page="Página del evento",
     m={"enero","febrero","marzo","abril","mayo","junio","julio","agosto","setiembre","octubre","noviembre","diciembre"} } }
 
 local function load(name)
@@ -36,11 +36,14 @@ local function bibtex(e)
 end
 
 local function pub(e, t, html)
+  local es = t.lang == "es"
   local doi, ax, pdf, url = val(e, "doi"), val(e, "arxiv"), val(e, "pdf"), val(e, "url")
+  local other = val(e, "pdf_es") and (es and val(e, "pdf") or val(e, "pdf_es"))
+  if es and val(e, "pdf_es") then pdf = val(e, "pdf_es") end
   local main = doi and "https://doi.org/" .. doi or (ax and "https://arxiv.org/abs/" .. ax) or pdf
-  local title = pandoc.Str(val(e, "title"))
+  local title = pandoc.Str(es and val(e, "title_es") or val(e, "title"))
   local review = val(e, "group") == "review"
-  local venue = review and pandoc.Inlines{ pandoc.Str(t.review) } or pandoc.Inlines{ pandoc.Emph(pandoc.Str(val(e, "journal"))) }
+  local venue = review and pandoc.Inlines{ pandoc.Str(t.review) } or pandoc.Inlines{ pandoc.Emph(pandoc.Str(es and val(e, "journal_es") or val(e, "journal"))) }
   if val(e, "volume") then venue:insert(pandoc.Str(", " .. val(e, "volume"))) end
   if val(e, "pages") then venue:insert(pandoc.Str(", " .. val(e, "pages"))) end
   if not html then
@@ -57,6 +60,7 @@ local function pub(e, t, html)
   if doi then add("DOI", "https://doi.org/" .. doi) end
   if ax then add(t.pre, "https://arxiv.org/abs/" .. ax) end
   if pdf then add(t.pdf, pdf) end
+  if other then add(t.other, other) end
   if url then add(t.journal, url) end
   local b = bibtex(e):gsub("&", "&amp;"):gsub("<", "&lt;")
   return pandoc.Div({

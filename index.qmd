@@ -35,12 +35,12 @@ An R package that writes the whole weighting process as one auditable recipe, an
 :::
 
 ::: {.work}
-### Non-probability samples
+### El Observador – UMAD Survey
 
 ::: {}
-Opt-in panels and volunteer surveys miss whole groups. I build doubly robust weights that combine a model of who takes part with a model of the outcome, and give one weight for all variables.
+A volunteer web panel on public opinion in Uruguay, run since 2024 with the newspaper El Observador and the Unit of Methods and Data Access (UMAD), Universidad de la República. Each wave of about 5,000 responses gets a single doubly robust weight, built with weightflow, that serves every question and breakdown.
 
-[See this line of work](research.qmd#non-probability-samples-and-doubly-robust-weights)
+[Read the methodology (PDF)](assets/docs/methodology-el-observador-umad-survey.pdf)
 :::
 :::
 

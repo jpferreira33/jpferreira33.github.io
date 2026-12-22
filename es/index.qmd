@@ -35,12 +35,12 @@ Un paquete de R que escribe todo el proceso de ponderación como una receta audi
 :::
 
 ::: {.work}
-### Muestras no probabilísticas
+### Encuesta El Observador – UMAD
 
 ::: {}
-Los paneles y las encuestas de voluntarios dejan afuera a grupos enteros. Construyo ponderadores doblemente robustos que combinan un modelo de quién participa con un modelo de la variable de interés, y dan un solo peso para todas las variables.
+Un panel web de voluntarios sobre opinión pública en Uruguay, que funciona desde 2024 con el diario El Observador y la Unidad de Métodos y Acceso a Datos (UMAD) de la Universidad de la República. Cada ola, de unas 5.000 respuestas, recibe un único peso doblemente robusto, construido con weightflow, que sirve para todas las preguntas y cruces.
 
-[Ver esta línea de trabajo](research.qmd#muestras-no-probabilísticas-y-ponderadores-doblemente-robustos)
+[Leer la metodología (PDF)](../assets/docs/metodologia-encuesta-el-observador-umad.pdf)
 :::
 :::
 

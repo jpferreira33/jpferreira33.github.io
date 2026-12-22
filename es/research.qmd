@@ -57,6 +57,7 @@ Los paneles web de voluntarios, las encuestas abiertas e incluso un censo que om
 - **Práctica.** [Dos decisiones silenciosas](https://doi.org/10.29115/sp-2026-0052) que cambian los resultados al ponderar una muestra de voluntarios contra una muestra probabilística de referencia.
 - **Dominios.** [La doble robustez no se traslada a los dominios](#en-revisión), con María del Mar Rueda (Universidad de Granada): un mismo peso puede acertar en el total nacional y errar en cada región, y un control antes de difundir muestra dónde.
 - **Un censo.** [El Censo 2023 de Uruguay ponderado como muestra no probabilística](https://doi.org/10.1177/18747655261483350), con ponderadores doblemente robustos para la omisión diferencial.
+- **En producción.** La [Encuesta El Observador – UMAD](../assets/docs/metodologia-encuesta-el-observador-umad.pdf), un panel web de voluntarios sobre opinión pública en Uruguay desde 2024. Cada ola, de unas 5.000 respuestas, recibe un único peso doblemente robusto, calibrado a totales de la ECH, al voto oficial de 2024 y a predicciones con aprendizaje automático de las preguntas centrales de la ola.
 - **Aplicaciones.** La encuesta web de voluntarios del diario El Observador (2024) y la encuesta de actitudes hacia los inmigrantes (2023). Ver [Charlas](talks.qmd).
 - **Software.** Pseudoponderación, imputación masiva y estimadores doblemente robustos en [weightflow](https://jpferreira33.github.io/weightflow/articles/nonprobability-samples.html) (en inglés).
 

@@ -62,6 +62,16 @@ publications:
     journal: "arXiv"
     year: "2026"
     arxiv: "2606.08289"
+  - key: ferreira2026observador
+    group: report
+    title: "Methodology of the El Observador – UMAD Survey: a volunteer web panel with doubly robust multipurpose weighting"
+    title_es: "Metodología de la Encuesta El Observador – UMAD: un panel web de voluntarios con ponderación doblemente robusta y multipropósito"
+    authors: "Ferreira, J. P."
+    journal: "El Observador and UMAD, Universidad de la República"
+    journal_es: "El Observador y UMAD, Universidad de la República"
+    year: "2026"
+    pdf: "https://jpferreira33.github.io/assets/docs/methodology-el-observador-umad-survey.pdf"
+    pdf_es: "https://jpferreira33.github.io/assets/docs/metodologia-encuesta-el-observador-umad.pdf"
   - key: ferreira2026frames
     group: report
     title: "Frames and Sampling. Chapter 5 of the Handbook of Surveys on Households and Individuals: Foundations and Emerging Approaches (final draft)"
