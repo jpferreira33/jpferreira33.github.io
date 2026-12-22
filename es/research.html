@@ -36,8 +36,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-b53751a350365c71b6c909e95f209ed1.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-0c32dc6faa7f2d4a5d6682ee8224c50e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-067f1f6449c2453e8a051d9b59e111ad.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-ace4b4d5490badd4b21c0398fe41bf88.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-09dc83f071345a976d03a46ef042371d.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "Sin resultados",
@@ -233,6 +233,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <li><strong>Práctica.</strong> <a href="https://doi.org/10.29115/sp-2026-0052">Dos decisiones silenciosas</a> que cambian los resultados al ponderar una muestra de voluntarios contra una muestra probabilística de referencia.</li>
 <li><strong>Dominios.</strong> <a href="#en-revisión">La doble robustez no se traslada a los dominios</a>, con María del Mar Rueda (Universidad de Granada): un mismo peso puede acertar en el total nacional y errar en cada región, y un control antes de difundir muestra dónde.</li>
 <li><strong>Un censo.</strong> <a href="https://doi.org/10.1177/18747655261483350">El Censo 2023 de Uruguay ponderado como muestra no probabilística</a>, con ponderadores doblemente robustos para la omisión diferencial.</li>
+<li><strong>En producción.</strong> La <a href="../assets/docs/metodologia-encuesta-el-observador-umad.pdf">Encuesta El Observador – UMAD</a>, un panel web de voluntarios sobre opinión pública en Uruguay desde 2024. Cada ola, de unas 5.000 respuestas, recibe un único peso doblemente robusto, calibrado a totales de la ECH, al voto oficial de 2024 y a predicciones con aprendizaje automático de las preguntas centrales de la ola.</li>
 <li><strong>Aplicaciones.</strong> La encuesta web de voluntarios del diario El Observador (2024) y la encuesta de actitudes hacia los inmigrantes (2023). Ver <a href="../es/talks.html">Charlas</a>.</li>
 <li><strong>Software.</strong> Pseudoponderación, imputación masiva y estimadores doblemente robustos en <a href="https://jpferreira33.github.io/weightflow/articles/nonprobability-samples.html">weightflow</a> (en inglés).</li>
 </ul>
@@ -393,6 +394,24 @@ Double Robustness Does Not Carry Over to Domains: Checking and Correcting One We
 </section>
 <section id="capítulo-de-manual-e-informes-técnicos" class="level2">
 <h2 data-anchor-id="capítulo-de-manual-e-informes-técnicos">Capítulo de manual e informes técnicos</h2>
+<div class="pub">
+<div class="pub-title">
+<a href="https://jpferreira33.github.io/assets/docs/metodologia-encuesta-el-observador-umad.pdf">Metodología de la Encuesta El Observador – UMAD: un panel web de voluntarios con ponderación doblemente robusta y multipropósito</a>
+</div>
+<div class="pub-by">
+<strong>Ferreira, J. P.</strong> <em>El Observador y UMAD, Universidad de la República</em>, 2026
+</div>
+<div class="pub-links">
+<a href="https://jpferreira33.github.io/assets/docs/metodologia-encuesta-el-observador-umad.pdf">PDF</a> <a href="https://jpferreira33.github.io/assets/docs/methodology-el-observador-umad-survey.pdf">Versión en inglés</a>
+<details><summary>Citar (BibTeX)</summary><pre>@techreport{ferreira2026observador,
+  title = {Methodology of the El Observador – UMAD Survey: a volunteer web panel with doubly robust multipurpose weighting},
+  author = {Ferreira, J. P.},
+  institution = {El Observador and UMAD, Universidad de la República},
+  year = {2026},
+  url = {https://jpferreira33.github.io/assets/docs/methodology-el-observador-umad-survey.pdf},
+}</pre></details>
+</div>
+</div>
 <div class="pub">
 <div class="pub-title">
 <a href="https://unstats.un.org/UNSDWebsite/statcom/session_57/documents/BG-3k-Handbook_on_Surveys_of_Household_and_Individuals-E.pdf">Frames and Sampling. Chapter 5 of the Handbook of Surveys on Households and Individuals: Foundations and Emerging Approaches (final draft)</a>

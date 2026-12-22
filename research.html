@@ -36,8 +36,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b53751a350365c71b6c909e95f209ed1.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-0c32dc6faa7f2d4a5d6682ee8224c50e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-067f1f6449c2453e8a051d9b59e111ad.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-ace4b4d5490badd4b21c0398fe41bf88.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-09dc83f071345a976d03a46ef042371d.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -237,6 +237,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <li><strong>Practice.</strong> <a href="https://doi.org/10.29115/sp-2026-0052">Two silent decisions</a> that change the results when an opt-in sample is weighted against a probability reference sample.</li>
 <li><strong>Domains.</strong> <a href="#under-review">Double robustness does not carry over to domains</a>, with María del Mar Rueda (University of Granada): one weight can be right for the national total and wrong for every region, and a check before release shows where.</li>
 <li><strong>A census.</strong> <a href="https://doi.org/10.1177/18747655261483350">Uruguay’s 2023 census weighted as a non-probability sample</a>, with doubly robust weights for differential undercoverage.</li>
+<li><strong>In production.</strong> The <a href="assets/docs/methodology-el-observador-umad-survey.pdf">El Observador – UMAD Survey</a>, a volunteer web panel on public opinion in Uruguay since 2024. Each wave of about 5,000 responses gets one doubly robust weight, calibrated to household-survey totals, the official 2024 vote and machine-learning predictions of the wave’s main questions.</li>
 <li><strong>Applications.</strong> A volunteer web survey of the newspaper El Observador (2024) and a survey of attitudes towards immigrants (2023). See <a href="./talks.html">Talks</a>.</li>
 <li><strong>Software.</strong> Pseudo-weighting, mass imputation and doubly robust estimators in <a href="https://jpferreira33.github.io/weightflow/articles/nonprobability-samples.html">weightflow</a>.</li>
 </ul>
@@ -397,6 +398,24 @@ Double Robustness Does Not Carry Over to Domains: Checking and Correcting One We
 </section>
 <section id="handbook-chapter-and-technical-reports" class="level2">
 <h2 data-anchor-id="handbook-chapter-and-technical-reports">Handbook chapter and technical reports</h2>
+<div class="pub">
+<div class="pub-title">
+<a href="https://jpferreira33.github.io/assets/docs/methodology-el-observador-umad-survey.pdf">Methodology of the El Observador – UMAD Survey: a volunteer web panel with doubly robust multipurpose weighting</a>
+</div>
+<div class="pub-by">
+<strong>Ferreira, J. P.</strong> <em>El Observador and UMAD, Universidad de la República</em>, 2026
+</div>
+<div class="pub-links">
+<a href="https://jpferreira33.github.io/assets/docs/methodology-el-observador-umad-survey.pdf">PDF</a> <a href="https://jpferreira33.github.io/assets/docs/metodologia-encuesta-el-observador-umad.pdf">Original in Spanish</a>
+<details><summary>Cite (BibTeX)</summary><pre>@techreport{ferreira2026observador,
+  title = {Methodology of the El Observador – UMAD Survey: a volunteer web panel with doubly robust multipurpose weighting},
+  author = {Ferreira, J. P.},
+  institution = {El Observador and UMAD, Universidad de la República},
+  year = {2026},
+  url = {https://jpferreira33.github.io/assets/docs/methodology-el-observador-umad-survey.pdf},
+}</pre></details>
+</div>
+</div>
 <div class="pub">
 <div class="pub-title">
 <a href="https://unstats.un.org/UNSDWebsite/statcom/session_57/documents/BG-3k-Handbook_on_Surveys_of_Household_and_Individuals-E.pdf">Frames and Sampling. Chapter 5 of the Handbook of Surveys on Households and Individuals: Foundations and Emerging Approaches (final draft)</a>
