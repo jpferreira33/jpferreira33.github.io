@@ -1,0 +1,46 @@
+# Newest first. Both CV pages and both PDF CVs read this file.
+consulting:
+  - { year: "2023", es: "Primera Encuesta Nacional de Nutrición Infantil en el área rural", role_es: "Diseño muestral y ponderadores", client_es: "MIDES y Equipos Mori",
+      en: "First National Child Nutrition Survey in rural areas", role_en: "Sample design and weights", client_en: "Ministry of Social Development (MIDES) and Equipos Mori" }
+  - { year: "2021–2022", es: "Encuestas del Observatorio Uruguayo de Drogas", role_es: "Diseño muestral y estimación", client_es: "Junta Nacional de Drogas",
+      en: "Surveys of the Uruguayan Drug Observatory", role_en: "Sample design and estimation", client_en: "National Drug Board (JND)" }
+  - { year: "2020", es: "Encuesta Nacional de Lactancia", role_es: "Diseño muestral y ponderadores", client_es: "UNICEF y Ministerio de Salud Pública",
+      en: "National Breastfeeding Survey", role_en: "Sample design and weights", client_en: "UNICEF and Ministry of Public Health" }
+  - { year: "2020", es: "Beneficios socioeconómicos del Plan Director de Agua Potable de Manga y Ciudad de la Plata", role_es: "Diseño muestral y estimación", client_es: "Banco Interamericano de Desarrollo (BID)",
+      en: "Socioeconomic benefits of the drinking-water master plan for Manga and Ciudad de la Plata", role_en: "Sample design and estimation", client_en: "Inter-American Development Bank (IDB)" }
+  - { year: "2020", es: "Asesoramiento en muestreo y diseño de encuesta", role_es: "", client_es: "Asociación Down del Uruguay",
+      en: "Advice on sampling and survey design", role_en: "", client_en: "Down Syndrome Association of Uruguay" }
+  - { year: "2019", es: "Conteo rápido de las elecciones internas y nacionales 2019", role_es: "Diseño muestral y estimación", client_es: "Canal 10 y Equipos Mori",
+      en: "Quick count of the 2019 primary and national elections", role_en: "Sample design and estimation", client_en: "Canal 10 and Equipos Mori" }
+  - { year: "2019", es: "Convivencia y discriminación en la educación media", role_es: "Diseño muestral y ponderadores", client_es: "MIDES y BID",
+      en: "Coexistence and discrimination in secondary schools", role_en: "Sample design and weights", client_en: "MIDES and IDB" }
+  - { year: "2019", es: "Encuesta de Estrategias de Cuidado", role_es: "Selección de la muestra y ponderadores", client_es: "Grupo de Investigación Sociología de Género, FCS, Universidad de la República",
+      en: "Care Strategies Survey", role_en: "Sample selection and weights", client_en: "Gender Sociology Research Group, School of Social Sciences, Universidad de la República" }
+  - { year: "2019", es: "Estimación en áreas pequeñas de indicadores territoriales", role_es: "", client_es: "Oficina de Planeamiento y Presupuesto, Observatorio Territorio Uruguay",
+      en: "Small-area estimation of territorial indicators", role_en: "", client_en: "Office of Planning and Budget (OPP), Observatorio Territorio Uruguay" }
+  - { year: "2019", es: "Beneficios socioeconómicos del Plan Director de Agua Potable de Maldonado", role_es: "Diseño muestral y estimación", client_es: "Equipos Consultores",
+      en: "Socioeconomic benefits of the drinking-water master plan for Maldonado", role_en: "Sample design and estimation", client_en: "Equipos Consultores" }
+  - { year: "2019", es: "Uso de agua potable en Montevideo", role_es: "Diseño muestral y estimación", client_es: "Instituto de Economía (IECON), FCEA, Universidad de la República",
+      en: "Drinking-water use in Montevideo", role_en: "Sample design and estimation", client_en: "Institute of Economics (IECON), Universidad de la República" }
+  - { year: "2019", es: "Evaluación de los subsidios a la cuota de vivienda", role_es: "Diseño muestral y factores de expansión", client_es: "Ministerio de Vivienda, Ordenamiento Territorial y Medio Ambiente",
+      en: "Evaluation of housing-payment subsidies", role_en: "Sample design and expansion weights", client_en: "Ministry of Housing, Land Planning and Environment (MVOTMA)" }
+  - { year: "2015–2019", es: "Encuesta Longitudinal de Previsión Social", role_es: "Factores de expansión y asesoramiento en muestreo", client_es: "Banco de Previsión Social",
+      en: "Longitudinal Social Security Survey", role_en: "Expansion weights and sampling advice", client_en: "Social Security Bank (BPS)" }
+  - { year: "2016", es: "Encuestas panel de consumo energético a hogares y establecimientos, para el Balance Energético Nacional", role_es: "Diseño e implantación", client_es: "Dirección Nacional de Energía, MIEM",
+      en: "Panel surveys of energy use in households and businesses, for the National Energy Balance", role_en: "Design and rollout", client_en: "National Energy Directorate, Ministry of Industry, Energy and Mining" }
+  - { year: "2016", es: "Capacitación en muestreo y factores de expansión para oficinas de estadística de América Latina", role_es: "", client_es: "CEPAL",
+      en: "Training in sampling and expansion weights for Latin American statistical offices", role_en: "", client_en: "Economic Commission for Latin America and the Caribbean (ECLAC)" }
+  - { year: "2016", es: "Encuesta a pequeños emprendedores de Rivera y Rocha", role_es: "Selección de la muestra y factores de expansión", client_es: "Observatorio de Inclusión Financiera",
+      en: "Survey of small entrepreneurs in Rivera and Rocha", role_en: "Sample selection and expansion weights", client_en: "Financial Inclusion Observatory" }
+  - { year: "2015", es: "Diseños muestrales de encuestas del MIDES", role_es: "", client_es: "Ministerio de Desarrollo Social",
+      en: "Sample designs for surveys of the Ministry of Social Development", role_en: "", client_en: "Ministry of Social Development (MIDES)" }
+  - { year: "2014", es: "Muestras de registros de la Dirección General Impositiva", role_es: "Diseño muestral y calibración", client_es: "CEPAL",
+      en: "Samples of tax-authority (DGI) records", role_en: "Sample design and calibration", client_en: "ECLAC" }
+  - { year: "2013", es: "Muestras panel de IRPF, IASS y Núcleo Familiar", role_es: "Diseño, calibración y actualización", client_es: "CEPAL y Centro de Estudios Fiscales",
+      en: "Panel samples of income-tax records (IRPF, IASS and family unit)", role_en: "Design, calibration and update", client_en: "ECLAC and Centro de Estudios Fiscales" }
+  - { year: "2011", es: "Encuesta Canales y Márgenes de Importadores", role_es: "Diseño muestral", client_es: "CEPAL",
+      en: "Survey of importers' channels and margins", role_en: "Sample design", client_en: "ECLAC" }
+  - { year: "2009", es: "Estimador del consumo alimentario y no alimentario con árboles de regresión", role_es: "", client_es: "CEPAL",
+      en: "Estimator of food and non-food consumption using regression trees", role_en: "", client_en: "ECLAC" }
+  - { year: "2009", es: "Impacto de las actividades logísticas en la economía nacional (PACPYMES)", role_es: "Diseño muestral y factores de expansión", client_es: "PricewaterhouseCoopers",
+      en: "Impact of logistics activities on the national economy (PACPYMES)", role_en: "Sample design and expansion weights", client_en: "PricewaterhouseCoopers" }

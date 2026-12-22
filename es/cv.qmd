@@ -46,6 +46,12 @@ Montevideo, Uruguay\
 
 **weightflow**, paquete de R para ponderar encuestas de forma reproducible. En [CRAN](https://CRAN.R-project.org/package=weightflow), licencia MIT. Adoptado por el INE de Uruguay como herramienta oficial de ponderación en 2026.
 
+## Consultorías en encuestas
+
+Diseño muestral, ponderación y estimación para organismos públicos, organismos internacionales, grupos de investigación y empresas.
+
+{{< consulting lang=es >}}
+
 ## Cargos anteriores
 
 - Docente de Estadística, Universidad Católica del Uruguay, 2012 a 2019.

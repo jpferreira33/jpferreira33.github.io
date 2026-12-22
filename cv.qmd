@@ -46,6 +46,12 @@ Montevideo, Uruguay\
 
 **weightflow**, R package for reproducible survey weighting. On [CRAN](https://CRAN.R-project.org/package=weightflow), MIT license. Adopted by INE Uruguay as its official weighting tool in 2026.
 
+## Survey consulting
+
+Sample design, weighting and estimation for public agencies, international organizations, research groups and private firms.
+
+{{< consulting >}}
+
 ## Earlier positions
 
 - Lecturer in Statistics, Universidad Católica del Uruguay, 2012 to 2019.

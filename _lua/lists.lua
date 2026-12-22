@@ -99,6 +99,19 @@ return {
     local g, lang, html = args[1] and S(args[1]) or "all", opt(kw, "lang") or "en", quarto.doc.is_format("html")
     return list(load("publications"), kw, function(e) return g == "all" or S(e.group) == g end, function(e) return pub(e, T[lang], html) end)
   end,
+  consulting = function(_, kw)
+    local lang = opt(kw, "lang") or "en"
+    local items = {}
+    for _, e in ipairs(load("consulting")) do
+      local role = val(e, "role_" .. lang)
+      local p = pandoc.Inlines{ pandoc.Strong(pandoc.Str(val(e, lang))), pandoc.Str(" (" .. val(e, "year") .. "). ") }
+      if role and role ~= "" then p:insert(pandoc.Str(role .. ". ")) end
+      p:insert(pandoc.Emph(pandoc.Str(val(e, "client_" .. lang))))
+      p:insert(pandoc.Str("."))
+      items[#items+1] = { pandoc.Plain(p) }
+    end
+    return pandoc.Blocks{ pandoc.BulletList(items) }
+  end,
   media = function(_, kw)
     local lang, html = opt(kw, "lang") or "en", quarto.doc.is_format("html")
     return list(load("media"), kw, function() return true end, function(e) return talk(e, T[lang], lang, html) end)
