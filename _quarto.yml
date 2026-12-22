@@ -15,7 +15,7 @@ website:
     creator: "@jpferreira2311"
     card-style: summary_large_image
   image: assets/card.png
-  image-alt: "Juan Pablo Ferreira, survey methodology and official statistics"
+  image-alt: "Juan Pablo Ferreira, survey sampling, weighting and official statistics"
   # Both languages live in this one menu. The CSS shows only the items of the
   # current page's language (classes nav-en / nav-es, see styles.scss).
   navbar:

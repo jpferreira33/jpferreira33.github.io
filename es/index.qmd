@@ -16,7 +16,7 @@ Dirijo la División Metodología e Investigación del Instituto Nacional de Esta
 :::
 :::
 ::: {.hero-photo}
-![](../assets/profile.jpg){fig-alt="Juan Pablo Ferreira de perfil, en un bosque con faroles encendidos" width=676 height=780}
+![](../assets/profile.jpg){fig-alt="Juan Pablo Ferreira hablando con un micrófono en una reunión, con una computadora delante" width=676 height=780}
 :::
 :::
 

@@ -16,7 +16,7 @@ I direct the Methodology and Research Division at Uruguay's National Institute o
 :::
 :::
 ::: {.hero-photo}
-![](assets/profile.jpg){fig-alt="Juan Pablo Ferreira in profile, in a wood hung with lit lanterns" width=676 height=780}
+![](assets/profile.jpg){fig-alt="Juan Pablo Ferreira speaking into a microphone at a meeting, with a laptop in front of him" width=676 height=780}
 :::
 :::
 
