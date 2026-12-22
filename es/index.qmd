@@ -9,7 +9,7 @@ description: "Estadístico uruguayo. Director de metodología en el INE, docente
 ::: {.hero-text}
 Trabajo en cómo convertir muestras imperfectas en estadísticas oficiales confiables.
 
-Dirijo la División Metodología e Investigación del Instituto Nacional de Estadística (INE) de Uruguay y soy Profesor Adjunto del Instituto de Estadística de la Universidad de la República.
+Dirijo la División Metodología e Investigación del Instituto Nacional de Estadística (INE) de Uruguay y soy Profesor Adjunto en el Departamento de Métodos Cuantitativos y el Instituto de Estadística (IESTA) de la Facultad de Ciencias Económicas y de Administración, Universidad de la República.
 
 ::: {.profiles}
 [Correo](mailto:juanpablo.ferreira@fcea.edu.uy) [Google Scholar](https://scholar.google.com/citations?user=b61hYwoAAAAJ&hl=en) [ORCID](https://orcid.org/0000-0002-1884-8187) [GitHub](https://github.com/jpferreira33) [LinkedIn](https://www.linkedin.com/in/juan-pablo-ferreira-4485166b/) [X](https://x.com/jpferreira2311)
