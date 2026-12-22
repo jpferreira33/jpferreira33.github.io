@@ -1,0 +1,70 @@
+<section class="wt" id="wtdr" hidden>
+<h3></h3><p class="wt-intro"></p>
+<div class="wt-ctl">
+<label><span class="l-k"></span> <output id="dr-kv"></output><input type="range" id="dr-k" min="1" max="4" step="0.5" value="2.5"></label>
+<label class="chk"><input type="checkbox" id="dr-p"> <span class="l-p"></span></label>
+<label class="chk"><input type="checkbox" id="dr-m" checked> <span class="l-m"></span></label>
+</div>
+<div class="dr-rows" aria-live="polite"></div>
+<p class="wt-cap"></p>
+<p class="wt-note"></p>
+<p class="wt-more"></p>
+</section>
+<script>
+(function () {
+  var es = document.documentElement.lang.slice(0, 2) === "es", root = document.getElementById("wtdr"), $ = function (s) { return root.querySelector(s); };
+  var tx = es ? {
+    h: "Doble robustez en una muestra de voluntarios",
+    p: "En este ejemplo los hombres se ofrecen como voluntarios más que las mujeres, y responden distinto. Cada estimador usa un modelo de quién participa, un modelo de la respuesta, o los dos.",
+    k: "Los hombres participan", p2: "El modelo de participación tiene en cuenta el sexo", m: "El modelo de la respuesta tiene en cuenta el sexo",
+    est: ["Sin ponderar", "Pseudoponderación (modelo de participación)", "Imputación masiva (modelo de respuesta)", "Doblemente robusto (los dos)"],
+    truth: "Valor real", bias: "sesgo", pts: "puntos",
+    cap: [["Con los dos modelos incompletos, todos los estimadores quedan sesgados.", "El modelo de la respuesta es correcto: la imputación masiva y el doblemente robusto aciertan."], ["El modelo de participación es correcto: la pseudoponderación y el doblemente robusto aciertan.", "Con los dos modelos correctos, aciertan los tres ajustes."]],
+    note: "Valores esperados en una población inventada de 40.000 personas, sin ruido de muestreo.",
+    more: "Viñeta: muestras no probabilísticas (en inglés)", times: " veces más"
+  } : {
+    h: "Double robustness in a volunteer sample",
+    p: "Here men volunteer more often than women, and they answer differently. Each estimator relies on a model of who takes part, a model of the answer, or both.",
+    k: "Men take part", p2: "The participation model accounts for sex", m: "The answer model accounts for sex",
+    est: ["Unweighted", "Pseudo-weighting (participation model)", "Mass imputation (answer model)", "Doubly robust (both)"],
+    truth: "True value", bias: "bias", pts: "points",
+    cap: [["With both models incomplete, every estimator is biased.", "The answer model is right: mass imputation and the doubly robust estimator get it right."], ["The participation model is right: pseudo-weighting and the doubly robust estimator get it right.", "With both models right, all three adjustments get it right."]],
+    note: "Expected values in a made-up population of 40,000 people, with no sampling noise.",
+    more: "Vignette: non-probability samples", times: " times as often"
+  };
+  var N = 40000, shA = [.22, .26, .32, .20], P = [[.70, .60, .50, .40], [.40, .32, .26, .20]], R = [.10, .08, .05, .03];
+  $("h3").textContent = tx.h; $(".wt-intro").textContent = tx.p; $(".l-k").textContent = tx.k; $(".l-p").textContent = tx.p2; $(".l-m").textContent = tx.m;
+  $(".wt-note").textContent = tx.note; $(".wt-more").innerHTML = '<a href="https://jpferreira33.github.io/weightflow/articles/nonprobability-samples.html">' + tx.more + "</a>";
+  var rows = tx.est.map(function (t) {
+    var d = document.createElement("div"); d.className = "dr-row";
+    d.innerHTML = '<div class="dr-lab">' + t + '</div><div class="dr-track"><span></span><b></b></div><div class="dr-val"></div>';
+    $(".dr-rows").appendChild(d); return d;
+  });
+  var lo = .25, hi = .55, x = function (v) { return Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100)) + "%"; };
+  function go() {
+    var k = +$("#dr-k").value, pS = $("#dr-p").checked, mS = $("#dr-m").checked, c = [];
+    $("#dr-kv").textContent = (es ? String(k).replace(".", ",") : k) + tx.times;
+    for (var s = 0; s < 2; s++) for (var a = 0; a < 4; a++) { var Nc = N * shA[a] / 2; c.push({ a: a, s: s, N: Nc, n: Nc * R[a] * (s ? k : 1), y: P[s][a] }); }
+    function by(f, key) { var o = {}; c.forEach(function (e) { var g = key(e); o[g] = (o[g] || 0) + f(e); }); return o; }
+    var nA = by(function (e) { return e.n; }, function (e) { return e.a; }), NA = by(function (e) { return e.N; }, function (e) { return e.a; }),
+        yA = by(function (e) { return e.n * e.y; }, function (e) { return e.a; });
+    var w = function (e) { return pS ? e.N / e.n : NA[e.a] / nA[e.a]; }, m = function (e) { return mS ? e.y : yA[e.a] / nA[e.a]; };
+    var sum = function (f) { return c.reduce(function (t, e) { return t + f(e); }, 0); };
+    var truth = sum(function (e) { return e.N * e.y; }) / N, n = sum(function (e) { return e.n; });
+    var v = [sum(function (e) { return e.n * e.y; }) / n,
+      sum(function (e) { return e.n * w(e) * e.y; }) / sum(function (e) { return e.n * w(e); }),
+      sum(function (e) { return e.N * m(e); }) / N,
+      (sum(function (e) { return e.N * m(e); }) + sum(function (e) { return e.n * w(e) * (e.y - m(e)); })) / N];
+    var f = function (u) { return (es ? (100 * u).toFixed(1).replace(".", ",") + " %" : (100 * u).toFixed(1) + "%"); };
+    rows.forEach(function (d, i) {
+      var b = v[i] - truth, big = Math.abs(b) > .0005;
+      d.querySelector(".dr-track span").style.width = x(v[i]); d.querySelector(".dr-track b").style.left = x(truth);
+      d.classList.toggle("off", big);
+      d.querySelector(".dr-val").textContent = f(v[i]) + (big ? " (" + tx.bias + " " + (b > 0 ? "+" : "−") + f(Math.abs(b)).replace(/ ?%/, "") + " " + tx.pts + ")" : " ✓");
+    });
+    $(".wt-cap").textContent = tx.cap[+pS][+mS] + " " + tx.truth + ": " + f(truth) + ".";
+  }
+  ["#dr-k", "#dr-p", "#dr-m"].forEach(function (s) { $(s).addEventListener("input", go); });
+  root.hidden = false; go();
+})();
+</script>

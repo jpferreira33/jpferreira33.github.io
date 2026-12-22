@@ -20,8 +20,6 @@ Dirijo la División Metodología e Investigación del Instituto Nacional de Esta
 :::
 :::
 
-{{< include ../_includes/weighting.html >}}
-
 ## Trabajos destacados
 
 ::: {.work}
@@ -31,6 +29,16 @@ Dirijo la División Metodología e Investigación del Instituto Nacional de Esta
 Un paquete de R que escribe todo el proceso de ponderación como una receta auditable y la repite en cada réplica para estimar varianzas. Está en CRAN, y el [INE lo adoptó](https://www.gub.uy/instituto-nacional-estadistica/comunicacion/noticias/ine-adopta-weightflow-herramienta-oficial-para-ponderacion-encuestas) en 2026 como herramienta oficial de ponderación.
 
 [Ver el paquete](software.qmd)
+:::
+:::
+
+::: {.work}
+### Un solo peso para muchas variables
+
+::: {}
+Una muestra no probabilística calibrada a predicciones de varias variables de interés a la vez, hechas con aprendizaje automático, recibe un único peso doblemente robusto para todas ellas. El artículo muestra por qué esos modelos de trabajo deben ser flexibles y ajustarse con validación cruzada, y cuánto cuesta compartir un mismo peso.
+
+[Leer el artículo (en inglés)](https://doi.org/10.1177/18747655261501357)
 :::
 :::
 

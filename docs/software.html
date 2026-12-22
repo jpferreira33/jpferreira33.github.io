@@ -70,8 +70,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b53751a350365c71b6c909e95f209ed1.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-0c32dc6faa7f2d4a5d6682ee8224c50e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-067f1f6449c2453e8a051d9b59e111ad.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-ace4b4d5490badd4b21c0398fe41bf88.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-09dc83f071345a976d03a46ef042371d.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -242,6 +242,241 @@ document.addEventListener("DOMContentLoaded", function () {
 <li><strong>Panels.</strong> Attrition, longitudinal weights, gross flows and composite estimation.</li>
 </ul>
 <p>It runs on base R and hands its results to <code>survey</code> and <code>srvyr</code>.</p>
+</section>
+<section id="how-it-works-in-figures" class="level2">
+<h2 data-anchor-id="how-it-works-in-figures">How it works, in figures</h2>
+<p>Three small simulations of ideas the package puts into practice. Move the controls to see what changes. The data are made up.</p>
+<section class="wt" id="wt" hidden="">
+<h3>
+</h3>
+<p class="wt-intro">
+</p>
+<div class="wt-steps">
+
+</div>
+<p class="wt-cap" aria-live="polite">
+</p>
+<div class="wt-groups">
+
+</div>
+<p class="wt-note">
+</p>
+<p class="wt-more">
+</p>
+</section>
+<script>
+(function () {
+  var es = document.documentElement.lang.slice(0, 2) === "es", $ = function (s) { return root.querySelector(s); };
+  var pc = es ? " %" : "%", root = document.getElementById("wt");
+  var tx = es ? {
+    h: "Qué hace un ponderador",
+    p: "Cada punto es una persona de la muestra. Su tamaño es su peso: a cuánta gente representa.",
+    age: ["15 a 29 años", "30 a 44 años", "45 a 64 años", "65 años o más"], s: "Muestra", t: "Población",
+    note: "Ejemplo ilustrativo con 160 personas inventadas.", more: "Viñeta: la lógica de los ajustes por etapas (en inglés)",
+    steps: [["Seleccionar", "Se sortean 160 personas. Todas pesan lo mismo y la muestra se parece a la población."],
+      ["Perder respuestas", "Algunas no responden, sobre todo las jóvenes. Quedan como círculos vacíos y la muestra envejece."],
+      ["Ajustar la no respuesta", "El peso de quienes faltan pasa a quienes respondieron en su misma región. Se recupera el total, pero no la edad."],
+      ["Calibrar", "Los pesos se ajustan hasta reproducir los totales conocidos por edad. Cada barra llega a su marca."]]
+  } : {
+    h: "What a survey weight does",
+    p: "Each dot is one person in the sample. Its size is its weight: how many people it stands for.",
+    age: ["Ages 15 to 29", "Ages 30 to 44", "Ages 45 to 64", "Ages 65 and over"], s: "Sample", t: "Population",
+    note: "Illustrative example with 160 made-up people.", more: "Vignette: staged survey weighting, the adjustment logic",
+    steps: [["Select", "We draw 160 people. They all weigh the same, and the sample looks like the population."],
+      ["Lose responses", "Some never answer, mostly the young. They become empty circles and the sample grows older."],
+      ["Adjust for nonresponse", "The weight of the missing moves to those who answered in the same region. That restores the total, but not the age mix."],
+      ["Calibrate", "Weights are adjusted until they reproduce the known totals by age. Every bar meets its mark."]]
+  };
+  var N = [0.26, 0.28, 0.29, 0.17], n = [41, 46, 46, 27], rate = [[.40, .55], [.55, .70], [.70, .85], [.80, .90]], P = [];
+  n.forEach(function (k, g) {
+    var c = [0, 0], tot = [Math.ceil(k / 2), Math.floor(k / 2)];
+    for (var i = 0; i < k; i++) { var r = i % 2, j = c[r]++, q = rate[g][r];
+      P.push({ g: g, r: r, ok: Math.floor((j + 1) * q + .5) > Math.floor(j * q + .5) }); }
+  });
+  function sum(f) { return P.reduce(function (a, p) { return a + f(p); }, 0); }
+  var adj = [0, 1].map(function (r) { return sum(function (p) { return +(p.r === r); }) / sum(function (p) { return +(p.r === r && p.ok); }); });
+  var cal = N.map(function (s, g) { return s * P.length / sum(function (p) { return p.g === g && p.ok ? adj[p.r] : 0; }); });
+  function w(p, st) { return st === 0 ? 1 : !p.ok ? 0 : st === 1 ? 1 : st === 2 ? adj[p.r] : adj[p.r] * cal[p.g]; }
+  $("h3").textContent = tx.h; $(".wt-intro").textContent = tx.p; $(".wt-note").textContent = tx.note;
+  $(".wt-more").innerHTML = '<a href="https://jpferreira33.github.io/weightflow/articles/weightflow.html">' + tx.more + "</a>";
+  var bars = tx.age.map(function (a, g) {
+    var d = document.createElement("div");
+    d.innerHTML = "<strong>" + a + '</strong><div class="wt-dots" aria-hidden="true"></div><div class="wt-bar" aria-hidden="true"><span></span><b style="left:' + N[g] * 250 + '%"></b></div><div class="wt-num"><span></span><em>' + tx.t + " " + Math.round(N[g] * 100) + pc + "</em></div>";
+    P.forEach(function (p) { if (p.g === g) { p.el = document.createElement("i"); d.querySelector(".wt-dots").appendChild(p.el); } });
+    $(".wt-groups").appendChild(d); return d;
+  });
+  function go(st) {
+    var T = sum(function (p) { return w(p, st); });
+    P.forEach(function (p) { var v = w(p, st); p.el.className = v ? "" : "out"; p.el.style.transform = "scale(" + (v ? Math.sqrt(v) : 1) + ")"; });
+    bars.forEach(function (d, g) { var s = sum(function (p) { return p.g === g ? w(p, st) : 0; }) / T;
+      d.querySelector(".wt-bar span").style.width = s * 250 + "%"; d.querySelector(".wt-num span").textContent = tx.s + " " + Math.round(s * 100) + pc; });
+    $(".wt-cap").textContent = tx.steps[st][1];
+    root.querySelectorAll("button").forEach(function (b, i) { b.setAttribute("aria-pressed", i === st); });
+  }
+  tx.steps.forEach(function (s, i) { var b = document.createElement("button"); b.type = "button"; b.textContent = s[0]; b.onclick = function () { go(i); }; $(".wt-steps").appendChild(b); });
+  root.hidden = false; go(0);
+})();
+</script>
+<section class="wt" id="wtdr" hidden="">
+<h3>
+</h3>
+<p class="wt-intro">
+</p>
+<div class="wt-ctl">
+<label><span class="l-k"></span>
+<output id="dr-kv">
+</output>
+<p><input type="range" id="dr-k" min="1" max="4" step="0.5" value="2.5"> <label class="chk"><input type="checkbox" id="dr-p"> <span class="l-p"></span></label> <label class="chk"><input type="checkbox" id="dr-m" checked=""> <span class="l-m"></span></label></p>
+</label></div>
+<div class="dr-rows" aria-live="polite">
+
+</div>
+<p class="wt-cap">
+</p>
+<p class="wt-note">
+</p>
+<p class="wt-more">
+</p>
+</section>
+<script>
+(function () {
+  var es = document.documentElement.lang.slice(0, 2) === "es", root = document.getElementById("wtdr"), $ = function (s) { return root.querySelector(s); };
+  var tx = es ? {
+    h: "Doble robustez en una muestra de voluntarios",
+    p: "En este ejemplo los hombres se ofrecen como voluntarios más que las mujeres, y responden distinto. Cada estimador usa un modelo de quién participa, un modelo de la respuesta, o los dos.",
+    k: "Los hombres participan", p2: "El modelo de participación tiene en cuenta el sexo", m: "El modelo de la respuesta tiene en cuenta el sexo",
+    est: ["Sin ponderar", "Pseudoponderación (modelo de participación)", "Imputación masiva (modelo de respuesta)", "Doblemente robusto (los dos)"],
+    truth: "Valor real", bias: "sesgo", pts: "puntos",
+    cap: [["Con los dos modelos incompletos, todos los estimadores quedan sesgados.", "El modelo de la respuesta es correcto: la imputación masiva y el doblemente robusto aciertan."], ["El modelo de participación es correcto: la pseudoponderación y el doblemente robusto aciertan.", "Con los dos modelos correctos, aciertan los tres ajustes."]],
+    note: "Valores esperados en una población inventada de 40.000 personas, sin ruido de muestreo.",
+    more: "Viñeta: muestras no probabilísticas (en inglés)", times: " veces más"
+  } : {
+    h: "Double robustness in a volunteer sample",
+    p: "Here men volunteer more often than women, and they answer differently. Each estimator relies on a model of who takes part, a model of the answer, or both.",
+    k: "Men take part", p2: "The participation model accounts for sex", m: "The answer model accounts for sex",
+    est: ["Unweighted", "Pseudo-weighting (participation model)", "Mass imputation (answer model)", "Doubly robust (both)"],
+    truth: "True value", bias: "bias", pts: "points",
+    cap: [["With both models incomplete, every estimator is biased.", "The answer model is right: mass imputation and the doubly robust estimator get it right."], ["The participation model is right: pseudo-weighting and the doubly robust estimator get it right.", "With both models right, all three adjustments get it right."]],
+    note: "Expected values in a made-up population of 40,000 people, with no sampling noise.",
+    more: "Vignette: non-probability samples", times: " times as often"
+  };
+  var N = 40000, shA = [.22, .26, .32, .20], P = [[.70, .60, .50, .40], [.40, .32, .26, .20]], R = [.10, .08, .05, .03];
+  $("h3").textContent = tx.h; $(".wt-intro").textContent = tx.p; $(".l-k").textContent = tx.k; $(".l-p").textContent = tx.p2; $(".l-m").textContent = tx.m;
+  $(".wt-note").textContent = tx.note; $(".wt-more").innerHTML = '<a href="https://jpferreira33.github.io/weightflow/articles/nonprobability-samples.html">' + tx.more + "</a>";
+  var rows = tx.est.map(function (t) {
+    var d = document.createElement("div"); d.className = "dr-row";
+    d.innerHTML = '<div class="dr-lab">' + t + '</div><div class="dr-track"><span></span><b></b></div><div class="dr-val"></div>';
+    $(".dr-rows").appendChild(d); return d;
+  });
+  var lo = .25, hi = .55, x = function (v) { return Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100)) + "%"; };
+  function go() {
+    var k = +$("#dr-k").value, pS = $("#dr-p").checked, mS = $("#dr-m").checked, c = [];
+    $("#dr-kv").textContent = (es ? String(k).replace(".", ",") : k) + tx.times;
+    for (var s = 0; s < 2; s++) for (var a = 0; a < 4; a++) { var Nc = N * shA[a] / 2; c.push({ a: a, s: s, N: Nc, n: Nc * R[a] * (s ? k : 1), y: P[s][a] }); }
+    function by(f, key) { var o = {}; c.forEach(function (e) { var g = key(e); o[g] = (o[g] || 0) + f(e); }); return o; }
+    var nA = by(function (e) { return e.n; }, function (e) { return e.a; }), NA = by(function (e) { return e.N; }, function (e) { return e.a; }),
+        yA = by(function (e) { return e.n * e.y; }, function (e) { return e.a; });
+    var w = function (e) { return pS ? e.N / e.n : NA[e.a] / nA[e.a]; }, m = function (e) { return mS ? e.y : yA[e.a] / nA[e.a]; };
+    var sum = function (f) { return c.reduce(function (t, e) { return t + f(e); }, 0); };
+    var truth = sum(function (e) { return e.N * e.y; }) / N, n = sum(function (e) { return e.n; });
+    var v = [sum(function (e) { return e.n * e.y; }) / n,
+      sum(function (e) { return e.n * w(e) * e.y; }) / sum(function (e) { return e.n * w(e); }),
+      sum(function (e) { return e.N * m(e); }) / N,
+      (sum(function (e) { return e.N * m(e); }) + sum(function (e) { return e.n * w(e) * (e.y - m(e)); })) / N];
+    var f = function (u) { return (es ? (100 * u).toFixed(1).replace(".", ",") + " %" : (100 * u).toFixed(1) + "%"); };
+    rows.forEach(function (d, i) {
+      var b = v[i] - truth, big = Math.abs(b) > .0005;
+      d.querySelector(".dr-track span").style.width = x(v[i]); d.querySelector(".dr-track b").style.left = x(truth);
+      d.classList.toggle("off", big);
+      d.querySelector(".dr-val").textContent = f(v[i]) + (big ? " (" + tx.bias + " " + (b > 0 ? "+" : "−") + f(Math.abs(b)).replace(/ ?%/, "") + " " + tx.pts + ")" : " ✓");
+    });
+    $(".wt-cap").textContent = tx.cap[+pS][+mS] + " " + tx.truth + ": " + f(truth) + ".";
+  }
+  ["#dr-k", "#dr-p", "#dr-m"].forEach(function (s) { $(s).addEventListener("input", go); });
+  root.hidden = false; go();
+})();
+</script>
+<section class="wt" id="wtdf" hidden="">
+<h3>
+</h3>
+<p class="wt-intro">
+</p>
+<div class="wt-ctl">
+<label><span class="l-n"></span>
+<output id="df-nv">
+</output>
+<input type="range" id="df-n" min="500" max="10000" step="500" value="4000"></label> <label><span class="l-d"></span>
+<output id="df-dv">
+</output>
+<p><input type="range" id="df-d" min="1" max="6" step="0.5" value="4"></p>
+</label></div>
+<div class="df-out">
+<div>
+<span id="df-ne" class="df-big"></span><span class="df-lab"></span>
+</div>
+<div>
+<span id="df-e" class="df-big"></span><span class="df-lab"></span>
+</div>
+<div>
+<span id="df-e0" class="df-big muted"></span><span class="df-lab"></span>
+</div>
+</div>
+<svg class="df-plot" role="img" aria-label="">
+</svg>
+<p class="wt-cap">
+</p>
+<p class="wt-more">
+</p>
+</section>
+<script>
+(function () {
+  var es = document.documentElement.lang.slice(0, 2) === "es", root = document.getElementById("wtdf"), $ = function (s) { return root.querySelector(s); };
+  var tx = es ? {
+    h: "Lo que cuesta ponderar",
+    p: "Cuanto más desparejos son los pesos, menos información aporta cada respuesta. El efecto de diseño de Kish, 1 + CV², dice cuántas veces se achica la muestra.",
+    n: "Respuestas", d: "Efecto de diseño",
+    lab: ["tamaño efectivo", "error de referencia real", "error si se ignoran los pesos"],
+    cap: function (n, ne, d) { return n + " respuestas valen como " + ne + " de una muestra aleatoria simple. Calcular el margen con el número bruto de respuestas lo subestima " + d + " veces."; },
+    axis: ["respuestas", "error (puntos)"],
+    more: "Viñeta: leer la cascada con el efecto de diseño (en inglés)"
+  } : {
+    h: "What weighting costs",
+    p: "The more uneven the weights, the less each response is worth. Kish's design effect, 1 + CV², says how many times the sample shrinks.",
+    n: "Responses", d: "Design effect",
+    lab: ["effective sample size", "actual reference error", "error if the weights are ignored"],
+    cap: function (n, ne, d) { return n + " responses are worth " + ne + " from a simple random sample. Computing the margin from the raw count understates it " + d + " times."; },
+    axis: ["responses", "error (points)"],
+    more: "Vignette: reading the cascade with the design effect"
+  };
+  var num = function (v, dg) { var p = v.toFixed(dg || 0).split("."); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, es ? "." : ","); return p.join(es ? "," : "."); };
+  var E = function (n) { return 196 * Math.sqrt(.25 / n); };
+  $("h3").textContent = tx.h; $(".wt-intro").textContent = tx.p; $(".l-n").textContent = tx.n; $(".l-d").textContent = tx.d;
+  root.querySelectorAll(".df-lab").forEach(function (l, i) { l.textContent = tx.lab[i]; });
+  $(".wt-more").innerHTML = '<a href="https://jpferreira33.github.io/weightflow/articles/weightflow.html#reading-the-cascade-the-design-effect">' + tx.more + "</a>";
+  var svg = $(".df-plot"); svg.setAttribute("aria-label", tx.h);
+  function draw() {
+    var n = +$("#df-n").value, d = +$("#df-d").value, W = svg.clientWidth || 600, H = 230, L = 40, B = 34, T = 26, Rr = 34;
+    var X = function (v) { return L + (v - 500) / 9500 * (W - L - Rr); }, Y = function (e) { return T + (1 - Math.min(e, 8) / 8) * (H - T - B); };
+    var s = "";
+    [0, 2, 4, 6, 8].forEach(function (e) { s += '<line x1="' + L + '" x2="' + (W - Rr) + '" y1="' + Y(e) + '" y2="' + Y(e) + '" class="g"/><text x="' + (L - 8) + '" y="' + (Y(e) + 4) + '" text-anchor="end">' + e + "</text>"; });
+    [500, 2500, 5000, 7500, 10000].forEach(function (v) { s += '<text x="' + X(v) + '" y="' + (H - B + 18) + '" text-anchor="middle">' + num(v) + "</text>"; });
+    s += '<text x="' + (W - Rr) + '" y="' + (H - 2) + '" text-anchor="end">' + tx.axis[0] + '</text><text x="' + (L - 30) + '" y="12">' + tx.axis[1] + "</text>";
+    [[1, "c0"], [d, "c1"]].forEach(function (k) { var p = ""; for (var v = 500; v <= 10000; v += 100) p += (p ? "L" : "M") + X(v).toFixed(1) + "," + Y(E(v / k[0])).toFixed(1); s += '<path d="' + p + '" class="' + k[1] + '"/>'; });
+    s += '<circle cx="' + X(n) + '" cy="' + Y(E(n / d)) + '" r="6" class="c1"/><circle cx="' + X(n) + '" cy="' + Y(E(n)) + '" r="5" class="c0"/>';
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("height", H); svg.innerHTML = s;
+  }
+  function go() {
+    var n = +$("#df-n").value, d = +$("#df-d").value, ne = Math.round(n / d);
+    $("#df-nv").textContent = num(n); $("#df-dv").textContent = num(d, 1);
+    $("#df-ne").textContent = num(ne); $("#df-e").textContent = "±" + num(E(ne), 1); $("#df-e0").textContent = "±" + num(E(n), 1);
+    $(".wt-cap").textContent = tx.cap(num(n), num(ne), num(Math.sqrt(d), 1)).replace(" " + num(1, 1) + " veces", " nada").replace(" " + num(1, 1) + " times", " not at all");
+    draw();
+  }
+  ["#df-n", "#df-d"].forEach(function (s) { $(s).addEventListener("input", go); });
+  root.hidden = false; go();
+  if (window.ResizeObserver) { var ro = new ResizeObserver(draw); ro.observe(svg); }
+})();
+</script>
 </section>
 <section id="example" class="level2">
 <h2 data-anchor-id="example">Example</h2>

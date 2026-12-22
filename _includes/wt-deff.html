@@ -1,0 +1,64 @@
+<section class="wt" id="wtdf" hidden>
+<h3></h3><p class="wt-intro"></p>
+<div class="wt-ctl">
+<label><span class="l-n"></span> <output id="df-nv"></output><input type="range" id="df-n" min="500" max="10000" step="500" value="4000"></label>
+<label><span class="l-d"></span> <output id="df-dv"></output><input type="range" id="df-d" min="1" max="6" step="0.5" value="4"></label>
+</div>
+<div class="df-out">
+<div><span class="df-big" id="df-ne"></span><span class="df-lab"></span></div>
+<div><span class="df-big" id="df-e"></span><span class="df-lab"></span></div>
+<div><span class="df-big muted" id="df-e0"></span><span class="df-lab"></span></div>
+</div>
+<svg class="df-plot" role="img" aria-label=""></svg>
+<p class="wt-cap"></p>
+<p class="wt-more"></p>
+</section>
+<script>
+(function () {
+  var es = document.documentElement.lang.slice(0, 2) === "es", root = document.getElementById("wtdf"), $ = function (s) { return root.querySelector(s); };
+  var tx = es ? {
+    h: "Lo que cuesta ponderar",
+    p: "Cuanto más desparejos son los pesos, menos información aporta cada respuesta. El efecto de diseño de Kish, 1 + CV², dice cuántas veces se achica la muestra.",
+    n: "Respuestas", d: "Efecto de diseño",
+    lab: ["tamaño efectivo", "error de referencia real", "error si se ignoran los pesos"],
+    cap: function (n, ne, d) { return n + " respuestas valen como " + ne + " de una muestra aleatoria simple. Calcular el margen con el número bruto de respuestas lo subestima " + d + " veces."; },
+    axis: ["respuestas", "error (puntos)"],
+    more: "Viñeta: leer la cascada con el efecto de diseño (en inglés)"
+  } : {
+    h: "What weighting costs",
+    p: "The more uneven the weights, the less each response is worth. Kish's design effect, 1 + CV², says how many times the sample shrinks.",
+    n: "Responses", d: "Design effect",
+    lab: ["effective sample size", "actual reference error", "error if the weights are ignored"],
+    cap: function (n, ne, d) { return n + " responses are worth " + ne + " from a simple random sample. Computing the margin from the raw count understates it " + d + " times."; },
+    axis: ["responses", "error (points)"],
+    more: "Vignette: reading the cascade with the design effect"
+  };
+  var num = function (v, dg) { var p = v.toFixed(dg || 0).split("."); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, es ? "." : ","); return p.join(es ? "," : "."); };
+  var E = function (n) { return 196 * Math.sqrt(.25 / n); };
+  $("h3").textContent = tx.h; $(".wt-intro").textContent = tx.p; $(".l-n").textContent = tx.n; $(".l-d").textContent = tx.d;
+  root.querySelectorAll(".df-lab").forEach(function (l, i) { l.textContent = tx.lab[i]; });
+  $(".wt-more").innerHTML = '<a href="https://jpferreira33.github.io/weightflow/articles/weightflow.html#reading-the-cascade-the-design-effect">' + tx.more + "</a>";
+  var svg = $(".df-plot"); svg.setAttribute("aria-label", tx.h);
+  function draw() {
+    var n = +$("#df-n").value, d = +$("#df-d").value, W = svg.clientWidth || 600, H = 230, L = 40, B = 34, T = 26, Rr = 34;
+    var X = function (v) { return L + (v - 500) / 9500 * (W - L - Rr); }, Y = function (e) { return T + (1 - Math.min(e, 8) / 8) * (H - T - B); };
+    var s = "";
+    [0, 2, 4, 6, 8].forEach(function (e) { s += '<line x1="' + L + '" x2="' + (W - Rr) + '" y1="' + Y(e) + '" y2="' + Y(e) + '" class="g"/><text x="' + (L - 8) + '" y="' + (Y(e) + 4) + '" text-anchor="end">' + e + "</text>"; });
+    [500, 2500, 5000, 7500, 10000].forEach(function (v) { s += '<text x="' + X(v) + '" y="' + (H - B + 18) + '" text-anchor="middle">' + num(v) + "</text>"; });
+    s += '<text x="' + (W - Rr) + '" y="' + (H - 2) + '" text-anchor="end">' + tx.axis[0] + '</text><text x="' + (L - 30) + '" y="12">' + tx.axis[1] + "</text>";
+    [[1, "c0"], [d, "c1"]].forEach(function (k) { var p = ""; for (var v = 500; v <= 10000; v += 100) p += (p ? "L" : "M") + X(v).toFixed(1) + "," + Y(E(v / k[0])).toFixed(1); s += '<path d="' + p + '" class="' + k[1] + '"/>'; });
+    s += '<circle cx="' + X(n) + '" cy="' + Y(E(n / d)) + '" r="6" class="c1"/><circle cx="' + X(n) + '" cy="' + Y(E(n)) + '" r="5" class="c0"/>';
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("height", H); svg.innerHTML = s;
+  }
+  function go() {
+    var n = +$("#df-n").value, d = +$("#df-d").value, ne = Math.round(n / d);
+    $("#df-nv").textContent = num(n); $("#df-dv").textContent = num(d, 1);
+    $("#df-ne").textContent = num(ne); $("#df-e").textContent = "±" + num(E(ne), 1); $("#df-e0").textContent = "±" + num(E(n), 1);
+    $(".wt-cap").textContent = tx.cap(num(n), num(ne), num(Math.sqrt(d), 1)).replace(" " + num(1, 1) + " veces", " nada").replace(" " + num(1, 1) + " times", " not at all");
+    draw();
+  }
+  ["#df-n", "#df-d"].forEach(function (s) { $(s).addEventListener("input", go); });
+  root.hidden = false; go();
+  if (window.ResizeObserver) { var ro = new ResizeObserver(draw); ro.observe(svg); }
+})();
+</script>

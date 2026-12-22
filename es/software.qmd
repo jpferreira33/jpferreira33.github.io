@@ -23,6 +23,16 @@ install.packages("weightflow")
 
 Funciona con R base y entrega sus resultados a `survey` y `srvyr`.
 
+## Cómo funciona, en figuras
+
+Tres simulaciones chicas de ideas que el paquete pone en práctica. Mové los controles para ver qué cambia. Los datos son inventados.
+
+{{< include ../_includes/weighting.html >}}
+
+{{< include ../_includes/wt-dr.html >}}
+
+{{< include ../_includes/wt-deff.html >}}
+
 ## Ejemplo
 
 Los datos vienen con el paquete.

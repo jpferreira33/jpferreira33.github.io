@@ -36,8 +36,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b53751a350365c71b6c909e95f209ed1.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-0c32dc6faa7f2d4a5d6682ee8224c50e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-067f1f6449c2453e8a051d9b59e111ad.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-ace4b4d5490badd4b21c0398fe41bf88.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-09dc83f071345a976d03a46ef042371d.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -202,74 +202,6 @@ document.addEventListener("DOMContentLoaded", function () {
 <p><img src="assets/profile.jpg" alt="Juan Pablo Ferreira in profile, in a wood hung with lit lanterns" width="676" height="780"></p>
 </div>
 </div>
-<section class="wt" id="wt" hidden="">
-<h2>
-</h2>
-<p class="wt-intro">
-</p>
-<div class="wt-steps">
-
-</div>
-<p class="wt-cap" aria-live="polite">
-</p>
-<div class="wt-groups">
-
-</div>
-<p class="wt-note">
-</p>
-</section>
-<script>
-(function () {
-  var es = document.documentElement.lang.slice(0, 2) === "es", $ = function (s) { return root.querySelector(s); };
-  var pc = es ? " %" : "%", root = document.getElementById("wt");
-  var tx = es ? {
-    h: "Qué hace un ponderador",
-    p: "Cada punto es una persona de la muestra. Su tamaño es su peso: a cuánta gente representa.",
-    age: ["15 a 29 años", "30 a 44 años", "45 a 64 años", "65 años o más"], s: "Muestra", t: "Población",
-    note: "Ejemplo ilustrativo con 160 personas inventadas.",
-    steps: [["Seleccionar", "Se sortean 160 personas. Todas pesan lo mismo y la muestra se parece a la población."],
-      ["Perder respuestas", "Algunas no responden, sobre todo las jóvenes. Quedan como círculos vacíos y la muestra envejece."],
-      ["Ajustar la no respuesta", "El peso de quienes faltan pasa a quienes respondieron en su misma región. Se recupera el total, pero no la edad."],
-      ["Calibrar", "Los pesos se ajustan hasta reproducir los totales conocidos por edad. Cada barra llega a su marca."]]
-  } : {
-    h: "What a survey weight does",
-    p: "Each dot is one person in the sample. Its size is its weight: how many people it stands for.",
-    age: ["Ages 15 to 29", "Ages 30 to 44", "Ages 45 to 64", "Ages 65 and over"], s: "Sample", t: "Population",
-    note: "Illustrative example with 160 made-up people.",
-    steps: [["Select", "We draw 160 people. They all weigh the same, and the sample looks like the population."],
-      ["Lose responses", "Some never answer, mostly the young. They become empty circles and the sample grows older."],
-      ["Adjust for nonresponse", "The weight of the missing moves to those who answered in the same region. That restores the total, but not the age mix."],
-      ["Calibrate", "Weights are adjusted until they reproduce the known totals by age. Every bar meets its mark."]]
-  };
-  var N = [0.26, 0.28, 0.29, 0.17], n = [41, 46, 46, 27], rate = [[.40, .55], [.55, .70], [.70, .85], [.80, .90]], P = [];
-  n.forEach(function (k, g) {
-    var c = [0, 0], tot = [Math.ceil(k / 2), Math.floor(k / 2)];
-    for (var i = 0; i < k; i++) { var r = i % 2, j = c[r]++, q = rate[g][r];
-      P.push({ g: g, r: r, ok: Math.floor((j + 1) * q + .5) > Math.floor(j * q + .5) }); }
-  });
-  function sum(f) { return P.reduce(function (a, p) { return a + f(p); }, 0); }
-  var adj = [0, 1].map(function (r) { return sum(function (p) { return +(p.r === r); }) / sum(function (p) { return +(p.r === r && p.ok); }); });
-  var cal = N.map(function (s, g) { return s * P.length / sum(function (p) { return p.g === g && p.ok ? adj[p.r] : 0; }); });
-  function w(p, st) { return st === 0 ? 1 : !p.ok ? 0 : st === 1 ? 1 : st === 2 ? adj[p.r] : adj[p.r] * cal[p.g]; }
-  $("h2").textContent = tx.h; $(".wt-intro").textContent = tx.p; $(".wt-note").textContent = tx.note;
-  var bars = tx.age.map(function (a, g) {
-    var d = document.createElement("div");
-    d.innerHTML = "<strong>" + a + '</strong><div class="wt-dots" aria-hidden="true"></div><div class="wt-bar" aria-hidden="true"><span></span><b style="left:' + N[g] * 250 + '%"></b></div><div class="wt-num"><span></span><em>' + tx.t + " " + Math.round(N[g] * 100) + pc + "</em></div>";
-    P.forEach(function (p) { if (p.g === g) { p.el = document.createElement("i"); d.querySelector(".wt-dots").appendChild(p.el); } });
-    $(".wt-groups").appendChild(d); return d;
-  });
-  function go(st) {
-    var T = sum(function (p) { return w(p, st); });
-    P.forEach(function (p) { var v = w(p, st); p.el.className = v ? "" : "out"; p.el.style.transform = "scale(" + (v ? Math.sqrt(v) : 1) + ")"; });
-    bars.forEach(function (d, g) { var s = sum(function (p) { return p.g === g ? w(p, st) : 0; }) / T;
-      d.querySelector(".wt-bar span").style.width = s * 250 + "%"; d.querySelector(".wt-num span").textContent = tx.s + " " + Math.round(s * 100) + pc; });
-    $(".wt-cap").textContent = tx.steps[st][1];
-    root.querySelectorAll("button").forEach(function (b, i) { b.setAttribute("aria-pressed", i === st); });
-  }
-  tx.steps.forEach(function (s, i) { var b = document.createElement("button"); b.type = "button"; b.textContent = s[0]; b.onclick = function () { go(i); }; $(".wt-steps").appendChild(b); });
-  root.hidden = false; go(0);
-})();
-</script>
 <section id="selected-work" class="level2">
 <h2 data-anchor-id="selected-work">Selected work</h2>
 <section id="weightflow" class="level3 work">
@@ -277,6 +209,13 @@ document.addEventListener("DOMContentLoaded", function () {
 <div>
 <p>An R package that writes the whole weighting process as one auditable recipe, and re-runs it in every replicate to estimate variances. It is on CRAN, and <a href="https://www.gub.uy/instituto-nacional-estadistica/comunicacion/noticias/ine-adopta-weightflow-herramienta-oficial-para-ponderacion-encuestas">INE Uruguay adopted it</a> as its official weighting tool in 2026.</p>
 <p><a href="./software.html">See the package</a></p>
+</div>
+</section>
+<section id="one-weight-for-many-variables" class="level3 work">
+<h3 data-anchor-id="one-weight-for-many-variables">One weight for many variables</h3>
+<div>
+<p>A non-probability sample calibrated to machine-learning predictions of several study variables at once gets one weight that is doubly robust for all of them. The article shows why those working models must be flexible and cross-fitted, and what sharing one weight costs.</p>
+<p><a href="https://doi.org/10.1177/18747655261501357">Read the article</a></p>
 </div>
 </section>
 <section id="el-observador-umad-survey" class="level3 work">

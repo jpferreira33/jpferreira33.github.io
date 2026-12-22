@@ -20,8 +20,6 @@ I direct the Methodology and Research Division at Uruguay's National Institute o
 :::
 :::
 
-{{< include _includes/weighting.html >}}
-
 ## Selected work
 
 ::: {.work}
@@ -31,6 +29,16 @@ I direct the Methodology and Research Division at Uruguay's National Institute o
 An R package that writes the whole weighting process as one auditable recipe, and re-runs it in every replicate to estimate variances. It is on CRAN, and [INE Uruguay adopted it](https://www.gub.uy/instituto-nacional-estadistica/comunicacion/noticias/ine-adopta-weightflow-herramienta-oficial-para-ponderacion-encuestas) as its official weighting tool in 2026.
 
 [See the package](software.qmd)
+:::
+:::
+
+::: {.work}
+### One weight for many variables
+
+::: {}
+A non-probability sample calibrated to machine-learning predictions of several study variables at once gets one weight that is doubly robust for all of them. The article shows why those working models must be flexible and cross-fitted, and what sharing one weight costs.
+
+[Read the article](https://doi.org/10.1177/18747655261501357)
 :::
 :::
 

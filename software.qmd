@@ -23,6 +23,16 @@ install.packages("weightflow")
 
 It runs on base R and hands its results to `survey` and `srvyr`.
 
+## How it works, in figures
+
+Three small simulations of ideas the package puts into practice. Move the controls to see what changes. The data are made up.
+
+{{< include _includes/weighting.html >}}
+
+{{< include _includes/wt-dr.html >}}
+
+{{< include _includes/wt-deff.html >}}
+
 ## Example
 
 The data come with the package.

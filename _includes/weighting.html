@@ -1,9 +1,10 @@
 <section class="wt" id="wt" hidden>
-<h2></h2><p class="wt-intro"></p>
+<h3></h3><p class="wt-intro"></p>
 <div class="wt-steps"></div>
 <p class="wt-cap" aria-live="polite"></p>
 <div class="wt-groups"></div>
 <p class="wt-note"></p>
+<p class="wt-more"></p>
 </section>
 <script>
 (function () {
@@ -13,7 +14,7 @@
     h: "Qué hace un ponderador",
     p: "Cada punto es una persona de la muestra. Su tamaño es su peso: a cuánta gente representa.",
     age: ["15 a 29 años", "30 a 44 años", "45 a 64 años", "65 años o más"], s: "Muestra", t: "Población",
-    note: "Ejemplo ilustrativo con 160 personas inventadas.",
+    note: "Ejemplo ilustrativo con 160 personas inventadas.", more: "Viñeta: la lógica de los ajustes por etapas (en inglés)",
     steps: [["Seleccionar", "Se sortean 160 personas. Todas pesan lo mismo y la muestra se parece a la población."],
       ["Perder respuestas", "Algunas no responden, sobre todo las jóvenes. Quedan como círculos vacíos y la muestra envejece."],
       ["Ajustar la no respuesta", "El peso de quienes faltan pasa a quienes respondieron en su misma región. Se recupera el total, pero no la edad."],
@@ -22,7 +23,7 @@
     h: "What a survey weight does",
     p: "Each dot is one person in the sample. Its size is its weight: how many people it stands for.",
     age: ["Ages 15 to 29", "Ages 30 to 44", "Ages 45 to 64", "Ages 65 and over"], s: "Sample", t: "Population",
-    note: "Illustrative example with 160 made-up people.",
+    note: "Illustrative example with 160 made-up people.", more: "Vignette: staged survey weighting, the adjustment logic",
     steps: [["Select", "We draw 160 people. They all weigh the same, and the sample looks like the population."],
       ["Lose responses", "Some never answer, mostly the young. They become empty circles and the sample grows older."],
       ["Adjust for nonresponse", "The weight of the missing moves to those who answered in the same region. That restores the total, but not the age mix."],
@@ -38,7 +39,8 @@
   var adj = [0, 1].map(function (r) { return sum(function (p) { return +(p.r === r); }) / sum(function (p) { return +(p.r === r && p.ok); }); });
   var cal = N.map(function (s, g) { return s * P.length / sum(function (p) { return p.g === g && p.ok ? adj[p.r] : 0; }); });
   function w(p, st) { return st === 0 ? 1 : !p.ok ? 0 : st === 1 ? 1 : st === 2 ? adj[p.r] : adj[p.r] * cal[p.g]; }
-  $("h2").textContent = tx.h; $(".wt-intro").textContent = tx.p; $(".wt-note").textContent = tx.note;
+  $("h3").textContent = tx.h; $(".wt-intro").textContent = tx.p; $(".wt-note").textContent = tx.note;
+  $(".wt-more").innerHTML = '<a href="https://jpferreira33.github.io/weightflow/articles/weightflow.html">' + tx.more + "</a>";
   var bars = tx.age.map(function (a, g) {
     var d = document.createElement("div");
     d.innerHTML = "<strong>" + a + '</strong><div class="wt-dots" aria-hidden="true"></div><div class="wt-bar" aria-hidden="true"><span></span><b style="left:' + N[g] * 250 + '%"></b></div><div class="wt-num"><span></span><em>' + tx.t + " " + Math.round(N[g] * 100) + pc + "</em></div>";
