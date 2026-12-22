@@ -2,7 +2,7 @@ project:
   type: website
   output-dir: docs
   render: ["*.qmd", "es/*.qmd"]
-  resources: ["assets/fonts/*", "assets/card.png", "assets/docs/*"]
+  resources: ["assets/fonts/*", "assets/card.png", "assets/docs/*", "google8cf911cdede2704a.html"]
 
 website:
   title: "Juan Pablo Ferreira"
