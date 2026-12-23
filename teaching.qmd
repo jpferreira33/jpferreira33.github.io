@@ -14,6 +14,15 @@ Bachelor's Degree in Statistics, School of Economics and Administration, since 2
 
 I am also writing a textbook on finite population sampling for these courses, with worked examples in R.
 
+## Video course: Analysis of data from complex samples
+
+With Juan José Goyeneche, INE Uruguay, 2025. Four classes, in Spanish, on inference in finite populations, survey weights and standard errors, with practice in R (srvyr and ggplot2) using data from Uruguay's Continuous Household Survey.
+
+- [Class 1](https://youtu.be/BP97su0k2q8) (88 min)
+- [Class 2](https://youtu.be/oBqJNkV_KLw) (69 min)
+- [Class 3](https://youtu.be/YY3h84zb608) (68 min)
+- [Class 4](https://youtu.be/zEbIA9qHLww) (83 min)
+
 ## Earlier courses
 
 - Sampling, Master's in Sociology, Universidad de la República (2014 to 2016)

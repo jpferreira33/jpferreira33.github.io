@@ -14,6 +14,15 @@ Licenciatura en Estadística, Facultad de Ciencias Económicas y de Administraci
 
 También estoy escribiendo un texto de muestreo en poblaciones finitas para estos cursos, con ejemplos resueltos en R.
 
+## Curso en video: Análisis de datos con muestras complejas
+
+Con Juan José Goyeneche, INE Uruguay, 2025. Cuatro clases sobre inferencia en poblaciones finitas, ponderadores y error estándar, con práctica en R (srvyr y ggplot2) y datos de la Encuesta Continua de Hogares.
+
+- [Clase 1](https://youtu.be/BP97su0k2q8) (88 min)
+- [Clase 2](https://youtu.be/oBqJNkV_KLw) (69 min)
+- [Clase 3](https://youtu.be/YY3h84zb608) (68 min)
+- [Clase 4](https://youtu.be/zEbIA9qHLww) (83 min)
+
 ## Cursos anteriores
 
 - Muestreo, Maestría en Sociología, Universidad de la República (2014 a 2016)
