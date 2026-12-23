@@ -14,6 +14,13 @@
     "text": "Bachelor’s Degree in Statistics, School of Economics and Administration, since 2021.\n\nSampling II\nSurvey Sampling and Planning\nData Science with R\nIntroduction to Statistical Methods\n\nI am also writing a textbook on finite population sampling for these courses, with worked examples in R."
   },
   {
+    "objectID": "teaching.html#video-course-analysis-of-data-from-complex-samples",
+    "href": "teaching.html#video-course-analysis-of-data-from-complex-samples",
+    "title": "Teaching",
+    "section": "Video course: Analysis of data from complex samples",
+    "text": "Video course: Analysis of data from complex samples\nWith Juan José Goyeneche, INE Uruguay, 2025. Four classes, in Spanish, on inference in finite populations, survey weights and standard errors, with practice in R (srvyr and ggplot2) using data from Uruguay’s Continuous Household Survey.\n\nClass 1 (88 min)\nClass 2 (69 min)\nClass 3 (68 min)\nClass 4 (83 min)"
+  },
+  {
     "objectID": "teaching.html#earlier-courses",
     "href": "teaching.html#earlier-courses",
     "title": "Teaching",
@@ -411,6 +418,13 @@
     "title": "Docencia",
     "section": "",
     "text": "Licenciatura en Estadística, Facultad de Ciencias Económicas y de Administración, desde 2021.\n\nMuestreo II\nMuestreo y Planificación de Encuestas\nCiencia de Datos con R\nIntroducción a los Métodos Estadísticos\n\nTambién estoy escribiendo un texto de muestreo en poblaciones finitas para estos cursos, con ejemplos resueltos en R."
+  },
+  {
+    "objectID": "es/teaching.html#curso-en-video-análisis-de-datos-con-muestras-complejas",
+    "href": "es/teaching.html#curso-en-video-análisis-de-datos-con-muestras-complejas",
+    "title": "Docencia",
+    "section": "Curso en video: Análisis de datos con muestras complejas",
+    "text": "Curso en video: Análisis de datos con muestras complejas\nCon Juan José Goyeneche, INE Uruguay, 2025. Cuatro clases sobre inferencia en poblaciones finitas, ponderadores y error estándar, con práctica en R (srvyr y ggplot2) y datos de la Encuesta Continua de Hogares.\n\nClase 1 (88 min)\nClase 2 (69 min)\nClase 3 (68 min)\nClase 4 (83 min)"
   },
   {
     "objectID": "es/teaching.html#cursos-anteriores",
